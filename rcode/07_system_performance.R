@@ -347,8 +347,6 @@ rm(hh_adjustments)
 session$userData$report_dates <- get_report_dates()
 
 # **ProjectTypeWeight** helps determine eecr/lecr
-# **lh_prior_livingsituation** is used to define was_lh_at_start and was_lh_at_end
-# which are then used to select the EECR/LECR
 # throws out HP and enrollments outside Report window and 2 years prior
 # limits to only necessary columns
 
@@ -474,8 +472,7 @@ enrollment_categories <- enrollment_categories %>%
 #  1. Compute lh_date, first_lh_date. and last_lh_date
 #  2. Modify EntryDate and ExitAdjust to be these first and last LH dates. 
 #     (Only applicable to non-res projects with no LH PLS or no ExitDate, but with an LH CLS)
-# lh_date is the InformationDate (Non-Res) or DateProvided (ES-NbN) 
-# first_lh_date and last_lh_date are also used to determine days_since_last_lh. And first_lh_date is used for the FTH Inflow status
+# lh_date is the InformationDate (Non-Res) or DateProvided (ES-NbN)
 session$userData$lh_info <- enrollment_categories %>%
   join(
     lh_cls %>% frename(InformationDate = lh_date),
@@ -697,8 +694,7 @@ enrollment_categories_prev <- enrollment_categories_prev %>%
 #  1. Compute lh_date, first_lh_date. and last_lh_date
 #  2. Modify EntryDate and ExitAdjust to be these first and last LH dates. 
 #     (Only applicable to non-res projects with no LH PLS or no ExitDate, but with an LH CLS)
-# lh_date is the InformationDate (Non-Res) or DateProvided (ES-NbN) 
-# first_lh_date and last_lh_date are also used to determine days_since_last_lh. And first_lh_date is used for the FTH Inflow status
+# lh_date is the InformationDate (Non-Res) or DateProvided (ES-NbN)
 session$userData$lh_info_prev <- enrollment_categories_prev %>%
   join(
     lh_cls %>% frename(InformationDate = lh_date),

@@ -501,7 +501,10 @@ get_inflows_and_outflows <- function(all_filtered_w_active_info, chart_type = 'm
             (first_active_date_in_period - prev_active) %between% c(0, 14)
         ) | (
           startDate == reportStart &
-            startDate <= (first_active_date_in_period + 14) &
+            # AS 11/4/26: Removing because it is conceptually flipped 
+            # (should be first_active_date_in_period <= startDate + 14) 
+            # and is redundant/unecessary given the next gap-check condition.
+            # startDate <= first_active_date_in_period + 14 &
             (first_active_date_in_period - prev_active) %between% c(0, 14)
         )
       )
@@ -549,14 +552,17 @@ get_inflows_and_outflows <- function(all_filtered_w_active_info, chart_type = 'm
       
       ### First-Time Homeless  ----------
       first_time_homeless = !active_at_start & 
-        (first_active_date_in_period - pmax(prev_active, prev_exit)) > 730 &
+        first_active_date_in_period - pmax(prev_active, prev_exit, na.rm = TRUE) > 730 &
         first_active_date_in_period != as.Date(Inf),
       
       ### Continuous at Start  ----------
       continuous_at_start = !active_at_start &
-        startDate > reportStart & 
-        startDate <= first_active_date_in_period + 14 &
-        (first_active_date_in_period - prev_active) %between% c(0, 14),
+        startDate > reportStart & # after the first month
+        # AS 11/4/26: Removing because it is conceptually flipped 
+        # (should be first_active_date_in_period <= startDate + 14) 
+        # and is redundant/unecessary given the next gap-check condition.
+        # startDate <= first_active_date_in_period + 14 & # active within first 2 weeks of month
+        (first_active_date_in_period - prev_active) %between% c(0, 14), # no more than 2 weeks since last active
       
       ### Returned / Reengaged ----------
       returned_or_reengaged = !active_at_start & !first_time_homeless & !continuous_at_start &
@@ -701,6 +707,7 @@ get_inflows_and_outflows <- function(all_filtered_w_active_info, chart_type = 'm
       fselect(-first_active_date_in_period, -prev_active)
   }
 
+  browser()
   # inflows_and_outflows[PersonalID == 637203, .(PersonalID, period, EnrollmentID, ProjectType, EntryDate, MoveInDateAdjust, ExitAdjust, InflowTypeDetail, OutflowTypeDetail)]
   return(inflows_and_outflows)
 }
