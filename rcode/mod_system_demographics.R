@@ -162,7 +162,7 @@ build_demog_plot <- function(subtab, prefix, methodology_type, selections, peopl
     plot_df = plot_df_supp,
     selections = selections,
     metric_type = "count",
-    palette_type = "coral",
+    palette_type = "orange",
     methodology_type = methodology_type,
     margin_totals = margin_totals,
     total_count_display = sys_total_count_display(nrow(prep$clean_df), display_var),

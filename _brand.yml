@@ -30,7 +30,9 @@ color:
     
     # data viz 
     sea_green: '#52BFA5'
-    orange: '#E8812A'
+    dark_orange: '#E8812A'
+    light_orange: '#F3C094'
+    very_light_orange: '#FCF2E9'
     dark_purple: '#483075'
     med_purple: '#D5BFE6'
     light_purple: '#D6D1E6'

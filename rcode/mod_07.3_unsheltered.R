@@ -123,8 +123,8 @@ mod_unsheltered_server <- function(id, global_vars) {
       
       unsh_colors <- c(
         "Sheltered" = get_brand_color('dark_grey'),
-        "Unsheltered" = get_brand_color('coral'),
-        'Both' = get_brand_color('light_grey')
+        "Unsheltered" = get_brand_color('dark_orange'),
+        'Both' = get_brand_color('very_light_orange')
       )
 
       ## Run and retrieve output from filter panel submodule -----
