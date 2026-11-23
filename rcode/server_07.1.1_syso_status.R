@@ -117,7 +117,7 @@ render_sankey_plot <- function(plot_data, isExport = FALSE) {
     #   label = sys_total_count_display(sum(plot_data$freq))
     # ) +
     
-    ggtitle(sys_total_count_display(sum(plot_data$freq))) +
+    ggtitle(sys_total_count_display(sum(plot_data$freq), full_unit_of_analysis_display())) +
     
     # remove legend, axis sizing
     theme_void() +

@@ -506,7 +506,7 @@ get_syso_inflow_outflow_annual_plot <- function(id, isExport = FALSE) {
     
     ggtitle(
       paste0(
-        sys_total_count_display(total_clients),
+        sys_total_count_display(total_clients, full_unit_of_analysis_display()),
         "Total Change: ",
         if(total_change > 0) "+" else "", scales::comma(total_change),
         "\n",

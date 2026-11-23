@@ -122,7 +122,8 @@ sys_comp_plot_1var <- function(subtab = 'comp', methodology_type, selection, peo
       # other stuff
       theme_bw() +
       ggtitle(sys_total_count_display(
-        nrow(comp_df)
+        nrow(comp_df),
+        full_unit_of_analysis_display()
       )) +
       labs(caption = "*** indicates the value is suppressed") +
       theme(
@@ -374,7 +375,8 @@ sys_comp_plot_2vars <- function(subtab = 'comp', methodology_type, selections, p
     theme_bw() +
     
     ggtitle(sys_total_count_display(
-      nrow(comp_df)
+      nrow(comp_df),
+      full_unit_of_analysis_display()
     )) +
     labs(caption = "*** indicates the value is suppressed") +
     

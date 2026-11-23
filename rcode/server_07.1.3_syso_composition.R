@@ -65,7 +65,7 @@ syso_comp_plot <- function(methodology_type, selections, isExport = FALSE) {
     palette_type = "purple",
     methodology_type = methodology_type,
     margin_totals = margin_totals,
-    total_count_display = sys_total_count_display(nrow(prep$clean_df)),
+    total_count_display = sys_total_count_display(nrow(prep$clean_df),full_unit_of_analysis_display()),
     isExport = isExport
   )
 }
