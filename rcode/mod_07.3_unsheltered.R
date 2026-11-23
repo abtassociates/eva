@@ -75,28 +75,30 @@ mod_unsheltered_ui <- function(id) {
         )
       ),
       
-      ### Flow -----
+      ### Status -----
       nav_panel(
-        title = headerTab("Unsheltered Flow"),
+        title = headerTab("Unsheltered System Status"),
         navset_underline(
-          id = ns("flow_subtabs"),
+          id = ns("status_subtabs"),
           selected = headerSubTab("Chart"),
           nav_panel(
             title = headerSubTab("Chart"),
-            uiOutput(outputId = ns("flow_filter_selections")) %>%
+            uiOutput(outputId = ns("status_filter_selections")) %>%
               withSpinner(),
-            div(id=ns('flow_vertical_div'),
-                
-                  plotOutput(outputId = ns("flow_chart")) %>% withSpinner(),
-                  br(),
-                  DTOutput(outputId = ns("flow_table")) %>% withSpinner()
-                )
+            br(),
+            plotOutput(outputId = ns("status_chart")) %>% withSpinner()
+            # div(id=ns('flow_vertical_div'),
+            #     
+            #       plotOutput(outputId = ns("flow_chart")) %>% withSpinner(),
+            #       br(),
+            #       DTOutput(outputId = ns("flow_table")) %>% withSpinner()
+            #     )
             )
           ),
           nav_panel(
             title = headerSubTab("Information"),
             br(),
-            tab_unsh_flow_subtabs_information
+            tab_unsh_status_subtabs_information
           )
       ),
       

@@ -106,7 +106,7 @@ toggle_sys_components <- function(prefix = 'syso', cond, init=FALSE) {
                  'unsh' = c(
                    'Unsheltered Distribution' = 'dist',
                    'Unsheltered PIT' = 'pit',
-                   'Unsheltered Flow' = 'flow',
+                   'Unsheltered System Status' = 'status',
                    'Unsheltered Demographics' = 'demog'
                  )
   )
@@ -710,7 +710,6 @@ get_sys_plot_df_2vars <- function(comp_df, var_cols, selections = input$system_c
     }
     return(freq_df)
   }
-  browser()
   # Get a dataframe of the freqs of all combinations
   # along with percents
   freqs <- expand_grid(v1 = var_cols[[selections[1]]], v2 = var_cols[[selections[2]]]) %>%

@@ -958,9 +958,7 @@ tab_unsh_demog_subtabs_information <- HTML("<h4>Placeholder Instructions</h4>")
 
 tab_unsh_pit_subtabs_information <- HTML("<h4>Placeholder Instructions</h4>")
 
-tab_unsh_flow_subtabs_information <- HTML("<h4>Placeholder Instructions</h4>")
-
-tab_unsh_clsdq_subtabs_information <- HTML("<h4>Placeholder Instructions</h4>")
+tab_unsh_status_subtabs_information <- HTML("<h4>Placeholder Instructions</h4>")
 
 
 tabSystemExits_instructions <- HTML("<h4>System Exits</h4>
