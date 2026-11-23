@@ -739,7 +739,7 @@ get_sys_plot_df_2vars <- function(comp_df, var_cols, selections = input$system_c
 # Period-Specific Enrollment Categories ----------------------------------------
 # "expand" the dataset to get repeated rows per period (full + each month)
 # then filter based on the period start and end
-expand_by_periods <- function(dt, chart_type = 'mbm', reportStart = session$userData$ReportStart, reportEnd = session$userData$ReportEnd) {
+expand_by_periods <- function(dt, chart_type = 'mbm', reportStart = session$userData$ReportStart, reportEnd = session$userData$ReportEnd, session = session) {
   if(chart_type == 'mbm'){
     all_periods <- data.table(
       period = factor(names(session$userData$report_dates)),
@@ -797,7 +797,8 @@ get_enrollments_filtered <- function(
     ph_types = ph_project_types,
     out_type = out_project_type,
     non_res_types = non_res_project_types,
-    filter_hh_type = TRUE
+    filter_hh_type = TRUE,
+    filter_pt = TRUE
 ) {
   
   join(
@@ -847,7 +848,8 @@ create_filtered_enrollments_reactive <- function(prefix, prev_yr = FALSE, filter
       syse_hh_type         = input[[paste0(prefix, "_hh_type")]], # Dynamic input access
       syse_level_of_detail = input[[paste0(prefix, "_level_of_detail")]],
       syse_project_type    = input[[paste0(prefix, "_project_type")]],
-      filter_hh_type       = filter_hh_type
+      filter_hh_type       = filter_hh_type,
+      filter_pt            = TRUE
     )
   })
 }

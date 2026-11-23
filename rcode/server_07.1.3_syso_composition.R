@@ -35,7 +35,7 @@ syso_comp_clean_df <- reactive({
 })
 syso_comp_plot <- function(methodology_type, selections, isExport = FALSE) {
   # 1. Run Data Preparation Pipeline
-  prep <- prepare_crosstab_data(syso_comp_clean_df(), selections, methodology_type, subtab = "comp")
+  prep <- prepare_crosstab_data(syso_comp_clean_df(), selections, methodology_type, subtab = "comp",prefix='syso', session=session)
   
   plot_df <- prep$plot_df
   
