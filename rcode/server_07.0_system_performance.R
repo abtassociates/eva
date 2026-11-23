@@ -827,12 +827,22 @@ get_enrollments_filtered <- function(
        (syse_level_of_detail == "HoHsOnly" &
           CorrectedHoH == 1)) &
       
+        (if (filter_pt) {
+          # Project type filter (wrapped in parentheses to preserve logical order of operations)
+          (syse_project_type == "All" |
+             (syse_project_type %in% c("LHRes", "AllRes") & ProjectType %in% lh_res_types) |
+             (syse_project_type %in% c("PHRes", "AllRes") & ProjectType %in% ph_types) |
+             (syse_project_type == "SO" & ProjectType == out_type) |
+             (syse_project_type == "AllNonRes" & ProjectType %in% non_res_types))
+        } else {
+          TRUE
+        })
       # Project type filter (wrapped in parentheses to preserve logical order of operations)
-      (syse_project_type == "All" |
-       (syse_project_type %in% c("LHRes", "AllRes") & ProjectType %in% lh_res_types) |
-       (syse_project_type %in% c("PHRes", "AllRes") & ProjectType %in% ph_types) |
-       (syse_project_type == "SO" & ProjectType == out_type) |
-       (syse_project_type == "AllNonRes" & ProjectType %in% non_res_types))
+      # (syse_project_type == "All" |
+      #  (syse_project_type %in% c("LHRes", "AllRes") & ProjectType %in% lh_res_types) |
+      #  (syse_project_type %in% c("PHRes", "AllRes") & ProjectType %in% ph_types) |
+      #  (syse_project_type == "SO" & ProjectType == out_type) |
+      #  (syse_project_type == "AllNonRes" & ProjectType %in% non_res_types))
     ) |>
     fselect(-VeteranStatus)
 }

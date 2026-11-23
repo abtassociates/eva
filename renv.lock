@@ -1825,29 +1825,27 @@
     },
     "fillpattern": {
       "Package": "fillpattern",
-      "Version": "1.0.2",
+      "Version": "1.0.5",
       "Source": "Repository",
       "Type": "Package",
       "Title": "Patterned Fills for 'ggplot2' and 'grid' Graphics",
-      "Date": "2024-06-24",
-      "Authors@R": "c( person(\"Daniel P.\", \"Smith\", , \"dansmith01@gmail.com\", role  = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0002-2479-2044\")), person(\"Alkek Center for Metagenomics and Microbiome Research\", role = c(\"cph\", \"fnd\")) )",
+      "Authors@R": "c( person( \"Daniel P.\", \"Smith\", email   = \"dansmith01@gmail.com\", role    = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0002-2479-2044\")), person( \"Alkek Center for Metagenomics and Microbiome Research\",  role = c(\"cph\", \"fnd\") ))",
       "Maintainer": "Daniel P. Smith <dansmith01@gmail.com>",
-      "Description": "Adds distinctive yet unobtrusive geometric patterns where solid  color fills are normally used. Patterned figures look just as  professional when viewed by colorblind readers or when printed in black  and white. The dozen included patterns can be customized in terms of scale, rotation, color, fill, line type, and line width. Compatible with the  'ggplot2' package as well as 'grid' graphics.",
+      "Description": "Provides geometric patterns to replace solid color fills in statistical graphics. These patterns ensure figures remain distinguishable when viewed by colorblind readers or when printed in black and white. The included patterns can be customized in terms of scale, rotation, color, fill, line type, and line width. Compatible with the 'ggplot2' package as well as 'grid' graphics.",
       "URL": "https://cmmr.github.io/fillpattern/, https://github.com/cmmr/fillpattern",
       "BugReports": "https://github.com/cmmr/fillpattern/issues",
       "License": "MIT + file LICENSE",
       "Encoding": "UTF-8",
-      "RoxygenNote": "7.3.1",
       "Config/Needs/website": "rmarkdown",
       "Config/testthat/edition": "3",
       "Config/testthat/parallel": "true",
       "Depends": [
-        "R (>= 4.1.0)"
+        "R (>= 4.2.0)"
       ],
       "Imports": [
         "ggplot2 (>= 3.5)",
         "grDevices",
-        "grid (>= 4.1)",
+        "grid",
         "methods",
         "utils"
       ],
@@ -1855,8 +1853,9 @@
         "ragg",
         "testthat (>= 3.0.0)"
       ],
+      "Config/roxygen2/version": "8.0.0",
       "NeedsCompilation": "no",
-      "Author": "Daniel P. Smith [aut, cre] (<https://orcid.org/0000-0002-2479-2044>), Alkek Center for Metagenomics and Microbiome Research [cph, fnd]",
+      "Author": "Daniel P. Smith [aut, cre] (ORCID: <https://orcid.org/0000-0002-2479-2044>), Alkek Center for Metagenomics and Microbiome Research [cph, fnd]",
       "Repository": "CRAN"
     },
     "flextable": {
@@ -2228,8 +2227,8 @@
     },
     "ggalluvial": {
       "Package": "ggalluvial",
-      "Version": "0.12.5",
-      "Source": "Repository",
+      "Version": "0.12.6",
+      "Source": "GitHub",
       "Type": "Package",
       "Title": "Alluvial Plots in 'ggplot2'",
       "Authors@R": "c( person(given = \"Jason Cory\", family = \"Brunson\", role = c(\"aut\", \"cre\"), email = \"cornelioid@gmail.com\"), person(given = \"Quentin D.\", family = \"Read\", role = 'aut'))",
@@ -2268,10 +2267,15 @@
       "BugReports": "https://github.com/corybrunson/ggalluvial/issues",
       "VignetteBuilder": "knitr",
       "RoxygenNote": "7.2.3",
+      "Roxygen": "list(markdown = TRUE)",
       "Encoding": "UTF-8",
-      "NeedsCompilation": "no",
       "Author": "Jason Cory Brunson [aut, cre], Quentin D. Read [aut]",
-      "Repository": "CRAN"
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteUsername": "corybrunson",
+      "RemoteRepo": "ggalluvial",
+      "RemoteRef": "ggnewscale-compat",
+      "RemoteSha": "1b26ef1396c273e91cf204130543eec721f5a985"
     },
     "ggarchery": {
       "Package": "ggarchery",

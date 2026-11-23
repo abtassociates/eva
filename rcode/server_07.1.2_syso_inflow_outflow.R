@@ -515,7 +515,7 @@ get_syso_inflow_outflow_annual_plot <- function(id, isExport = FALSE) {
     ) +
     
     # pattern fills
-    scale_fill_pattern_eva(bg = bar_bg, fg = bar_fg, patterns = bar_patterns, min_size = unit(1, 'mm'), lwd = 2,
+    scale_fill_pattern(bg = bar_bg, fg = bar_fg, patterns = bar_patterns, min_size = unit(1, 'mm'), lwd = 2,
                         breaks = fill_breaks, labels = c("Housed","Homeless","Inflow","Outflow")) +
    
     # distance between bars and x axis line
@@ -672,7 +672,7 @@ get_syso_inflow_outflow_monthly_plot <- function(isExport = FALSE) {
       ) +
       scale_x_discrete(expand = expansion(mult = c(0.045, 0.045))) + # make plto take up more space horizontally
       # pattern fills
-      scale_fill_pattern_eva(bg = bar_bg, fg = bar_fg, patterns = bar_patterns, lwd = 1,
+      scale_fill_pattern(bg = bar_bg, fg = bar_fg, patterns = bar_patterns, lwd = 1,
                           breaks = c('Active at Start: Homeless','Inflow','Outflow','Active at End: Housed')) +
       # Update legend title
       ggtitle(
