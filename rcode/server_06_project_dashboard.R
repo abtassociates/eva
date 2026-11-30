@@ -277,39 +277,39 @@ get_project_dashboard_download_info <- function(orgList = unique(client_count_da
   
   # TIMELINESS
   if(!is.null(tl_df_project_start())){
-    validationStart <- clean_timeliness_df(tl_df_project_start(), record_type = 'start')
+    validationStart <- clean_timeliness_df(tl_df_project_start() %>% fsubset(OrganizationName %in% orgList), record_type = 'start')
   } else {
     validationStart <- NULL
   }
 
   if(!is.null(tl_df_project_exit())){
-    validationExit <- clean_timeliness_df(tl_df_project_exit(), record_type = 'exit')
+    validationExit <- clean_timeliness_df(tl_df_project_exit()%>% fsubset(OrganizationName %in% orgList), record_type = 'exit')
   } else {
     validationExit <- NULL
   }
  
   if(!is.null(tl_df_cls())){
-    validationCLS <- clean_timeliness_df(tl_df_cls(), record_type = 'cls')
+    validationCLS <- clean_timeliness_df(tl_df_cls()%>% fsubset(OrganizationName %in% orgList), record_type = 'cls')
   } else {
     validationCLS <- NULL
   }
 
   if(!is.null(tl_df_nbn())){
-    validationNbN <- clean_timeliness_df(tl_df_nbn(), record_type = 'nbn')
+    validationNbN <- clean_timeliness_df(tl_df_nbn()%>% fsubset(OrganizationName %in% orgList), record_type = 'nbn')
     
   } else {
     validationNbN <- NULL
   }
   
   if(!is.null(tl_df_ce_assess())){
-    validationCEAssess <- clean_timeliness_df(tl_df_ce_assess(), record_type = 'ce_assess')
+    validationCEAssess <- clean_timeliness_df(tl_df_ce_assess()%>% fsubset(OrganizationName %in% orgList), record_type = 'ce_assess')
     
   } else {
     validationCEAssess <- NULL
   }
   
   if(!is.null(tl_df_ce_event())){
-    validationCEEvent <- clean_timeliness_df(tl_df_ce_event(), record_type = 'ce_event')
+    validationCEEvent <- clean_timeliness_df(tl_df_ce_event()%>% fsubset(OrganizationName %in% orgList), record_type = 'ce_event')
     
   } else {
     validationCEEvent <- NULL
