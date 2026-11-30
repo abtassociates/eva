@@ -383,9 +383,11 @@ SESSION TIMEOUT
 }
 
 #proj_bui_hh_plot {
-  margin-right: 6.6%;
+  min-width: 500;
 }
-
+#proj_bui_hh_dt {
+  min-width: 500;
+}
 #bui_hh_type > div > label.btn.radiobtn.btn-outline-primary.disabled {
     background-color: gray;
 }

@@ -1384,9 +1384,9 @@ nav_panel(
                     individual = TRUE,
                     checkIcon = list(yes = icon("check"))
                   ), 
-                  plotOutput("proj_bui_hh_plot", width = "66.6%", height = "500") %>% 
+                  plotOutput("proj_bui_hh_plot", width = "80%", height = "auto") %>% 
                     withSpinner(),
-                  DTOutput("proj_bui_hh_dt", width = "80%", height = "500") %>% 
+                  DTOutput("proj_bui_hh_dt", width = "80%", height = "auto") %>% 
                     withSpinner() 
                   
                 ),

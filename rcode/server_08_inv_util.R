@@ -690,7 +690,7 @@ output$proj_bui_hh_plot <- renderPlot({
           axis.text.y = element_text(size = sys_axis_text_font),
           axis.title.y = element_text(size = sys_axis_text_font),
           plot.title= element_text(hjust = 0.5, size = sys_chart_title_font))
-})
+}, height = 500)
 
 ## Render DT - Utilization Subsets by HouseholdType --------------------
 output$proj_bui_hh_dt <- renderDT({
