@@ -1446,12 +1446,13 @@ nav_panel(
                   ),
                   #### Inventory Availability Type (bui_bed_avail_sys) ------------------
                   pickerInput(
-                    label = "Inventory Availability Type",
                     inputId = "bui_bed_avail_sys",
-                    choices = "All Availability Types", # add other options in 08_inv_util.R
-                    selected = "All Availability Types",
+                    label = "ES Bed/Unit Availability Type",
+                    choices = c("Year-round", "Overflow (ES Only)", "Seasonal (ES Only)"),
+                    selected = c("Year-round", "Overflow (ES Only)", "Seasonal (ES Only)"),
+                    multiple = TRUE,
                     options = pickerOptions(container = "body")
-                  )
+                  ),
                 )
               ),
               navset_underline( # Inventory or Utilization

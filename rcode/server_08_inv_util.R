@@ -874,11 +874,9 @@ sys_inv_filters <- reactive({
     }else{
       paste(format(session$userData$ReportStart, "%m-%d-%Y"), "to", format(session$userData$ReportEnd, "%m-%d-%Y"))
     }, br(),
-    if(input$bui_bed_avail_sys != "All Availability Types"){
-      HTML(glue(
-        "<strong>Inventory Availabiliy Types:</strong> {input$bui_bed_avail_sys} <br>"
-      ))
-    },
+    HTML(glue(
+        "<strong>Inventory Availabiliy Types:</strong> {paste(input$bui_bed_avail_sys, collapse = ', ' )} <br>"
+      )),
     if(input$bui_dedicated != "All Types"){
       HTML(glue(
         "<strong>Dedicated Inventory Type:</strong> {input$bui_dedicated} <br>"
@@ -973,9 +971,7 @@ get_selected_projs <- function(var = "ProjectType", util = FALSE){
     selected_projs <- session$userData$project_level_util_q %>% fungroup
   }
   
-  if(input$bui_bed_avail_sys != "All Availability Types"){ # what is ESBedType?
-    selected_projs <- selected_projs %>% fsubset(Availability %in% input$bui_bed_avail_sys) 
-  }
+  selected_projs <- selected_projs %>% fsubset(Availability %in% input$bui_bed_avail_sys) 
   
   if(var == "ProjectType" & util){
     if(input$bui_sys_line_proj_util == "Homeless Projects"){
@@ -1021,11 +1017,13 @@ summary_sys <- function(pivot_var = "ProjectType", util = FALSE){
   
   selected_projs <- get_selected_projs(var = pivot_var, util = util)
   req(nrow(selected_projs) > 0)
+  
   proj_sum <- summarise_ded(data= selected_projs, grouping_vars = c("PIT", "label", pivot_var), choose = input$bui_dedicated)
   if(input$bui_period_filter_sys != "Points in Time"){
     # get averages over period
     nightly_avg <- nightly_avg(period = period, labels = names(period), projlist = unique(selected_projs$ProjectID),
                                extragroups = c(pivot_var), ded_type = input$bui_dedicated)
+    nightly_avg <- nightly_avg %>% fsubset(Availability %in% input$bui_bed_avail_sys) 
     
     if(input$bui_period_filter =="Quarterly"){ # fix PIT for Quarterly Period (to merge with PIT)
       nightly_avg <- nightly_avg %>% fselect(-PIT) %>% 

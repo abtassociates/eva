@@ -85,15 +85,7 @@ updatePickerInput(session = session,
                   inputId = "bui_HMISprojects",
                   choices = bui_projects)
 
-# on Inventory & Utilization dropdown - System LeveL tab ----
-c_choices <- sort(unique(HMIS_projects_w_active_inv$Availability))
-c_choices[is.na(c_choices)] <- "NA"
-if(length(c_choices) > 1) {
-  c_choices = c( "All Availability Types", c_choices)
-  updatePickerInput(session = session,
-                    inputId = "bui_bed_avail_sys",
-                    choices = c_choices)
-}
+
  
 
 ## Functions -------------------------------------------------------------------
