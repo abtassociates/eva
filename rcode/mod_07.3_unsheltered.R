@@ -87,19 +87,13 @@ mod_unsheltered_ui <- function(id) {
               withSpinner(),
             br(),
             plotOutput(outputId = ns("status_chart")) %>% withSpinner()
-            # div(id=ns('flow_vertical_div'),
-            #     
-            #       plotOutput(outputId = ns("flow_chart")) %>% withSpinner(),
-            #       br(),
-            #       DTOutput(outputId = ns("flow_table")) %>% withSpinner()
-            #     )
-            )
-          ),
+            ),
           nav_panel(
             title = headerSubTab("Information"),
             br(),
             tab_unsh_status_subtabs_information
           )
+        )
       ),
       
       ## Demographics subtab - using mod_system_demog -----
@@ -261,12 +255,23 @@ mod_unsheltered_server <- function(id, global_vars) {
                          chart_colors = unsh_colors)
       })
       
-      output$flow_chart <- renderPlot({
+      ## Unsheltered System Status subtab outputs -----
+      output$status_filter_selections <-renderUI({ 
+        
         req(session$userData$valid_file() == 1 )
         
-        unsh_client_enrl_filt() %>% 
-          ## universe for this chart is clients with Unsheltered or Both enrollments
-          fsubset(!is.na(homeless_type_full_period) & !(homeless_type_full_period %in% c('Sheltered','PH Only'))) 
+        sys_detailBox(
+          detail_type = 'unsh',
+          methodology_type = filter_vals$methodology_type(),
+          cur_project_types = filter_vals$project_type(),
+          startDate = session$userData$ReportStart,
+          endDate = session$userData$ReportEnd,
+          age = filter_vals$age(),
+          spec_pops = filter_vals$spec_pops(),
+          race_eth = filter_vals$race_ethnicity()
+        )
+        
+      })
       })
       
       ## PIT subtab outputs -----
