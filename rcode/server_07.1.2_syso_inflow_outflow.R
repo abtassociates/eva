@@ -1,53 +1,7 @@
-# Factor levels for Inflow and Outflow types -----------------------------------
-active_at_levels <- c(
-  "Housed",
-  "Homeless"
-)
 
-# All possible levels
-inflow_detail_levels <- c(
-  "First-Time Homeless", 
-  "Returned from Permanent",
-  "Re-engaged from Non-Permanent",
-  "Continuous at Start",
-  "Unknown",
-  "First-of-Month Exit",
-  "something's wrong"
-)
-
-outflow_detail_levels <- c(
-  "Exited, Non-Permanent",
-  "Exited, Permanent",
-  "Continuous at End",
-  "Last-of-Month Entry",
-  "Inactive",
-  "something's wrong"
-)
-
-# Levels for detail chart
-inflow_chart_detail_levels <- c(
-  "First-Time Homeless", 
-  "Returned from Permanent",
-  "Re-engaged from Non-Permanent"
-)
-
-outflow_chart_detail_levels <- c(
-  "Exited, Non-Permanent",
-  "Exited, Permanent",
-  "Inactive"
-)
-
-inflow_outflow_levels <- c("Inflow","Outflow")
 
 mbm_inflow_levels <- c("Active at Start: Homeless", "Inflow")
 mbm_outflow_levels <- c("Outflow", "Active at End: Housed")
-
-# Levels for summary chart
-inflow_summary_chart_levels <- c(
-  "Active at Start",
-  "Inflow",
-  "something's wrong"
-)
 
 outflow_summary_chart_levels <- c(
   "Outflow",
