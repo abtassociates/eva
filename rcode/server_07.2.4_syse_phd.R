@@ -78,10 +78,10 @@ syse_phd_plot <- function(methodology_type, selections, isExport = FALSE) {
   logToConsole(session, paste0("In syse_phd_plot, where methodology_type = ", methodology_type, " and selections = ", selections, collapse = ", "))
   
   # 1. Prep Total Exits Universe
-  total_prep <- prepare_crosstab_data(syse_phd_raw_exits(), selections, methodology_type, subtab = "exits")
+  total_prep <- prepare_crosstab_data(syse_phd_raw_exits(), selections, methodology_type, subtab = "exits", prefix='syse', session = session)
   
   # 2. Prep Permanent Housing (PH) Exits Universe
-  ph_prep  <- prepare_crosstab_data(syse_phd_ph_exits(), selections, methodology_type, subtab = "exits")
+  ph_prep  <- prepare_crosstab_data(syse_phd_ph_exits(), selections, methodology_type, subtab = "exits",prefix='syse', session = session)
   
   # 3. Suppress Total Counts & Join with PH Counts
   plot_df_supp <- total_prep$plot_df %>% 

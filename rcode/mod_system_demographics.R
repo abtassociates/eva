@@ -335,11 +335,11 @@ build_demographic_heatmap <- function(plot_df,
     scale_color_identity()
   
   # 5. Handle Discrete Axis Scales (1D vs 2D)
-  y_labels <- get_selection_cats(y_var, methodology_type)#, type = ifelse(metric_type == "ratio", "exits", "overview"))
+  y_labels <- get_selection_cats(y_var, methodology_type)
   y_labels_names <- if (is.null(names(y_labels))) y_labels else names(y_labels)
   
   if (is_2d) {
-    x_labels <- get_selection_cats(x_var, methodology_type)#, type = ifelse(metric_type == "ratio", "exits", "overview"))
+    x_labels <- get_selection_cats(x_var, methodology_type)
     x_labels_names <- if (is.null(names(x_labels))) x_labels else names(x_labels)
     
     if (methodology_type == 1 && !is.null(margin_totals)) {

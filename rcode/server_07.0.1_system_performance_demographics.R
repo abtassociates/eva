@@ -39,122 +39,7 @@ sys_demographics_selection_info <- function(type = 'overview', selection){
   return(df)
 }
 
-get_selection_cats <- function(selection,type = 'overview') {
-  # this gets all the categories of the selected variable
-  # this is used to make sure even empty categories are included in the chart
-  methodology_type <- switch(type,
-                             'overview' = input$syso_methodology_type,
-                             'exits' = input$syse_methodology_type)
-  return(
-    switch(
-      selection,
-      "Age" = sys_age_cats,
-      "All Races/Ethnicities" = get_race_ethnicity_vars("All", methodology_type = methodology_type, 
-                                                        race_ethnicity_func = sys_race_ethnicity_cats),
-      "Grouped Races/Ethnicities" = get_race_ethnicity_vars("Grouped", methodology_type = methodology_type, 
-                                                            race_ethnicity_func = sys_race_ethnicity_cats),
-      #"Domestic Violence" = sys_dv_pops, VL 9/20/24: Not including for launch
-      # Update Veteran status codes to 1/0, because that's how the underlying data are
-      # we don't do that in the original hardcodes.R list 
-      # because the character versions are needed for the waterfall chart
-      "Veteran Status (Adult Only)" = {
-        sys_veteran_pops$Veteran <- 1
-        sys_veteran_pops$`Non-Veteran/Unknown` <- 0
-        sys_veteran_pops
-      }
-      # "Homelessness Type" = c("Homelessness Type1", "Homelessness Type2") # Victoria, 8/15/24: Not including this for Launch
-    )
-    
-  )
-}
 
-get_sys_plot_df_1var <- function(comp_df, var_col, selection) {
-  # if number of variables associated with selection > 1, then they're dummies
-  if (length(var_col) > 1) {
-    plot_df <- comp_df %>%
-      pivot(
-        how="longer",
-        ids = "PersonalID",
-        names = list(selection, "n")
-      ) %>%
-      fgroup_by(selection) %>%
-      fsummarize(n = fsum(n))
-    
-  } else {
-    plot_df <- as.data.frame(table(comp_df[[var_col]]))
-    names(plot_df) <- c(selection, "n")
-    
-    if(selection == "Domestic Violence Status") {
-      plot_df <- plot_df %>% 
-        rowbind(
-          tibble(
-            `Domestic Violence Status` = "DVTotal",
-            n = plot_df %>% 
-              fsubset(`Domestic Violence Status` != "NotDV") %>%
-              fsum(n)
-          )
-        )
-    }
-  }
-  return(plot_df)
-}
-
-get_sys_plot_df_2vars <- function(comp_df, var_cols, selections) {
-  
-  # Function to process each combination of the variables underlying the all-served
-  # selections E.g. if Age and Race (and Method 1),
-  # then we'd combine 0 to 12 with White, 0 to 12 with Black,
-  # 13 to 24 with White, etc.
-  process_combination <- function(v1, v2, comp_df, var_cols, selections, session = session) {
-    logToConsole(session, glue("processing combination of {v1} and {v2}"))
-    freq_df <- as.data.frame(table(comp_df[[v1]], comp_df[[v2]]))
-    names(freq_df) <- c(
-      selections[1],
-      selections[2],
-      "n"
-    )
-    
-    # for selections comprised of multiple (binary/dummy) vars (e.g. Race), 
-    # filter to the 1s and change the 1 to the variable name
-    for (i in seq_along(selections)) {
-      v <- get(paste0("v", i))
-      vname <- sym(selections[i])
-      var_cats <- var_cols[[vname]]
-      if (length(var_cats) > 1) {
-        freq_df <- freq_df %>%
-          filter(!!vname == 1) %>%
-          mutate(!!vname := v)
-      }
-    }
-    return(freq_df)
-  }
-  # Get a dataframe of the freqs of all combinations
-  # along with percents
-  freqs <- expand_grid(v1 = var_cols[[selections[1]]], v2 = var_cols[[selections[2]]]) %>%
-    pmap_dfr(~ process_combination(..1, ..2, comp_df, session = session)) # %>%
-  # mutate(pct = (n / sum(n, na.rm = TRUE)))
-  
-  # Handle DV, since the "Total" is not an actual value of DomesticViolenceCategory.
-  if ("Domestic Violence Status" %in% selections) {
-    dv_totals <- freqs %>%
-      fsubset(`Domestic Violence Status` %in% c("DVFleeing", "DVNotFleeing")) %>%
-      fgroup_by(!!sym(
-        ifelse(
-          selections[1] == "Domestic Violence Status",
-          selections[2],
-          selections[1]
-        )
-      )) %>%
-      fsummarize(
-        `Domestic Violence Status` = "DVTotal",
-        n = fsum(n)
-      ) #,
-    # pct = sum(pct, na.rm = TRUE))
-    freqs <- rowbind(freqs, dv_totals)
-  }
-  
-  return(freqs)
-}
 
 build_demographic_heatmap <- function(plot_df, 
                                       selections, 
@@ -220,11 +105,11 @@ build_demographic_heatmap <- function(plot_df,
     scale_color_identity()
   
   # 5. Handle Discrete Axis Scales (1D vs 2D)
-  y_labels <- get_selection_cats(y_var, type = ifelse(metric_type == "ratio", "exits", "overview"))
+  y_labels <- get_selection_cats(y_var, methodology_type)
   y_labels_names <- if (is.null(names(y_labels))) y_labels else names(y_labels)
   
   if (is_2d) {
-    x_labels <- get_selection_cats(x_var, type = ifelse(metric_type == "ratio", "exits", "overview"))
+    x_labels <- get_selection_cats(x_var, methodology_type)
     x_labels_names <- if (is.null(names(x_labels))) x_labels else names(x_labels)
     
     if (methodology_type == 1 && !is.null(margin_totals)) {
@@ -304,42 +189,6 @@ build_demographic_heatmap <- function(plot_df,
     )
 }
 
-prepare_crosstab_data <- function(clean_df, selections, methodology_type, subtab = 'comp') {
-  # 1. Enforce Race/Ethnicity ordering (2D)
-  if (length(selections) == 2 && selections[1] %in% c("All Races/Ethnicities", "Grouped Races/Ethnicities")) {
-    selections <- c(selections[2], selections[1])
-  }
-  
-  # 2. Extract dynamic variable columns & filter applicables
-  var_cols <- get_var_cols(methodology_type)
-  sel_cols <- unname(unlist(var_cols[selections]))
-  
-  # 4. Generate frequency table (1D vs 2D)
-  plot_df <- if (length(selections) == 1) {
-    get_sys_plot_df_1var(clean_df, var_cols[[selections]], selection = selections)
-  } else {
-    get_sys_plot_df_2vars(clean_df, var_cols, selections = selections)
-  }
-  
-  toggle_download_buttons(subtab, plot_df)
-  
-  # 5. Factor Level Assignment & Labeling
-  type <- if (subtab == 'comp') 'overview' else 'exits'
-  for (sel in selections) {
-    cats <- get_selection_cats(sel, type = type)
-    cat_labels <- if (is.null(names(cats))) cats else names(cats)
-    plot_df[[sel]] <- factor(plot_df[[sel]], levels = cats, labels = cat_labels, ordered = (length(selections) == 1))
-  }
-  
-  # 6. Complete missing grid combinations (2D only)
-  if (length(selections) == 2) {
-    plot_df <- plot_df %>%
-      complete(!!!syms(selections)) %>%
-      replace(is.na(.), 0)
-  }
-  
-  list(clean_df = clean_df, plot_df = plot_df)
-}
 
 calc_margin_totals <- function(df, row_var, col_var, value_var = "n") {
   h_total <- df %>%

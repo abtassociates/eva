@@ -1052,7 +1052,7 @@ sys_demographics_selection_info <- function(type = 'overview', selection = input
   return(df)
 }
 
-get_selection_cats <- function(selection,methodology_type){#,type = 'overview') {
+get_selection_cats <- function(selection,methodology_type){
   # this gets all the categories of the selected variable
   # this is used to make sure even empty categories are included in the chart
   # methodology_type <- switch(type,
