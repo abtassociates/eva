@@ -569,7 +569,7 @@ render_unsh_sankey_data <- function(period_data = unsh_period_specific_data(), c
   
   cat_order <- unique(plot_data3$End)
   unsh_sankey_bar_colors <- bar_colors[c("Active at Start: Homeless", "Inflow","Outflow","Active at End: Housed",
-                                         "Enrolled, Homeless","Exited, Permanent", "Enrolled, Housed","Exited, Non-Permanent")]
+                                         "Enrolled, Homeless","Exited, Permanent", "Enrolled, Housed","Exited, Non-Permanent","Inactive")]
   
   unsh_sankey_bar_colors <- c(unsh_sankey_bar_colors, 
                               c('Sheltered' = get_brand_color('med_grey'),#73655E', 
@@ -578,15 +578,28 @@ render_unsh_sankey_data <- function(period_data = unsh_period_specific_data(), c
   unsh_sankey_bar_colors['Active at Start'] <- get_brand_color('med_grey')
   
   ## set up pattern fills for Period Start and Period End strata
-  if('Both' %in% plot_data3$Middle){
-    stratum_bg <- c('transparent',unsh_sankey_bar_colors['Inflow'],'transparent','transparent','transparent',unsh_sankey_bar_colors['Exited, Non-Permanent'],'transparent',unsh_sankey_bar_colors['Exited, Permanent'],'transparent')
-    stratum_fg <- c(unsh_sankey_bar_colors['Active at Start'],'black',unsh_sankey_bar_colors[c('Sheltered','Unsheltered','Both')],'black',unsh_sankey_bar_colors['Enrolled, Homeless'],'black',unsh_sankey_bar_colors['Enrolled, Housed'])
-    stratum_patterns <- c('','grid_solid','','','','stripe120_longdash','','stripe120_longdash','')
+  if('Inactive' %in% plot_data3$End){
+    if('Both' %in% plot_data3$Middle){
+      stratum_bg <- c('transparent',unsh_sankey_bar_colors['Inflow'],'transparent','transparent','transparent',unsh_sankey_bar_colors['Exited, Non-Permanent'],'transparent','transparent',unsh_sankey_bar_colors['Exited, Permanent'],'transparent')
+      stratum_fg <- c(unsh_sankey_bar_colors['Active at Start'],'black',unsh_sankey_bar_colors[c('Sheltered','Unsheltered','Both')],'black',unsh_sankey_bar_colors['Inactive'],unsh_sankey_bar_colors['Enrolled, Homeless'],'black',unsh_sankey_bar_colors['Enrolled, Housed'])
+      stratum_patterns <- c('','grid_solid','','','','stripe120_longdash','','','stripe120_longdash','')
+    } else {
+      stratum_bg <- c('transparent',unsh_sankey_bar_colors['Inflow'],'transparent','transparent',unsh_sankey_bar_colors['Exited, Non-Permanent'],'transparent','transparent',unsh_sankey_bar_colors['Exited, Permanent'],'transparent')
+      stratum_fg <- c(unsh_sankey_bar_colors['Active at Start'],'black',unsh_sankey_bar_colors[c('Sheltered','Unsheltered')],'black',unsh_sankey_bar_colors['Inactive'],unsh_sankey_bar_colors['Enrolled, Homeless'],'black',unsh_sankey_bar_colors['Enrolled, Housed'])
+      stratum_patterns <- c('',mbm_pattern_fills['Inflow'],'','',mbm_pattern_fills['Exited, Non-Permanent'],'','',mbm_pattern_fills['Exited, Non-Permanent'],'')
+    }
   } else {
-    stratum_bg <- c('transparent',unsh_sankey_bar_colors['Inflow'],'transparent','transparent',unsh_sankey_bar_colors['Exited, Non-Permanent'],'transparent',unsh_sankey_bar_colors['Exited, Permanent'],'transparent')
-    stratum_fg <- c(unsh_sankey_bar_colors['Active at Start'],'black',unsh_sankey_bar_colors[c('Sheltered','Unsheltered')],'black',unsh_sankey_bar_colors['Enrolled, Homeless'],'black',unsh_sankey_bar_colors['Enrolled, Housed'])
-    stratum_patterns <- c('',mbm_pattern_fills['Inflow'],'','',mbm_pattern_fills['Exited, Non-Permanent'],'',mbm_pattern_fills['Exited, Non-Permanent'],'')
+    if('Both' %in% plot_data3$Middle){
+      stratum_bg <- c('transparent',unsh_sankey_bar_colors['Inflow'],'transparent','transparent','transparent',unsh_sankey_bar_colors['Exited, Non-Permanent'],'transparent',unsh_sankey_bar_colors['Exited, Permanent'],'transparent')
+      stratum_fg <- c(unsh_sankey_bar_colors['Active at Start'],'black',unsh_sankey_bar_colors[c('Sheltered','Unsheltered','Both')],'black',unsh_sankey_bar_colors['Enrolled, Homeless'],'black',unsh_sankey_bar_colors['Enrolled, Housed'])
+      stratum_patterns <- c('','grid_solid','','','','stripe120_longdash','','stripe120_longdash','')
+    } else {
+      stratum_bg <- c('transparent',unsh_sankey_bar_colors['Inflow'],'transparent','transparent',unsh_sankey_bar_colors['Exited, Non-Permanent'],'transparent',unsh_sankey_bar_colors['Exited, Permanent'],'transparent')
+      stratum_fg <- c(unsh_sankey_bar_colors['Active at Start'],'black',unsh_sankey_bar_colors[c('Sheltered','Unsheltered')],'black',unsh_sankey_bar_colors['Enrolled, Homeless'],'black',unsh_sankey_bar_colors['Enrolled, Housed'])
+      stratum_patterns <- c('',mbm_pattern_fills['Inflow'],'','',mbm_pattern_fills['Exited, Non-Permanent'],'',mbm_pattern_fills['Exited, Non-Permanent'],'')
+    }
   }
+ 
   
   g2 <- ggplot(data = plot_data3 %>% to_lodes_form(axes=1:3),
                aes(x = x, stratum = stratum, y = freq, alluvium = alluvium)
