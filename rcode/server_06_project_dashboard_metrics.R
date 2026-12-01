@@ -144,7 +144,7 @@ METRIC_DEFINITIONS <- list(
   "  Average Household Size" = list(
     dt_key         = "avg_hh_size",
     unit           = "people",
-    calc_func      = function(dt) fmean(dt$hh_size),
+    calc_func      = function(dt) round(fmean(dt$hh_size), digits=1),
     applies        = function(pt) TRUE,
     show_KPI       = function(pt) FALSE,
     export_only    = TRUE,
@@ -258,7 +258,7 @@ METRIC_DEFINITIONS <- list(
       denom <- fsum(dt$denom)
       if (denom > 0) fsum(dt$successful_exit) / denom else NA_real_
     },
-    calc_func_det  = function(dt) {fsum(dt$successful_exit)},
+    calc_func_det  = function(dt) fsum(dt$successful_exit),
     applies        = function(pt) TRUE,
     show_KPI       = function(pt) TRUE,
     export_only    = FALSE,
@@ -287,7 +287,7 @@ METRIC_DEFINITIONS <- list(
   "Average Length of Participation in Days" = list(
     dt_key         = "length_of_participation",
     unit           = "days",
-    calc_func      = function(dt) fmean(dt$length_of_participation),
+    calc_func      = function(dt) round(fmean(dt$length_of_participation)),
     applies        = function(pt) pt %in% c(non_res_project_types, ph_project_types),
     show_KPI       = function(pt) pt %in% non_res_project_types,
     export_only    = FALSE,
@@ -296,7 +296,7 @@ METRIC_DEFINITIONS <- list(
   "  Average Length of Participation in Days - Leavers" = list(
     dt_key         = "length_of_participation",
     unit           = "days",
-    calc_func      = function(dt) fmean(get_leavers(dt)$length_of_participation),
+    calc_func      = function(dt) round(fmean(get_leavers(dt)$length_of_participation)),
     applies        = function(pt) pt %in% c(non_res_project_types, ph_project_types),
     show_KPI       = function(pt) FALSE,
     export_only    = TRUE,
@@ -305,7 +305,7 @@ METRIC_DEFINITIONS <- list(
   "  Average Length of Participation in Days - Stayers" = list(
     dt_key         = "length_of_participation",
     unit           = "days",
-    calc_func      = function(dt) fmean(get_stayers(dt)$length_of_participation),
+    calc_func      = function(dt) round(fmean(get_stayers(dt)$length_of_participation)),
     applies        = function(pt) pt %in% c(non_res_project_types, ph_project_types),
     show_KPI       = function(pt) FALSE,
     export_only    = TRUE,
@@ -343,7 +343,7 @@ METRIC_DEFINITIONS <- list(
   "Average Length of Stay in Residence in Days" = list(
     dt_key         = "los",
     unit           = "days",
-    calc_func      = function(dt) fmean(dt$los_res),
+    calc_func      = function(dt) round(fmean(dt$los_res)),
     applies        = function(pt) pt %in% project_types_w_beds,
     show_KPI       = function(pt) pt %in% project_types_w_beds,
     export_only    = FALSE,
@@ -352,7 +352,7 @@ METRIC_DEFINITIONS <- list(
   "  Average Length of Stay in Residence in Days - Leavers" = list(
     dt_key         = "los",
     unit           = "days",
-    calc_func      = function(dt) fmean(get_leavers(dt)$los_res),
+    calc_func      = function(dt) round(fmean(get_leavers(dt)$los_res)),
     applies        = function(pt) pt %in% project_types_w_beds,
     show_KPI       = function(pt) FALSE,
     export_only    = TRUE,
@@ -361,7 +361,7 @@ METRIC_DEFINITIONS <- list(
   "  Average Length of Stay in Residence in Days - Stayers" = list(
     dt_key         = "los",
     unit           = "days",
-    calc_func      = function(dt) fmean(get_stayers(dt)$los_res),
+    calc_func      = function(dt) round(fmean(get_stayers(dt)$los_res)),
     applies        = function(pt) pt %in% project_types_w_beds,
     show_KPI       = function(pt) FALSE,
     export_only    = TRUE,
@@ -399,7 +399,7 @@ METRIC_DEFINITIONS <- list(
   "Average Time to Housing Move-In in Days" = list(
     dt_key         = "time_to_movein",
     unit           = "days",
-    calc_func      = function(dt) fmean(dt$time_to_move_in),
+    calc_func      = function(dt) round(fmean(dt$time_to_move_in)),
     applies        = function(pt) pt %in% ph_project_types,
     show_KPI       = function(pt) pt %in% ph_project_types,
     export_only    = FALSE,
@@ -408,7 +408,7 @@ METRIC_DEFINITIONS <- list(
   "  Average Time to Housing Move-In in Days - Leavers" = list(
     dt_key         = "time_to_movein",
     unit           = "days",
-    calc_func      = function(dt) fmean(get_leavers(dt)$time_to_move_in),
+    calc_func      = function(dt) round(fmean(get_leavers(dt)$time_to_move_in)),
     applies        = function(pt) pt %in% ph_project_types,
     show_KPI       = function(pt) FALSE,
     export_only    = TRUE,
@@ -417,7 +417,7 @@ METRIC_DEFINITIONS <- list(
   "  Average Time to Housing Move-In in Days - Stayers" = list(
     dt_key         = "time_to_movein",
     unit           = "days",
-    calc_func      = function(dt) fmean(get_stayers(dt)$time_to_move_in),
+    calc_func      = function(dt) round(fmean(get_stayers(dt)$time_to_move_in)),
     applies        = function(pt) pt %in% ph_project_types,
     show_KPI       = function(pt) FALSE,
     export_only    = TRUE,
