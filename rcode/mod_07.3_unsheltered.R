@@ -313,6 +313,21 @@ mod_unsheltered_server <- function(id, global_vars) {
           Full = period_data
         ))
       })
+      
+      output$status_chart <- renderPlot({
+        logToConsole(session, "in unsh_status_ui_chart")
+        req(session$userData$valid_file() == 1 )
+        
+        validate_chart(unsh_status_chart_validation())
+        
+        render_unsh_sankey_data(period_data = unsh_period_specific_data(), client_df = unsh_client_enrl_filt(),
+                                display_var = unsh_full_unit_of_analysis_display())
+        
+      },
+      alt = "A Sankey diagram of the end-of-year housing status of clients that had unsheltered enrollments in the homeless system at the start of the report period.",
+      width = ifelse(isTRUE(getOption("shiny.testmode")), 1113, "auto"))
+  
+      
       ## PIT subtab outputs -----
       output$pit_table <- renderDT({
         req(session$userData$valid_file() == 1)
@@ -423,6 +438,7 @@ get_unsheltered_universe <- function(enrl, client, session){
   
   active_enrl <- get_active_spans(enrl,enrl, 
                                   session$userData$lh_info, session$userData$ReportStart, session$userData$ReportEnd)
+  
   enrl_joined <- join(enrl, active_enrl, how='left', multiple=TRUE) %>% 
     fsubset(active_in_full_period)
   
@@ -491,4 +507,145 @@ build_dist_chart <- function(dist_enrl, filter_vals, level_of_detail, chart_colo
   # } else if (show_legend == TRUE){
   # }
   
+}
+
+render_unsh_sankey_data <- function(period_data = unsh_period_specific_data(), client_df = unsh_client_enrl_filt(), display_var = unsh_full_unit_of_analysis_display()){
+  hl_type <- client_df %>% 
+    fsubset(!is.na(homeless_type_full_period) & homeless_type_full_period %in% c('Sheltered','Unsheltered','Both')) %>% 
+    fselect('PersonalID', 'homeless_type_full_period') %>% 
+    funique()
+  
+  plot_data <- join(hl_type, period_data$Full %>% 
+                      fselect(PersonalID, InflowTypeSummary, OutflowTypeDetail))#get_sankey_data()
+  
+  plot_data2 <- plot_data %>%
+    fmutate(homeless_type_full_period = factor(homeless_type_full_period)) %>% 
+    fcount(Begin = InflowTypeSummary, Middle = homeless_type_full_period, End = OutflowTypeDetail, name = "freq") %>% 
+    fmutate(
+      Begin = fct_drop(Begin, inflow_summary_chart_levels),
+      Middle = factor(Middle, levels=c('Sheltered','Unsheltered','Both')),
+      End = fct_recode(End, 'Enrolled, Homeless' = 'Homeless', 'Enrolled, Housed' = 'Housed'),
+      End = fct_relevel(End, rev(c('Enrolled, Housed','Exited, Permanent','Inactive', 'Enrolled, Homeless','Exited, Non-Permanent')))
+    )
+  
+  plot_data3 <- join(plot_data2,
+                     plot_data2 %>%  
+                       fgroup_by(Begin) %>%
+                       fsummarise(cumfreq = fsum(freq)) %>%
+                       fungroup() %>%
+                       roworder(-Begin) %>%
+                       fmutate(
+                         ystart = flag(cumfreq, fill = 0),
+                         yend = ystart + cumfreq
+                       )
+                     , on='Begin',how='left')
+  
+  begin_labels <- plot_data2 %>%
+    fgroup_by(Begin) %>%
+    fsummarize(freq = fsum(freq)) %>%
+    roworder(-Begin) %>%
+    fmutate(label_pos = fcumsum(freq) - freq/2,
+            Middle = 0,
+            End = 0,
+            Begin = glue("{format(freq, big.mark=',', scientific=FALSE, trim = TRUE)} {Begin}"))
+  
+  middle_labels <- plot_data2 %>%
+    fgroup_by(Middle) %>%
+    fsummarize(freq = fsum(freq)) %>%
+    roworder(-Middle) %>%
+    fmutate(label_pos = fcumsum(freq)- freq/2,
+            Begin = 0,
+            End = 0,
+            Middle = glue("{format(freq, big.mark=',', scientific=FALSE, trim = TRUE)} {Middle}"))
+  
+  end_labels <- plot_data2 %>%
+    fgroup_by(End) %>%
+    fsummarize(freq = fsum(freq)) %>%
+    roworder(-End) %>%
+    fmutate(label_pos = fcumsum(freq) - freq/2,
+            Begin = 0,
+            Middle = 0,
+            End = glue("{format(freq, big.mark=',', scientific=FALSE, trim = TRUE)} {End}"))
+  
+  cat_order <- unique(plot_data3$End)
+  unsh_sankey_bar_colors <- bar_colors[c("Active at Start: Homeless", "Inflow","Outflow","Active at End: Housed",
+                                         "Enrolled, Homeless","Exited, Permanent", "Enrolled, Housed","Exited, Non-Permanent")]
+  
+  unsh_sankey_bar_colors <- c(unsh_sankey_bar_colors, 
+                              c('Sheltered' = get_brand_color('med_grey'),#73655E', 
+                                'Unsheltered' = get_brand_color('dark_orange'),'Both' = get_brand_color('med_grey')))
+  names(unsh_sankey_bar_colors)[1] <- "Active at Start" 
+  unsh_sankey_bar_colors['Active at Start'] <- get_brand_color('med_grey')
+  
+  ## set up pattern fills for Period Start and Period End strata
+  if('Both' %in% plot_data3$Middle){
+    stratum_bg <- c('transparent',unsh_sankey_bar_colors['Inflow'],'transparent','transparent','transparent',unsh_sankey_bar_colors['Exited, Non-Permanent'],'transparent',unsh_sankey_bar_colors['Exited, Permanent'],'transparent')
+    stratum_fg <- c(unsh_sankey_bar_colors['Active at Start'],'black',unsh_sankey_bar_colors[c('Sheltered','Unsheltered','Both')],'black',unsh_sankey_bar_colors['Enrolled, Homeless'],'black',unsh_sankey_bar_colors['Enrolled, Housed'])
+    stratum_patterns <- c('','grid_solid','','','','stripe120_longdash','','stripe120_longdash','')
+  } else {
+    stratum_bg <- c('transparent',unsh_sankey_bar_colors['Inflow'],'transparent','transparent',unsh_sankey_bar_colors['Exited, Non-Permanent'],'transparent',unsh_sankey_bar_colors['Exited, Permanent'],'transparent')
+    stratum_fg <- c(unsh_sankey_bar_colors['Active at Start'],'black',unsh_sankey_bar_colors[c('Sheltered','Unsheltered')],'black',unsh_sankey_bar_colors['Enrolled, Homeless'],'black',unsh_sankey_bar_colors['Enrolled, Housed'])
+    stratum_patterns <- c('',mbm_pattern_fills['Inflow'],'','',mbm_pattern_fills['Exited, Non-Permanent'],'',mbm_pattern_fills['Exited, Non-Permanent'],'')
+  }
+  
+  g2 <- ggplot(data = plot_data3 %>% to_lodes_form(axes=1:3),
+               aes(x = x, stratum = stratum, y = freq, alluvium = alluvium)
+  ) +
+    ## add alluvial flow lines
+    geom_flow(aes(fill=stratum), alpha = 0.8, aes.flow='backward') +
+    
+    # Bar (Text) Labels
+    geom_text(
+      data = begin_labels,
+      aes(x = 1, y = label_pos, label = Begin), 
+      hjust = 1,
+      nudge_x = -0.2,
+      size = sys_chart_text_font,inherit.aes = F
+    ) +
+    
+    geom_text(
+      data = end_labels,
+      aes(x = 1, y = label_pos, label = End), 
+      hjust = 0,
+      nudge_x = 2.2,
+      size = sys_chart_text_font,inherit.aes = F
+    ) +
+    
+    #Color for alluvial flow borders
+    scale_color_manual(values = unsh_sankey_bar_colors) +
+    #Color for End stratum and alluvial flows
+    scale_fill_manual(values = unsh_sankey_bar_colors) +
+    
+    ## use ggnewscale package to reset scales for pattern fill
+    new_scale_fill() +
+    ## add boxes at end with pattern fills
+    geom_stratum(aes(fill=stratum)) +
+    fillpattern::scale_fill_pattern(bg = stratum_bg,
+                                    fg = stratum_fg,
+                                    patterns = unname(stratum_patterns), min_size = unit(1, 'mm')) +
+    geom_label(
+      data = middle_labels,
+      aes(x = 1, y = label_pos, label = Middle), 
+      hjust = 0.5,
+      nudge_x = 1,
+      size = sys_chart_text_font,inherit.aes = F
+    ) +
+    # X Axis Labels
+    scale_x_discrete(label = c("Period Start + Inflow", "During Period","Period End"),
+                     limits = c("Begin","Middle","End"),
+                     expand = c(0.5, 0.5)) +
+    labs(title = sys_total_count_display(sum(plot_data3$freq), display_var)) +
+    
+    theme_void() +
+    theme(
+      legend.position = "none",
+      axis.text.x = element_text(
+        color = "black",
+        size = get_adj_font_size(sys_axis_text_font, isExport = F),
+        vjust = 2.5
+      ),
+      plot.title = element_text(size = sys_chart_title_font, hjust = 0.5)
+    )
+  
+  return(g2)
 }
