@@ -272,8 +272,47 @@ mod_unsheltered_server <- function(id, global_vars) {
         )
         
       })
+      
+      unsh_status_chart_validation <- reactive({
+        eval_chart_validity(counts = fnrow(unsh_people_universe_demog()), min_count = 10, session = session)
       })
       
+      # Get period-specific universe_ppl_flag datasets ---------------------------
+      unsh_period_specific_data <- reactive({
+        req(!is.null(global_vars$imported_name) | isTRUE(global_vars$in_demo_mode))
+        logToConsole(session, "in unsh_period_specific_data")
+        
+        empty_return <- list(Full = data.table(), Months = data.table())
+        
+        # Get filtered records based on user selection
+        filtered_enrollments <- unsh_enrollments_filtered()
+        filtered_clients <- unsh_client_categories_filtered() 
+        
+        # If either are empty, return empty
+        if(nrow(filtered_clients) == 0 || nrow(filtered_enrollments) == 0) return(empty_return)
+        
+        # Apply all filters
+        all_filtered <- filtered_enrollments %>% 
+          join( 
+            if(!IN_DEV_MODE) fselect(filtered_clients, PersonalID) else filtered_clients,
+            on = "PersonalID",
+            how = "inner"
+          )
+      
+        period_data <- all_filtered %>% 
+          expand_by_periods(chart_type = 'unsh_status', session = session) %>% # expand/repeat enrollments across periods
+          get_active_info(all_filtered, lh_info_df = session$userData$lh_info,
+                          reportStart = session$userData$ReportStart,
+                          reportEnd = session$userData$ReportEnd) %>%
+          get_inflows_and_outflows(chart_type='unsh_status', session=session)
+        
+        exportTestValues(period_data = period_data)
+        
+        # Split into months and full-period datasets
+        return(list(
+          Full = period_data
+        ))
+      })
       ## PIT subtab outputs -----
       output$pit_table <- renderDT({
         req(session$userData$valid_file() == 1)
