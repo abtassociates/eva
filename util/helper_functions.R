@@ -178,7 +178,7 @@ importFile <- function(upload_filepath = NULL, csvFile, guess_max = 1000) {
     )
   filename <- paste0(tempdir(), "/", basename(filename))
   
-  expected_rclasses <- get_expected_rclasses(csvFile)
+  expected_rclasses <- get_expected_rclasses(csvFile, filename)
   
   # interpret the data in their original encoding, so they display nicely
   # The resulting characters are almost always UTF-8 characters
@@ -194,14 +194,15 @@ importFile <- function(upload_filepath = NULL, csvFile, guess_max = 1000) {
     {
       data.table::fread(
         filename,
-        colClasses = unlist(unname(expected_rclasses)),
-        na.strings = c("NA",'""'),
+        col.names = names(expected_rclasses),
+        colClasses = unlist(expected_rclasses),
+        na.strings = c("NA",'""', ""),
         encoding = fread_enc
       )
     },
     error = function(e) {
       # If fread crashes due to malformed quoting/delimiters:
-      if (grepl("colClasses|quoting|fields", e$message, ignore.case = TRUE)) {
+      if (grepl("colClasses|quoting|fields|columns|delimiter|separator|line [0-9]+", e$message, ignore.case = TRUE)) {
         warning(glue::glue("Malformed file: {csvFile}.csv: {e$message}"))
         return(NULL)
       } else {
@@ -214,43 +215,19 @@ importFile <- function(upload_filepath = NULL, csvFile, guess_max = 1000) {
   
   if (is.null(data)) return(NULL)
   
+  data[, (names(data)) := lapply(.SD, function(x) {
+    if (is.character(x)) x[x == ""] <- NA
+    return(x)
+  }), .SDcols = names(data)]
+  
   # Tag all character columns as UTF-8
   # Strings are tagged with a certain encoding metadata that is critical for some
   # data.table functions (e.g. `roworder`)
-  char_cols <- char_vars(data, return = "names")
-  if (length(char_cols) > 0)
-    settransformv(data, char_cols, enc2utf8)
-  
+  settransformv(data, char_vars(data, return = "names"), enc2utf8)
   
   # handle dates - new data.table converts to IDate, but we want "Date" for FSA
-  data[, (names(data)) := lapply(.SD, function(x) {
-    if (is.character(x)) x[x == ""] <- NA
-    else if (inherits(x, "IDate")) x <- as.Date(x)
-    return(x)
-  }), .SDcols = names(data)]
-
-  for(col in names(data)) {
-    if(is.character(data[[col]]) && expected_rclasses[[col]] == "numeric") {
-      current_col_values <- data[[col]]
-      original_nas <- is.na(current_col_values)
-      temp_numeric_values <- suppressWarnings(as.numeric(current_col_values))
-      coerced_nas <- is.na(temp_numeric_values)
-      new_nas_introduced_from_non_na <- any(coerced_nas & !original_nas)
-      
-      if (!new_nas_introduced_from_non_na) {
-        # It's safe to convert: all non-NA values were successfully parsed as numeric
-        # or were already NA.
-        message(glue::glue("  SUCCESS: Converted {col} from character to numeric."))
-        data[[col]] <- as.numeric(current_col_values) # Perform the actual conversion
-      } else {
-        message(glue::glue("  SKIPPED: Column {col} contains character values that are not purely numeric (or NA) and would be coerced to NA."))
-        # You could add more detail here if needed:
-        problematic_values <- current_col_values[coerced_nas & !original_nas]
-        message(glue::glue("    Problematic values (first few): {paste(head(problematic_values), collapse=', ')}"))
-      }
-    }
-  }
-
+  settransformv(data, get_vars(data, \(x) inherits(x, "IDate"), return = "names"), as.Date)
+  
   if(csvFile != "Export" & "DateDeleted" %in% colnames(data)){
     data <- data %>%
       fsubset(is.na(DateDeleted))
@@ -261,7 +238,7 @@ importFile <- function(upload_filepath = NULL, csvFile, guess_max = 1000) {
   return(data)
 }
 
-get_expected_rclasses <- function(file) {
+get_expected_rclasses <- function(file, file_path) {
   # returns the expected rclasses of the columns in the file as named list, 
   # using data.table::fread column types,
   expected_rclasses <- cols_and_data_types %>%
@@ -273,12 +250,13 @@ get_expected_rclasses <- function(file) {
       })
     )
   
-  cols_in_file <- colnames(read.table(
-    paste0(tempdir(), "/", file, ".csv"),
-    head = TRUE,
-    nrows = 1,
-    sep = ",", 
-    comment.char = ""))
+  cols_in_file <- tryCatch(
+    names(read.csv(file_path, nrows = 0)),
+    error = function(e) {
+      warning(glue::glue("Failed to read header from {file_path}: {e$message}"))
+      return(character(0))
+    }
+  )
   
   # get the rclasses for those columns that are actually in the file
   rclasses <- sapply(cols_in_file, function(col_name) {
@@ -286,7 +264,7 @@ get_expected_rclasses <- function(file) {
            expected_rclasses$DataType[expected_rclasses$Name == col_name],
            "character")
   })
-
+  
   return(rclasses)
 }
 
@@ -473,8 +451,9 @@ nice_names_timeliness <- function(df, record_type){
 
 importFileSandbox <- function(csvFile) {
   filename = str_glue("{csvFile}.csv")
-  data <- readr::read_csv(paste0(directory, "data/", filename)
-                   ,col_types = get_expected_rclasses(csvFile)
+  filepath = paste0(directory, "data/", filename)
+  data <- readr::read_csv(filepath
+                   ,col_types = get_expected_rclasses(csvFile, filepath)
                    ,na = ""
   )
   return(data)
@@ -550,11 +529,11 @@ reset_postvalid_components <- function(session) {
   ))
   session$userData$pdde_main <- NULL
   
-  shinyjs::hide("sys_inflow_outflow_download_btn")
-  shinyjs::hide("sys_inflow_outflow_download_btn_ppt")
+  shinyjs::hide("syso_inflow_outflow_download_btn")
+  shinyjs::hide("syso_inflow_outflow_download_btn_ppt")
   
-  shinyjs::hide("sys_status_download_btn")
-  shinyjs::hide("sys_status_download_btn_ppt")
+  shinyjs::hide("syso_status_download_btn")
+  shinyjs::hide("syso_status_download_btn_ppt")
   
   shinyjs::hide("sys_comp_download_btn")
   shinyjs::hide("sys_comp_download_btn_ppt")
@@ -721,16 +700,22 @@ standardize_org_name <- function(orgname){
 }
 
 # show popup if upload scripts encounter errors
-show_trycatch_popup <- function(script_name){
+show_trycatch_popup <- function(script_name, err = ""){
   script_num <- as.numeric(substr(script_name, 1, 2))
   title <- ifelse(script_num <= 3, "Unsuccessful Upload","Problematic Upload")
+  
+  popup_txt <- paste0("<b>Location: </b>", script_name,'<br>',
+                      '<b>Date of Issue: </b>', Sys.Date(), '<br>',
+                      '<b>Time of Issue: </b>', format(Sys.time(),format='%H:%M',usetz = TRUE, tz="EST"))
+  
+  if(nzchar(err))
+    popup_txt <- paste0(popup_txt, "<br><b>Error Message: </b>", err)
+  
   showModal(
     modalDialog(
       HTML(
         "<p>Your upload encountered an issue in Eva's processing pipeline. Please report this issue on our <a target = '_blank' href = 'https://github.com/abtassociates/eva/issues'>GitHub</a> page, with the following information:</p><br>",
-        paste0("<b>Location: </b>", script_name,'<br>',
-               '<b>Date of Issue: </b>', Sys.Date(), '<br>',
-               '<b>Time of Issue: </b>', format(Sys.time(),format='%H:%M',usetz = TRUE, tz="EST"))
+        popup_txt
       ),
       
       easyClose = TRUE,
@@ -807,6 +792,7 @@ calc_pct_change <- function(count_prev, count_current, accuracy = 1, format='cha
 # Helper function for intentionally stopping script execution early.
 intentional_stop <- function(session, message) {
   logToConsole(session, message)
+  
   stop(
     structure(
       list(message = message), 
@@ -815,50 +801,107 @@ intentional_stop <- function(session, message) {
   )
 }
 
-add_response_val_detail <- function(df, ...) {
-  # 1. Capture all unquoted column names passed via ...
-  col_names <- sapply(as.list(substitute(list(...))[-1]), deparse)
-  
-  if (length(col_names) == 0) return(df)
-  
-  # Helper to resolve text for a single column
-  get_text_for_col <- function(col_name) {
-    target_list <- cols_and_data_types[Name == col_name, List][1]
-    lookup_dt   <- valid_values_df[List == target_list]
-    
-    val_vec     <- as.character(df[[col_name]])
-    lookup_vals <- as.character(lookup_dt$Value)
-    
-    matched_text <- lookup_dt$Text[match(val_vec, lookup_vals)]
-    
-    # Fallback to code if text not found, or NA if input is NA
-    fifelse(!is.na(matched_text) & matched_text != "", 
-            matched_text, 
-            fifelse(!is.na(val_vec), paste0("[Code: ", val_vec, "]"), NA_character_))
-  }
-  
-  # 2. Get decoded text for each variable
-  all_texts <- lapply(col_names, get_text_for_col)
-  
-  # 3. Format the detail string
-  if (length(col_names) == 1) {
-    # Single variable format: "Response value: Client doesn't know"
-    details <- paste0("Response value: ", all_texts[[1]])
-  } else {
-    # Multiple variables format: "Response value: Var1: Client doesn't know | Var2: No"
-    formatted_cols <- mapply(function(name, vals) {
-      paste0(name, " (", vals, ")")
-    }, col_names, all_texts, SIMPLIFY = FALSE)
-    
-    # Combine columns row-wise with " | " separator
-    combined <- do.call(paste, c(formatted_cols, sep = ", "))
-    details  <- paste0("Response values: ", combined)
-  }
-  
-  # 4. Attach to df
-  df %>% fmutate(Detail = details)
+### System PerformancE Export
+get_sys_export_id <- function(id_prefix, item) {
+  paste0(id_prefix, "_export_", item$suffix, "_", gsub(".", "", item$ext, fixed = TRUE))
 }
 
+custom_sys_export_dropdown <- function(id_prefix) {
+  export_id <- paste0(id_prefix, "_export_act")
+  export_config <- get(paste0(id_prefix, "_export_config"))
+  
+  # 1. Identify the unique report groups (rows) in order
+  unique_suffixes <- unique(sapply(export_config, function(x) x$suffix))
+  
+  # 2. Build the table rows dynamically
+  table_rows <- lapply(unique_suffixes, function(sfx) {
+    # Find configuration definitions matching this row group
+    row_items <- Filter(function(x) x$suffix == sfx, export_config)
+    
+    # Retrieve PPT and Data items if they exist
+    ppt_item  <- Filter(function(x) x$ext == ".pptx", row_items)
+    xlsx_item <- Filter(function(x) x$ext == ".xlsx", row_items)
+    
+    # Extract row display name
+    row_label <- row_items[[1]]$name
+    
+    # Check if this row is the Subpopulation row
+    is_subpop <- grepl("subpop", sfx, ignore.case = TRUE)
+    
+    # Info icon with hover tooltip (shown when disabled)
+    info_icon <- if (is_subpop) {
+      tags$span(
+        id = paste0(id_prefix, "_subpop_info_icon"),
+        title = "You must select one or more subpopulations on the Exits by Subpopulation tab",
+        style = "margin-left: 6px; cursor: help; color: #6c757d; display: none;",
+        icon("info-circle")
+      )
+    } else {
+      NULL
+    }
+    
+    # Build check inputs or default placeholder if not present in configuration
+    ppt_cell <- if (length(ppt_item) > 0) {
+      checkboxInput(get_sys_export_id(id_prefix, ppt_item[[1]]), NULL, value = TRUE)
+    } else {
+      "-"
+    }
+    
+    xlsx_cell <- if (length(xlsx_item) > 0) {
+      checkboxInput(get_sys_export_id(id_prefix, xlsx_item[[1]]), NULL, value = TRUE)
+    } else {
+      "-"
+    }
+    
+    tags$div(
+      class = "row g-0 align-items-center py-1",
+      tags$div(
+        class = "col-5 text-nowrap d-flex align-items-center", 
+        tags$span(row_label),
+        info_icon
+      ),
+      tags$div(class = "col-4 d-flex justify-content-center", ppt_cell),
+      tags$div(class = "col-3 d-flex justify-content-center", xlsx_cell)
+    )
+    
+  })
+  
+  # 3. Assemble the Dropdown structure
+  tags$div(
+    id = paste0(id_prefix, "_export_btn"),
+    class = "dropdown d-inline-block",
+    style = "display: none",
+    tags$button(
+      class = "btn btn-default no-caret",
+      type = "button",
+      `data-bs-toggle` = "dropdown",
+      `data-bs-auto-close` = "outside",
+      `aria-expanded` = "false",
+      icon("download"),
+      "Download"
+    ),
+    tags$div(
+      class = "dropdown-menu dropdown-menu-end p-3 export-dropdown-menu",
+      style = "width: 480px;",
+      
+      # Master Header Row
+      tags$div(
+        class = "row g-0 align-items-center pb-2 mb-2 border-bottom fw-bold",
+        tags$div(class = "col-5", style = "font-size: 0.9rem;", "Report"),
+        tags$div(class = "col-4 d-flex justify-content-center", 
+                 checkboxInput(paste0(id_prefix, "_export_all_pptx"), "Image", value = TRUE)),
+        tags$div(class = "col-3 d-flex justify-content-center", 
+                 checkboxInput(paste0(id_prefix, "_export_all_xlsx"), "Data", value = TRUE))
+      ),
+      
+      # Dynamically generated rows
+      table_rows,
+      
+      # Unified Export button
+      downloadButton(export_id, "Download", style = "width: 100%; margin-top: 10px")
+    )
+  )
+}
 
 # Memory tracking
 get_rss <- function() {
