@@ -933,8 +933,8 @@ release_worker_memory <- function() {
   }
 }
 
-# Format mirai traceback
-format_mirai_traceback <- function(err) {
+# Format traceback
+format_traceback <- function(err) {
   calls <- sys.calls()
   
   # 1. Find where the sourced script was executed
@@ -954,7 +954,7 @@ format_mirai_traceback <- function(err) {
   end_idx <- length(calls)
   for (i in seq(length(calls), start_idx)) {
     cl_str <- paste(deparse(calls[[i]][[1]]), collapse = " ")
-    if (grepl("format_mirai_traceback|\\.handleSimpleError|h\\(", cl_str)) {
+    if (grepl("format_traceback|\\.handleSimpleError|h\\(", cl_str)) {
       end_idx <- i - 1
     } else {
       break
