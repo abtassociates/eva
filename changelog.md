@@ -1,10 +1,14 @@
 
 # Eva Changelog
 
-## 2026-11-19
+## 2016-12-29
 ### Bug Fixes
  - Ensure System Performance is hidden in cases where it is not useful (e.g. only HP enrollments or no Continuum records) 
  - Fix display of try-catch popup title in some cases
+
+### New Features
+ - New comprehensive System Performance export interface.
+
 
 ## 2026-11-05
 ### Bug Fixes
@@ -43,6 +47,7 @@
  - Fixed potential issue due to mishandling of nulls in System Exits by Time
  - Added validation for amount of data in System Overview Demographics chart. Avoids error when not enough data
  - Added new PDDE checks for projects with at least one inventory record where beds or units have a value of 0. (Issue <a href='https://github.com/abtassociates/eva/issues/1075' target ='_blank'>#1075</a>)
+ 
 
 
 ### Miscellaneous
