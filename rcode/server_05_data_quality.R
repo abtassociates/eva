@@ -60,8 +60,8 @@ output$downloadPDDEReport <- downloadHandler(
     logMetadata(session, paste0("Downloaded PDDE Report",
                        if_else(isTruthy(input$in_demo_mode), " - DEMO MODE", "")))
     
-    exportTestValues(pdde_download_summary = summary_df)
-    exportTestValues(pdde_main = data_df)
+    exportTestValues(pdde_download_summary = summary_df,
+                     pdde_main = data_df)
   }
 )
 
@@ -616,8 +616,8 @@ dqDownloadInfo <- reactive({
   logToConsole(session, "in dqDownloadInfo")
   req(session$userData$dq_pdde_mirai_complete() == 1)
 
-  exportTestValues(dq_main = dq_full() %>% nice_names())
-  exportTestValues(dq_overlaps = session$userData$overlap_details %>% nice_names())
+  exportTestValues(dq_main = dq_full() %>% nice_names(),
+                   dq_overlaps = session$userData$overlap_details %>% nice_names())
   
   # org-level data prep (filtering to selected org)
   orgDQData <- dq_full() %>%
@@ -711,8 +711,8 @@ get_dqDownloadInfo_export <- function(org_name, value = "org"){
     return(NULL)
   }
   
-  exportTestValues(dq_main = dq_full() %>% nice_names())
-  exportTestValues(dq_overlaps = session$userData$overlap_details %>% nice_names())
+  exportTestValues(dq_main = dq_full() %>% nice_names(),
+                   dq_overlaps = session$userData$overlap_details %>% nice_names())
   
   if(!is.null(dq_full())){
     orgDQData <- dq_full() %>%
