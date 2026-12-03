@@ -346,6 +346,18 @@ main_test_script <- function(test_script_name = "main-valid", test_dataset = "te
       non_download_dq_org_exports
     )
     
+    # DQ Export Interface
+    app$set_inputs(pageid = 'tabDQExport')
+    app$wait_for_idle(timeout = 1e+06)
+    
+    app$set_inputs(dq_export_export_types = 'Organization-level (multi-select)')
+    app$wait_for_idle(timeout = 1e+05)
+    app$set_inputs(dq_export_orgList = 'Organization B')
+    app$wait_for_idle(timeout = 1e+05)
+    app$set_inputs(dq_export_files = "Project Dashboard Report")
+    app$wait_for_idle(timeout = 1e+05)
+    customDownload(app, "dq_export_download_btn", date_stamped_filename("Org B Project Dashboard Export-"))
+    
     # System Flow
     sys_universe_filters <- c(
       "syso_age",

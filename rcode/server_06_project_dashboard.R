@@ -163,7 +163,7 @@ clean_timeliness_df <- function(tl_df, record_type, orgList = unique(client_coun
 }
 
 get_project_dashboard_download_info <- function(orgList = unique(client_count_data_df()$OrganizationName),
-                                          dateRangeEnd = input$dateRangeCount[2]) {
+                                          dateRangeEnd = input$dateRangeCount[2], level = c('org','system')) {
   logToConsole(session, "in get_project_dashboard_download_info")
    client_counts_metadata <- data.table(
     Chart = c(
@@ -332,24 +332,45 @@ get_project_dashboard_download_info <- function(orgList = unique(client_count_da
     "Timeliness - Project Start",
     "Timeliness - Project Exit"
   )
-
-  exportTestValues(
-    client_count_download_date_range = summarize_df(validationDateRange %>% nice_names())
-  )
-  exportTestValues(
-    client_count_download_full_export_range = summarize_df(validationFullExportRange %>% nice_names())
-  )
-  exportTestValues(
-    client_count_download_detail = validationDetail %>% nice_names()
-  )
   
-  exportTestValues(
-    client_count_download_timeliness_start = summarize_df(validationStart %>% nice_names_timeliness(record_type = 'start'))
-  )
+  if(level == 'system'){
+    exportTestValues(
+      client_count_download_date_range = summarize_df(validationDateRange %>% nice_names())
+    )
+    exportTestValues(
+      client_count_download_full_export_range = summarize_df(validationFullExportRange %>% nice_names())
+    )
+    exportTestValues(
+      client_count_download_detail = validationDetail %>% nice_names()
+    )
+    
+    exportTestValues(
+      client_count_download_timeliness_start = summarize_df(validationStart %>% nice_names_timeliness(record_type = 'start'))
+    )
+    
+    exportTestValues(
+      client_count_download_timeliness_exit = summarize_df(validationExit %>% nice_names_timeliness(record_type = 'exit'))
+    )
+  } else if (level == 'org'){
+    exportTestValues(
+      client_count_download_date_range_org = summarize_df(validationDateRange %>% nice_names())
+    )
+    exportTestValues(
+      client_count_download_full_export_range_org = summarize_df(validationFullExportRange %>% nice_names())
+    )
+    exportTestValues(
+      client_count_download_detail_org = summarize_df(validationDetail %>% nice_names())
+    )
+    
+    exportTestValues(
+      client_count_download_timeliness_start_org = summarize_df(validationStart %>% nice_names_timeliness(record_type = 'start'))
+    )
+    
+    exportTestValues(
+      client_count_download_timeliness_exit_org = summarize_df(validationExit %>% nice_names_timeliness(record_type = 'exit'))
+    )
+  }
   
-  exportTestValues(
-    client_count_download_timeliness_exit = summarize_df(validationExit %>% nice_names_timeliness(record_type = 'exit'))
-  )
 
   if(!is.null(validationCLS)){
     exportDFList[[length(exportDFList) + 1]] <- validationCLS
@@ -882,7 +903,7 @@ output$downloadProjectDashboardReport <- downloadHandler(
     logMetadata(session, paste0("Downloaded Project Dashboard Report with Date Range = [",
                                 paste0(input$dateRangeCount, collapse=', '),']',
                                 if_else(isTruthy(input$in_demo_mode), " - DEMO MODE", "")))
-    df_xl <- get_project_dashboard_download_info()
+    df_xl <- get_project_dashboard_download_info(level='system')
    
     write_xlsx(df_xl,
                path = file)
