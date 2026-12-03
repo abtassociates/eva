@@ -107,6 +107,8 @@ EnrollmentStaging <- Enrollment %>%
   fmutate(
     max_AgeAtEntry = fmax(AgeAtEntry),
     min_AgeAtEntry = fmin(AgeAtEntry),
+    max_AgeAtReportStart = fmax(AgeAtReportStart),
+    min_AgeAtReportStart = fmin(AgeAtReportStart),
     # DomesticViolenceCategory = fcase(
     #   DomesticViolenceSurvivor == 1 & CurrentlyFleeing == 1, "DVFleeing",
     #   DomesticViolenceSurvivor == 1, "DVNotFleeing",
@@ -133,6 +135,16 @@ EnrollmentStaging <- Enrollment %>%
             "UN"
           )
         )
+      ), 
+      levels = c("AOminusUY", "ACminusPY", "CO", "UN", "PY", "UY")
+    ),
+    HHTypeAtReportStart = factor(
+      fcase(min_AgeAtReportStart < 18 & between(max_AgeAtReportStart, 18, 24), "PY",
+            min_AgeAtReportStart < 18 & max_AgeAtReportStart >= 18, "ACminusPY",
+            min_AgeAtReportStart >= 18 & between(max_AgeAtReportStart, 0, 24), "UY", 
+            min_AgeAtReportStart >= 18, "AOminusUY",
+            min_AgeAtReportStart >= 0 & max_AgeAtReportStart <= 17, "CO", 
+            default = "UN"
       ),
       levels = c("AOminusUY", "ACminusPY", "CO", "UN", "PY", "UY")
     )
@@ -294,7 +306,7 @@ rm(HHMoveIn)
 
 Services <- Services %>%
   fsubset(RecordType == 200 & !is.na(DateProvided)) %>%
-  fselect(ServicesID, EnrollmentID, DateCreated, DateProvided, PersonalID) %>%
+  fselect(ServicesID, EnrollmentID, DateCreated, DateProvided, PersonalID, SubTypeProvided) %>%
   qDT()
 
 # Checking requirements by projectid --------------------------------------
@@ -359,8 +371,11 @@ session$userData$Services <- Services
 session$userData$Exit <- Exit
 session$userData$Enrollment <- Enrollment
 session$userData$CurrentLivingSituation <- CurrentLivingSituation
+session$userData$CEParticipation <- CEParticipation
+session$userData$IncomeBenefits <- IncomeBenefits
 session$userData$Assessment <- Assessment
 session$userData$Event <- Event
+
 # desk_time_providers <- validation() %>%
 #   dplyr::filter(
 #     (entered_between(., today() - years(1), today()) |
