@@ -356,7 +356,7 @@ main_test_script <- function(test_script_name = "main-valid", test_dataset = "te
     app$wait_for_idle(timeout = 1e+05)
     app$set_inputs(dq_export_files = "Project Dashboard Report")
     app$wait_for_idle(timeout = 1e+05)
-    customDownload(app, "dq_export_download_btn", date_stamped_filename("Org B Project Dashboard Export-"))
+    customDownload(app, "dq_export_download_btn", "Org B Project Dashboard Export.xlsx")
     
     # System Flow
     syso_universe_filters <- c(

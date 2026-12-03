@@ -44,7 +44,7 @@
       ]
     },
     "sysDQErrorByIssue": {
-      "src": "[image data hash: 20c6a17f0c96140603339a6b928e6d76]",
+      "src": "[image data hash: 1f9f0fe19f15fdc4ce0bc0231fb6640e]",
       "width": 1640,
       "height": 400,
       "alt": "A bar chart of the top General Errors in the system.",
@@ -121,7 +121,7 @@
       ]
     },
     "sysDQHighPriorityByIssue": {
-      "src": "[image data hash: 26db5a1b9647b7abc284d0bcc1d614b8]",
+      "src": "[image data hash: 133624a935fa3ac07c396588dd68ef8a]",
       "width": 1640,
       "height": 400,
       "alt": "A bar chart of the top High Priority Errors in the system.",
@@ -193,7 +193,7 @@
       ]
     },
     "sysDQWarningByIssue": {
-      "src": "[image data hash: 073935a6428e6ba445424dbf26948e46]",
+      "src": "[image data hash: 207cc2773e46a5ce62530205e47ca828]",
       "width": 1640,
       "height": 400,
       "alt": "A bar chart of the top Warnings in the system.",
