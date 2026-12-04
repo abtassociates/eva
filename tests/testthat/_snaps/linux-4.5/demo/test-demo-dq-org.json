@@ -620,7 +620,7 @@
       ]
     },
     "orgDQErrorByIssue": {
-      "src": "[image data hash: de294a3849702ace076bff40c017fffa]",
+      "src": "[image data hash: 2f646fb948d66a3ce4f0c33ce93e8a98]",
       "width": 1640,
       "height": 400,
       "alt": "A bar chart of the top General Errors in the organization.",
@@ -697,7 +697,7 @@
       ]
     },
     "orgDQErrorByProject": {
-      "src": "[image data hash: e1d0fa3db350317d33c35a250467552d]",
+      "src": "[image data hash: 860076fdff1c2f53b16715671bc7eba8]",
       "width": 1640,
       "height": 400,
       "alt": "A bar chart of the organization's projects with the most General Errors.",
@@ -772,7 +772,7 @@
       ]
     },
     "orgDQHighPriorityByIssue": {
-      "src": "[image data hash: 37d05df7e76223cfd6d92601caf19e77]",
+      "src": "[image data hash: 5fa3b91f89cb1ba7b07c4280ba1c6d84]",
       "width": 1640,
       "height": 400,
       "alt": "A bar chart of the top High Priority Errors in the organization.",
@@ -844,7 +844,7 @@
       ]
     },
     "orgDQHighPriorityByProject": {
-      "src": "[image data hash: 37861a9c78f4e08ffe388e5d404186d9]",
+      "src": "[image data hash: f0e44e8012e62c0bb801a61e84efbeae]",
       "width": 1640,
       "height": 400,
       "alt": "Plot object",
@@ -916,7 +916,7 @@
       ]
     },
     "orgDQWarningByIssue": {
-      "src": "[image data hash: 344f32ca26956563abe12037610ef1b5]",
+      "src": "[image data hash: a9d1456ff47723686359d7e23bc35fdd]",
       "width": 1640,
       "height": 400,
       "alt": "A bar chart of the top Warnings in the organization.",
@@ -993,7 +993,7 @@
       ]
     },
     "orgDQWarningByProject": {
-      "src": "[image data hash: 1dc801283ab950f10f8bb333134ca902]",
+      "src": "[image data hash: 831ff5cf387e9a7b4dc209db12ef4eca]",
       "width": 1640,
       "height": 400,
       "alt": "A bar chart of the organization's projects with the most Warnings.",
