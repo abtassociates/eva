@@ -420,6 +420,26 @@ page_navbar(
         ),
         
         nav_panel(
+          title = headerTab("Metrics"),
+          
+          navset_underline(
+            id = "project_dashboard_metrics_subtabs",
+            
+            # SUMMARY SUBTAB
+            nav_panel(
+              title = headerSubTab("Summary"),
+              uiOutput("summary_value_boxes") # Dynamic UI container
+            ),
+            
+            # DETAIL SUBTAB
+            nav_panel(
+              title = headerSubTab("Detail"),
+              DTOutput("metrics_detail")
+            )
+          )
+        ),
+        
+        nav_panel(
           title = headerTab("Timeliness"),
               uiOutput("timeliness_record_entry")
         ),
@@ -1163,7 +1183,7 @@ nav_menu(
       id = 'glossary_card',
           card_header(class = "d-flex justify-content-between align-items-end",
                       HTML('<h2>System Performance Glossary</h2>'),
-                      #downloadButton('glossary_download_btn', label = 'Download Glossary')
+                      downloadButton('glossary_download_btn', label = 'Download Glossary')
                       ),
                tabGlossary_instructions,
         DTOutput("glossary")
