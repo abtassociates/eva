@@ -86,6 +86,18 @@ mod_system_demog_server <- function(id, type = 'overview', people_univ, display_
         eval_chart_validity(counts = fnrow(people_univ()), min_count = 10, session = session)
       })
       
+      gg_demog_chart <- reactive({
+        build_demog_plot(subtab='demog',
+                         prefix='unsh',
+                         methodology_type = filter_vals$methodology_type(), 
+                         selections = input$demog_selections, 
+                         people_univ = people_univ(),
+                         isExport = FALSE,
+                         session = session, 
+                         display_var = display_var()
+        )
+      })
+      
       output$demog_chart <- renderPlot({
         req(
           !is.null(input$demog_selections) &
@@ -95,15 +107,7 @@ mod_system_demog_server <- function(id, type = 'overview', people_univ, display_
         
         validate_chart(demog_chart_validation())
         
-        build_demog_plot(subtab='demog',
-                         prefix='unsh',
-          methodology_type = filter_vals$methodology_type(), 
-          selections = input$demog_selections, 
-          people_univ = people_univ(),
-          isExport = FALSE,
-          session = session, 
-          display_var = display_var()
-        )
+        gg_demog_chart()
         
       }, height = function() {
         ifelse(!is.null(input$demog_selections), 700, 100)
@@ -125,6 +129,9 @@ mod_system_demog_server <- function(id, type = 'overview', people_univ, display_
         limit_checkbox_selections(session$ns('demog_selections'), input$demog_selections)
       }, ignoreNULL = FALSE)
     
+      return(
+        list(demog_chart = gg_demog_chart)
+      )
     }
   )
 }

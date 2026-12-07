@@ -250,7 +250,7 @@ mod_unsheltered_server <- function(id, global_vars) {
         
       })
       
-      output$dist_chart <- renderPlot({
+      gg_dist_chart <- reactive({
         dist_enrl <- unsh_client_enrl_filt() %>% 
           fsubset(!is.na(homeless_type_full_period) & homeless_type_full_period != 'PH Only') %>% 
           fselect('PersonalID', 'homeless_type_full_period') %>% 
@@ -260,6 +260,10 @@ mod_unsheltered_server <- function(id, global_vars) {
                          chart_colors = unsh_colors)
       })
       
+      output$dist_chart <- renderPlot({
+         gg_dist_chart()
+      })
+      
       ## Unsheltered System Status subtab outputs -----
       output$status_filter_selections <-renderUI({ 
         
@@ -267,6 +271,16 @@ mod_unsheltered_server <- function(id, global_vars) {
         
         unsh_detail_box()
         
+      })
+      
+      unsh_summary_items <- reactive({
+        #browser()
+        sys_export_summary_initial_df(type = 'unsh') %>%
+          fsubset(Chart != "Start Date" & Chart != "End Date") %>% 
+          rowbind(
+            sys_export_filter_selections(type = 'unsh'),
+            data.table(Chart="Total Unsheltered Enrollments", Value = scales::label_comma()(fnrow(unsh_client_enrl_filt())))
+          )
       })
       
       unsh_status_chart_validation <- reactive({
@@ -310,14 +324,18 @@ mod_unsheltered_server <- function(id, global_vars) {
         ))
       })
       
+      gg_status_chart <- reactive({
+        render_unsh_sankey_data(period_data = unsh_period_specific_data(), client_df = unsh_client_enrl_filt(),
+                                display_var = unsh_full_unit_of_analysis_display())
+      })
+      
       output$status_chart <- renderPlot({
         logToConsole(session, "in unsh_status_ui_chart")
         req(session$userData$valid_file() == 1 )
         
         validate_chart(unsh_status_chart_validation())
         
-        render_unsh_sankey_data(period_data = unsh_period_specific_data(), client_df = unsh_client_enrl_filt(),
-                                display_var = unsh_full_unit_of_analysis_display())
+        gg_status_chart()
         
       },
       alt = "A Sankey diagram of the end-of-year housing status of clients that had unsheltered enrollments in the homeless system at the start of the report period.",
@@ -338,14 +356,12 @@ mod_unsheltered_server <- function(id, global_vars) {
         
       })
       
-      output$pit_chart <- renderPlot({
-        req(session$userData$valid_file() == 1)
-        
+      gg_pit_chart <- reactive({
         chart_title <- paste0("Unsheltered PIT Counts for ", 
                               unsh_level_of_detail_text(), " in ",
                               str_remove(getNameByValue(sys_hh_types, filter_vals$hh_type()), "- "),
                               if_else(getNameByValue(sys_hh_types, filter_vals$hh_type()) == "All Household Types", "", " Households")
-                              )
+        )
         
         ggplot(unsh_pit_counts(), aes(x=period, fill=factor(homeless_type), y=n)) +
           geom_bar(stat='identity', position='dodge') +
@@ -359,7 +375,14 @@ mod_unsheltered_server <- function(id, global_vars) {
                 axis.text.x = element_blank(), 
                 axis.ticks.x = element_blank(),
                 axis.title.x = element_blank(),
-                axis.text.y = element_text(size = sys_axis_text_font))
+                axis.text.y = element_text(size = sys_axis_text_font)
+                )
+      })
+      
+      output$pit_chart <- renderPlot({
+        req(session$userData$valid_file() == 1)
+        
+       gg_pit_chart()
         
       })
       
@@ -389,8 +412,16 @@ mod_unsheltered_server <- function(id, global_vars) {
       .toggle({ifelse(input$unsh_tabbox != '<h4>Unsheltered Demographics</h4>', 'true','false')});
   "))
       }, ignoreNULL = TRUE, ignoreInit = TRUE)
-      
  
+     return(
+       list(
+         summary_items = unsh_summary_items,
+         dist_chart = gg_dist_chart,
+         pit_chart = gg_pit_chart,
+         status_chart = gg_status_chart,
+         demog_chart = unsh_demog_out$demog_chart
+       )
+     )
     }
   )
 }
@@ -476,6 +507,7 @@ build_dist_chart <- function(dist_enrl, filter_vals, level_of_detail, chart_colo
                         if_else(getNameByValue(sys_hh_types, filter_vals$hh_type()) == "All Household Types", "", " Households"), 
                         " who Experienced Unsheltered Homelessness: ", scales::label_comma()(nr2),"\n")
   #if(show_legend == FALSE){
+  
   ggplot(tree_unsh_data, aes(area = Count, fill = homeless_type_full_period,
                              label = label, subgroup = border_color) )+
     labs(title = chart_title) +
@@ -493,6 +525,37 @@ build_dist_chart <- function(dist_enrl, filter_vals, level_of_detail, chart_colo
   # } else if (show_legend == TRUE){
   # }
   
+}
+
+unsh_ppt_download <- function(file, session = session, mod_outputs, suffix) {
+  logToConsole(session, "In unsh_dist_ppt_download")
+
+  slide_title <- switch(suffix,
+                        "dist" = "Unsheltered Distribution",
+                        "pit" = "Unsheltered PIT",
+                        "status" = "Unsheltered System Status",
+                        "demog" = "Unsheltered Demographics")
+  
+  plot_to_use <- switch(
+    suffix,
+    "dist" = mod_outputs$dist_chart(),
+    "pit" = mod_outputs$pit_chart(),
+    "status" = mod_outputs$status_chart(),
+    "demog" = mod_outputs$demog_chart()
+  )
+  
+  sys_perf_ppt_export(
+    file = file, 
+    type = 'unsheltered',
+    title_slide_title = slide_title,
+    summary_items = data.frame(a=1,b=2),#mod_outputs$summary_items(),
+    plots = setNames(list(plot_to_use), slide_title),
+    summary_font_size = 19,
+    startDate = session$userData$ReportStart, 
+    endDate = session$userData$ReportEnd, 
+    sourceID = session$userData$Export$SourceID,
+    in_demo_mode = global_vars$in_demo_mode
+  )
 }
 
 render_unsh_sankey_data <- function(period_data = unsh_period_specific_data(), client_df = unsh_client_enrl_filt(), display_var = unsh_full_unit_of_analysis_display()){
