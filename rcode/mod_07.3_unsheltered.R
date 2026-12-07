@@ -193,6 +193,19 @@ mod_unsheltered_server <- function(id, global_vars) {
                                  client = unsh_client_categories_filtered(), session) 
       })
       
+      unsh_detail_box <- reactive({
+        sys_detailBox(
+          detail_type = 'unsh',
+          methodology_type = filter_vals$methodology_type(),
+          cur_project_types = filter_vals$project_type(),
+          startDate = session$userData$ReportStart,
+          endDate = session$userData$ReportEnd,
+          age = filter_vals$age(),
+          spec_pops = filter_vals$spec_pops(),
+          race_eth = filter_vals$race_ethnicity()
+        )
+      })
+      
       unsh_people_universe_demog <- reactive({
         get_unsheltered_universe(enrl = unsh_enrollments_filtered(), 
                                  client = session$userData$client_categories, session) %>% 
@@ -233,17 +246,7 @@ mod_unsheltered_server <- function(id, global_vars) {
       output$dist_filter_selections <-renderUI({ 
         
         req(session$userData$valid_file() == 1 )
-        
-        sys_detailBox(
-          detail_type = 'unsh',
-          methodology_type = filter_vals$methodology_type(),
-          cur_project_types = filter_vals$project_type(),
-          startDate = session$userData$ReportStart,
-          endDate = session$userData$ReportEnd,
-          age = filter_vals$age(),
-          spec_pops = filter_vals$spec_pops(),
-          race_eth = filter_vals$race_ethnicity()
-        )
+        unsh_detail_box()
         
       })
       
@@ -262,16 +265,7 @@ mod_unsheltered_server <- function(id, global_vars) {
         
         req(session$userData$valid_file() == 1 )
         
-        sys_detailBox(
-          detail_type = 'unsh',
-          methodology_type = filter_vals$methodology_type(),
-          cur_project_types = filter_vals$project_type(),
-          startDate = session$userData$ReportStart,
-          endDate = session$userData$ReportEnd,
-          age = filter_vals$age(),
-          spec_pops = filter_vals$spec_pops(),
-          race_eth = filter_vals$race_ethnicity()
-        )
+        unsh_detail_box()
         
       })
       
@@ -373,17 +367,7 @@ mod_unsheltered_server <- function(id, global_vars) {
         
         req(session$userData$valid_file() == 1 )
         
-        sys_detailBox(
-          detail_type = 'unsh',
-          methodology_type = filter_vals$methodology_type(),
-          cur_project_types = filter_vals$project_type(),
-          startDate = session$userData$ReportStart,
-          endDate = session$userData$ReportEnd,
-          age = filter_vals$age(),
-          spec_pops = filter_vals$spec_pops(),
-          race_eth = filter_vals$race_ethnicity()
-        )
-        
+        unsh_detail_box()
       })
       
      ## Demographics subtab outputs - using submodule -----
