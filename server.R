@@ -178,7 +178,7 @@ function(input, output, session) {
   source(here("rcode", "server_07.2.4_syse_phd.R"), local = TRUE)
   
   
-  mod_unsheltered_server(id='unsh', global_mod_vars)
+  unsh_mod_outputs <- mod_unsheltered_server(id='unsh', global_mod_vars)
   
   # Handle session end --------------------------------------------------------
   session$onSessionEnded(function(){

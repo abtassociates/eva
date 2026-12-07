@@ -121,6 +121,8 @@ mod_unsheltered_server <- function(id, global_vars) {
         'Both' = get_brand_color('very_light_orange')
       )
 
+      toggle_sys_components(prefix = 'unsh', FALSE, init=TRUE) # initially hide them
+      
       ## Run and retrieve output from filter panel submodule -----
       unsh_filtered_data <- mod_filter_panel_server(id='filt', global_vars)
       
