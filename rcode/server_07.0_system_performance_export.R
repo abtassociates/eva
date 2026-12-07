@@ -387,7 +387,11 @@ sys_perf_ppt_export <- function(file,
 
 register_sys_export_server <- function(id_prefix, input, output, session) {
   export_config <- get(paste0(id_prefix, "_export_config")) # found in hardcodes.R
-  display_name  <- if (id_prefix == "syso") "System Overview" else "System Exits"
+  
+  display_name <- switch(id_prefix,
+                         "syso" = "System Overview",
+                         "syse" = "System Exits",
+                         "unsh" = "Unsheltered Homelessness")
   output_id     <- paste0(id_prefix, "_export_act")
   
   # Reactive flags to break feedback loops between master and sub-checkboxes
@@ -411,7 +415,8 @@ register_sys_export_server <- function(id_prefix, input, output, session) {
         sel[[length(sel) + 1]] <- list(
           name = item$name, 
           gen  = item$gen,
-          ext  = item$ext
+          ext  = item$ext,
+          suffix = item$suffix
         )
       }
     }
@@ -471,7 +476,9 @@ register_sys_export_server <- function(id_prefix, input, output, session) {
       for (report in reports) {
         message(paste0("Running ", report$name, " where func = ", report$gen))
         local_path <- file.path(temp_dir, paste0(report$name, report$ext))
-        if(report$gen %in% c("populate_client_level_export", "sys_comp_ppt_download", "sys_comp_data_download"))
+        if(id_prefix == 'unsh')
+          get(report$gen)(local_path, session = session, mod_outputs = unsh_mod_outputs, suffix=report$suffix)
+        else if(report$gen %in% c("populate_client_level_export", "sys_comp_ppt_download", "sys_comp_data_download"))
           get(report$gen)(local_path, type = id_prefix) 
         else
           get(report$gen)(local_path) 
@@ -597,6 +604,7 @@ register_sys_export_server <- function(id_prefix, input, output, session) {
 
 source(here("rcode", "server_07.0_system_performance_client_level_export.R"), local=TRUE)
 
-register_sys_export_server("syso", input, output, session)
-register_sys_export_server("syse", input, output, session)
+register_sys_export_server(id_prefix = "syso", input, output, session)
+register_sys_export_server(id_prefix = "syse", input, output, session)
+register_sys_export_server(id_prefix = "unsh", input, output, session)
 
