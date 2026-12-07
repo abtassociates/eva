@@ -590,22 +590,22 @@
         ],
         [
           "Error        :26  ",
-          "1st Qu.:  2.75  ",
+          "1st Qu.:  3.00  ",
           "Homelessness Start Date Later Than Entry                    : 1  "
         ],
         [
-          "Warning      :21  ",
+          "Warning      :22  ",
           "Median :  7.00  ",
           "Homelessness Start Date conflicts with Living Situation data: 1  "
         ],
         [
           null,
-          "Mean   : 20.27  ",
+          "Mean   : 20.85  ",
           "Conflicting Health Insurance yes/no at Entry                : 1  "
         ],
         [
           null,
-          "3rd Qu.: 18.50  ",
+          "3rd Qu.: 20.00  ",
           "Conflicting Health Insurance yes/no at Exit                 : 1  "
         ],
         [
@@ -616,12 +616,12 @@
         [
           null,
           null,
-          "(Other)                                                     :45  "
+          "(Other)                                                     :46  "
         ]
       ],
       "Project Summary": [
         [
-          "Length   :133  ",
+          "Length   :134  ",
           "High Priority:12  ",
           "Invalid Homelessness Start Date/Number of Months Homeless: 7  ",
           "Min.   :  1.000  "
@@ -634,21 +634,21 @@
         ],
         [
           "N.blank  :  0  ",
-          "Warning      :59  ",
+          "Warning      :60  ",
           "Unknown SSN                                              : 6  ",
-          "Median :  3.000  "
+          "Median :  3.500  "
         ],
         [
           "Min.nchar: 16  ",
           null,
           "Missing Length of Stay                                   : 6  ",
-          "Mean   :  7.925  "
+          "Mean   :  8.246  "
         ],
         [
           "Max.nchar: 24  ",
           null,
           "Conflicting Health Insurance yes/no at Entry             : 5  ",
-          "3rd Qu.:  6.000  "
+          "3rd Qu.:  6.750  "
         ],
         [
           null,
@@ -659,7 +659,7 @@
         [
           null,
           null,
-          "(Other)                                                  :98  ",
+          "(Other)                                                  :99  ",
           null
         ]
       ],
@@ -675,7 +675,7 @@
           "This data element is required to be collected at Project Start. Please go to the client's assessment at Project Start to enter this data into HMIS.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  :10  "
         ],
         [
-          "Warning      :21  ",
+          "Warning      :22  ",
           "Homelessness Start Date conflicts with Living Situation data: 1  ",
           "There is a discrepancy between the data element indicating that the client is receiving income and the data elements regarding the income sources. Please verify this client's income to correct this error.                                                                                                                                                                                                                                                                                                                                                                                                                                                                         : 2  "
         ],
@@ -696,8 +696,8 @@
         ],
         [
           null,
-          "(Other)                                                     :45  ",
-          "(Other)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              :25  "
+          "(Other)                                                     :46  ",
+          "(Other)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              :26  "
         ]
       ],
       "High Priority": [
@@ -874,16 +874,16 @@
       ],
       "Warnings": [
         [
-          "Length   :743  ",
-          "Length   :743  ",
-          "Length   :743  ",
-          "Length   :743  ",
+          "Length   :794  ",
+          "Length   :794  ",
+          "Length   :794  ",
+          "Length   :794  ",
           "Unknown SSN                                                 :251  ",
-          "Length   :743  ",
-          "Length   :743  ",
-          "Length   :743  ",
+          "Length   :794  ",
+          "Length   :794  ",
+          "Length   :794  ",
           "Min.   :2019-08-17  ",
-          "Length   :743  "
+          "Length   :794  "
         ],
         [
           "N.unique :  1  ",
@@ -891,11 +891,11 @@
           "N.unique : 10  ",
           "N.unique :  6  ",
           "Invalid Homelessness Start Date/Number of Months Homeless   :169  ",
-          "N.unique :557  ",
-          "N.unique :625  ",
-          "N.unique :531  ",
-          "1st Qu.:2020-10-21  ",
-          "N.unique : 24  "
+          "N.unique :586  ",
+          "N.unique :654  ",
+          "N.unique :554  ",
+          "1st Qu.:2020-11-02  ",
+          "N.unique : 35  "
         ],
         [
           "N.blank  :  0  ",
@@ -906,7 +906,7 @@
           "N.blank  :  0  ",
           "N.blank  :  0  ",
           "N.blank  :  0  ",
-          "Median :2021-07-09  ",
+          "Median :2021-07-28  ",
           "N.blank  :  0  "
         ],
         [
@@ -914,23 +914,23 @@
           "Min.nchar:  3  ",
           "Min.nchar: 16  ",
           "Min.nchar:  2  ",
-          "Homelessness Start Date conflicts with Living Situation data: 40  ",
+          "Days since Most Recent CLS Exceeds Local Settings           : 51  ",
           "Min.nchar:  5  ",
           "Min.nchar:  6  ",
           "Min.nchar:  8  ",
-          "Mean   :2021-06-08  ",
-          "Min.nchar: 34  "
+          "Mean   :2021-07-01  ",
+          "Min.nchar: 14  "
         ],
         [
           "Max.nchar: 14  ",
           "Max.nchar:  6  ",
           "Max.nchar: 24  ",
           "Max.nchar:  8  ",
-          "Future Entry Date                                           : 38  ",
+          "Homelessness Start Date conflicts with Living Situation data: 40  ",
           "Max.nchar:  6  ",
           "Max.nchar:  6  ",
           "Max.nchar:  8  ",
-          "3rd Qu.:2022-01-26  ",
+          "3rd Qu.:2022-02-28  ",
           "Max.nchar:136  "
         ],
         [
@@ -938,7 +938,7 @@
           null,
           null,
           null,
-          "Incomplete or Unknown Name                                  : 30  ",
+          "Future Entry Date                                           : 38  ",
           null,
           null,
           null,
@@ -950,7 +950,7 @@
           null,
           null,
           null,
-          "(Other)                                                     :113  ",
+          "(Other)                                                     :143  ",
           null,
           null,
           null,
@@ -2725,70 +2725,70 @@
       "System Summary": [
         [
           "High Priority: 5  ",
-          "Min.   :  1.0  ",
+          "Min.   :  1.00  ",
           "Dependent Field Data Collection Issue                       : 2  "
         ],
         [
           "Error        :34  ",
-          "1st Qu.:  4.0  ",
+          "1st Qu.:  4.25  ",
           "Homelessness Start Date Later Than Entry                    : 1  "
         ],
         [
-          "Warning      :22  ",
-          "Median : 12.0  ",
+          "Warning      :23  ",
+          "Median : 12.00  ",
           "Homelessness Start Date conflicts with Living Situation data: 1  "
         ],
         [
           null,
-          "Mean   : 44.1  ",
+          "Mean   : 45.37  ",
           "Conflicting Health Insurance yes/no at Entry                : 1  "
         ],
         [
           null,
-          "3rd Qu.: 30.0  ",
+          "3rd Qu.: 30.75  ",
           "Conflicting Health Insurance yes/no at Exit                 : 1  "
         ],
         [
           null,
-          "Max.   :891.0  ",
+          "Max.   :891.00  ",
           "Conflicting Income yes/no at Entry                          : 1  "
         ],
         [
           null,
           null,
-          "(Other)                                                     :54  "
+          "(Other)                                                     :55  "
         ]
       ],
       "Organization Summary": [
         [
-          "Length   :133  ",
+          "Length   :135  ",
           "High Priority:12  ",
           "Dependent Field Data Collection Issue                       :  5  ",
           "Min.   :  1.00  "
         ],
         [
           "N.unique :  3  ",
-          "Error        :69  ",
+          "Error        :68  ",
           "Homelessness Start Date conflicts with Living Situation data:  3  ",
           "1st Qu.:  2.00  "
         ],
         [
           "N.blank  :  0  ",
-          "Warning      :52  ",
+          "Warning      :55  ",
           "Conflicting Health Insurance yes/no at Entry                :  3  ",
-          "Median :  4.00  "
+          "Median :  5.00  "
         ],
         [
           "Min.nchar: 14  ",
           null,
           "Conflicting Income yes/no at Entry                          :  3  ",
-          "Mean   : 20.23  "
+          "Mean   : 20.84  "
         ],
         [
           "Max.nchar: 14  ",
           null,
           "Conflicting Income yes/no at Exit                           :  3  ",
-          "3rd Qu.: 15.00  "
+          "3rd Qu.: 16.00  "
         ],
         [
           null,
@@ -2799,7 +2799,7 @@
         [
           null,
           null,
-          "(Other)                                                     :113  ",
+          "(Other)                                                     :115  ",
           null
         ]
       ],
@@ -2815,7 +2815,7 @@
           "This record is being flagged because it is incomplete. Some clients may decline or be unable to provide the answer to one or more questions during an assessment. Please review the HMIS Data Manual, pages 12-13, for further guidance on data completeness. If possible to complete this data, please update the record. Note that high levels of incomplete data for a given element may indicate the need for additional training.                                                                                                                                                                                                                                               :10  "
         ],
         [
-          "Warning      :22  ",
+          "Warning      :23  ",
           "Homelessness Start Date conflicts with Living Situation data: 1  ",
           "This enrollment overlaps with another enrollment that would indicate a household spent the same night in multiple inventory beds. Please review the HMIS Dual Enrollments and HIC Duplicate Inventory Training Resource for more information.                                                                                                                                                                                                                                                                                                                                                                                                                                        : 3  "
         ],
@@ -2836,8 +2836,8 @@
         ],
         [
           null,
-          "(Other)                                                     :54  ",
-          "(Other)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              :27  "
+          "(Other)                                                     :55  ",
+          "(Other)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              :28  "
         ]
       ],
       "High Priority": [
@@ -2928,28 +2928,28 @@
       ],
       "Errors": [
         [
-          "Length   :859  ",
-          "Length   :859  ",
-          "Length   :859  ",
-          "Length   :859  ",
+          "Length   :856  ",
+          "Length   :856  ",
+          "Length   :856  ",
+          "Length   :856  ",
           "Incomplete Living Situation Data             :105  ",
-          "Length   :859  ",
-          "Length   :859  ",
-          "Length   :859  ",
+          "Length   :856  ",
+          "Length   :856  ",
+          "Length   :856  ",
           "Min.   :2007-05-05  ",
-          "Length   :859  "
+          "Length   :856  "
         ],
         [
           "N.unique :  3  ",
-          "N.unique : 24  ",
-          "N.unique : 24  ",
+          "N.unique : 22  ",
+          "N.unique : 22  ",
           "N.unique :  8  ",
           "Conflicting Non-cash Benefits yes/no at Entry: 98  ",
-          "N.unique :501  ",
-          "N.unique :537  ",
-          "N.unique :488  ",
+          "N.unique :499  ",
+          "N.unique :535  ",
+          "N.unique :486  ",
           "1st Qu.:2020-10-06  ",
-          "N.unique : 14  "
+          "N.unique : 12  "
         ],
         [
           "N.blank  :  0  ",
@@ -2960,7 +2960,7 @@
           "N.blank  :  0  ",
           "N.blank  :  0  ",
           "N.blank  :  0  ",
-          "Median :2021-06-28  ",
+          "Median :2021-06-26  ",
           "N.blank  :  0  "
         ],
         [
@@ -2984,8 +2984,8 @@
           "Max.nchar:  6  ",
           "Max.nchar:  6  ",
           "Max.nchar:  8  ",
-          "3rd Qu.:2022-02-12  ",
-          "Max.nchar:153  "
+          "3rd Qu.:2022-02-11  ",
+          "Max.nchar:117  "
         ],
         [
           null,
@@ -2997,14 +2997,14 @@
           null,
           null,
           "Max.   :2022-09-20  ",
-          "NAs      :845  "
+          "NAs      :844  "
         ],
         [
           null,
           null,
           null,
           null,
-          "(Other)                                      :327  ",
+          "(Other)                                      :324  ",
           null,
           null,
           null,
@@ -3014,16 +3014,16 @@
       ],
       "Warnings": [
         [
-          "Length   :1765  ",
-          "Length   :1765  ",
-          "Length   :1765  ",
-          "Length   :1765  ",
+          "Length   :1891  ",
+          "Length   :1891  ",
+          "Length   :1891  ",
+          "Length   :1891  ",
           "Unknown SSN                                                 :891  ",
-          "Length   :1765  ",
-          "Length   :1765  ",
-          "Length   :1765  ",
+          "Length   :1891  ",
+          "Length   :1891  ",
+          "Length   :1891  ",
           "Min.   :2007-05-05  ",
-          "Length   :1765  "
+          "Length   :1891  "
         ],
         [
           "N.unique :   3  ",
@@ -3031,11 +3031,11 @@
           "N.unique :  25  ",
           "N.unique :   8  ",
           "Unknown Destination                                         :282  ",
-          "N.unique :1413  ",
-          "N.unique :1557  ",
-          "N.unique :1139  ",
-          "1st Qu.:2020-10-21  ",
-          "N.unique :  31  "
+          "N.unique :1499  ",
+          "N.unique :1645  ",
+          "N.unique :1211  ",
+          "1st Qu.:2020-11-04  ",
+          "N.unique :  99  "
         ],
         [
           "N.blank  :   0  ",
@@ -3046,7 +3046,7 @@
           "N.blank  :   0  ",
           "N.blank  :   0  ",
           "N.blank  :   0  ",
-          "Median :2021-06-28  ",
+          "Median :2021-07-22  ",
           "N.blank  :   0  "
         ],
         [
@@ -3054,23 +3054,23 @@
           "Min.nchar:   3  ",
           "Min.nchar:  16  ",
           "Min.nchar:   2  ",
-          "Homelessness Start Date conflicts with Living Situation data: 68  ",
+          "Days since Most Recent CLS Exceeds Local Settings           :126  ",
           "Min.nchar:   4  ",
           "Min.nchar:   6  ",
           "Min.nchar:   8  ",
-          "Mean   :2021-05-22  ",
-          "Min.nchar:  34  "
+          "Mean   :2021-06-15  ",
+          "Min.nchar:  14  "
         ],
         [
           "Max.nchar:  14  ",
           "Max.nchar:   6  ",
           "Max.nchar:  24  ",
           "Max.nchar:   8  ",
-          "Incomplete or Unknown Name                                  : 46  ",
+          "Homelessness Start Date conflicts with Living Situation data: 68  ",
           "Max.nchar:   6  ",
           "Max.nchar:   6  ",
           "Max.nchar:   8  ",
-          "3rd Qu.:2022-02-14  ",
+          "3rd Qu.:2022-03-19  ",
           "Max.nchar: 136  "
         ],
         [
@@ -3078,7 +3078,7 @@
           null,
           null,
           null,
-          "Future Entry Date                                           : 41  ",
+          "Incomplete or Unknown Name                                  : 46  ",
           null,
           null,
           null,
@@ -3090,7 +3090,7 @@
           null,
           null,
           null,
-          "(Other)                                                     :175  ",
+          "(Other)                                                     :216  ",
           null,
           null,
           null,

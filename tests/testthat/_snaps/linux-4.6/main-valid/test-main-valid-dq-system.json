@@ -44,7 +44,7 @@
       ]
     },
     "sysDQErrorByIssue": {
-      "src": "[image data hash: 636a2debe8f6e8a84e9079276013e1aa]",
+      "src": "[image data hash: 1323e8a72f28a446e15891c2c2c9060a]",
       "width": 1640,
       "height": 400,
       "alt": "A bar chart of the top General Errors in the system.",
@@ -71,8 +71,8 @@
 
                 ],
                 "y": [
+                  "Incomplete Living Situation Data",
                   "Conflicting Health Insurance yes/no at Exit",
-                  "Dependent Field Data Collection Issue",
                   "Conflicting Health Insurance yes/no at Entry",
                   "Conflicting Income yes/no at Entry",
                   "Conflicting Income yes/no at Exit",

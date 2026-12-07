@@ -193,7 +193,7 @@
       ]
     },
     "sysDQWarningByIssue": {
-      "src": "[image data hash: 022eb93b912aa0566054b8bee7f75827]",
+      "src": "[image data hash: b50fa6171ebeda73afeafa58d8b61439]",
       "width": 1640,
       "height": 400,
       "alt": "A bar chart of the top Warnings in the system.",
@@ -220,13 +220,13 @@
 
                 ],
                 "y": [
-                  "Unknown Race/Ethnicity",
                   "Overlap with a Emergency Shelter (E/E) project",
                   "Unknown Disabling Condition",
                   "Unknown Months or Times Homeless",
                   "Future Entry Date",
                   "Incomplete or Unknown Name",
                   "Homelessness Start Date conflicts with Living Situation data",
+                  "Days since Most Recent CLS Exceeds Local Settings",
                   "Invalid Homelessness Start Date/Number of Months Homeless",
                   "Unknown Destination",
                   "Unknown SSN"

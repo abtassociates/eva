@@ -3832,17 +3832,17 @@
         ],
         [
           "Warning      :28  ",
-          "Median :  185.0  ",
+          "Median :  152.0  ",
           "Homelessness Start Date conflicts with Living Situation data: 1  "
         ],
         [
           "NAs          : 1  ",
-          "Mean   :  779.7  ",
+          "Mean   :  772.2  ",
           "Conflicting Health Insurance yes/no at Entry                : 1  "
         ],
         [
           null,
-          "3rd Qu.:  618.5  ",
+          "3rd Qu.:  574.0  ",
           "Conflicting Health Insurance yes/no at Exit                 : 1  "
         ],
         [
@@ -3858,40 +3858,40 @@
       ],
       "Organization Summary": [
         [
-          "Length   :1031  ",
+          "Length   :1026  ",
           "High Priority: 90  ",
           "Dependent Field Data Collection Issue: 33  ",
-          "Min.   :   1.0  "
+          "Min.   :   1.00  "
         ],
         [
           "N.unique :  26  ",
-          "Error        :461  ",
+          "Error        :456  ",
           "Unknown Destination                  : 26  ",
-          "1st Qu.:   3.0  "
+          "1st Qu.:   3.00  "
         ],
         [
           "N.blank  :   0  ",
           "Warning      :473  ",
           "Incomplete or Unknown Name           : 26  ",
-          "Median :   8.0  "
+          "Median :   8.00  "
         ],
         [
           "Min.nchar:  14  ",
           "NAs          :  7  ",
           "Unknown SSN                          : 26  ",
-          "Mean   :  53.7  "
+          "Mean   :  53.43  "
         ],
         [
           "Max.nchar:  15  ",
           null,
           "Incomplete Living Situation Data     : 26  ",
-          "3rd Qu.:  25.0  "
+          "3rd Qu.:  24.00  "
         ],
         [
           null,
           null,
-          "(Other)                              :887  ",
-          "Max.   :5367.0  "
+          "(Other)                              :882  ",
+          "Max.   :5367.00  "
         ],
         [
           null,
@@ -4025,28 +4025,28 @@
       ],
       "Errors": [
         [
-          "Length   :13122  ",
-          "Length   :13122  ",
-          "Length   :13122  ",
-          "Length   :13122  ",
+          "Length   :12583  ",
+          "Length   :12583  ",
+          "Length   :12583  ",
+          "Length   :12583  ",
           "No bed night on Entry Date                   :2122  ",
-          "Length   :13122  ",
-          "Length   :13122  ",
-          "Length   :13122  ",
+          "Length   :12583  ",
+          "Length   :12583  ",
+          "Length   :12583  ",
           "Min.   :2007-05-05  ",
-          "Length   :13122  "
+          "Length   :12583  "
         ],
         [
           "N.unique :   26  ",
-          "N.unique :  180  ",
-          "N.unique :  180  ",
+          "N.unique :  177  ",
+          "N.unique :  177  ",
           "N.unique :   12  ",
           "Missing Length of Stay                       :1358  ",
-          "N.unique : 6183  ",
-          "N.unique : 8801  ",
-          "N.unique : 7765  ",
-          "1st Qu.:2020-06-04  ",
-          "N.unique :  631  "
+          "N.unique : 5898  ",
+          "N.unique : 8443  ",
+          "N.unique : 7568  ",
+          "1st Qu.:2020-05-29  ",
+          "N.unique :  517  "
         ],
         [
           "N.blank  :    0  ",
@@ -4057,7 +4057,7 @@
           "N.blank  :    0  ",
           "N.blank  :    0  ",
           "N.blank  :    0  ",
-          "Median :2021-02-16  ",
+          "Median :2021-02-26  ",
           "N.blank  :    0  "
         ],
         [
@@ -4069,7 +4069,7 @@
           "Min.nchar:    3  ",
           "Min.nchar:    6  ",
           "Min.nchar:    8  ",
-          "Mean   :2021-01-16  ",
+          "Mean   :2021-01-17  ",
           "Min.nchar:  117  "
         ],
         [
@@ -4081,7 +4081,7 @@
           "Max.nchar:    6  ",
           "Max.nchar:    6  ",
           "Max.nchar:    8  ",
-          "3rd Qu.:2021-12-01  ",
+          "3rd Qu.:2021-12-07  ",
           "Max.nchar:  164  "
         ],
         [
@@ -4094,14 +4094,14 @@
           null,
           null,
           "Max.   :2022-09-26  ",
-          "NAs      :12491  "
+          "NAs      :12066  "
         ],
         [
           null,
           null,
           null,
           null,
-          "(Other)                                      :5639  ",
+          "(Other)                                      :5100  ",
           null,
           null,
           null,
