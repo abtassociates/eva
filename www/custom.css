@@ -96,9 +96,6 @@
   width: 359px;
 }
 
-#unsh-demog-demog_chart {
-  height:100% !important;
-}
 
 /***********
 SESSION TIMEOUT
@@ -121,10 +118,5 @@ body.idle-timeout-occurred #ss-connect-dialog {
   z-index:99999;
   text-align:center;
   padding:20px;
-}
-
-#unsh-pit_vertical_div {
-  width: 80%;
-  margin-left: 10%;
 }
 
