@@ -2595,6 +2595,64 @@
         "100%"
       ]
     },
+    "syso_inflow_outflow_monthly_chart_data": {
+      "month": {
+        "Oct 21": 13,
+        "Nov 21": 13,
+        "Dec 21": 13,
+        "Jan 22": 13,
+        "Feb 22": 13,
+        "Mar 22": 13,
+        "Apr 22": 13,
+        "May 22": 13,
+        "Jun 22": 13,
+        "Jul 22": 13,
+        "Aug 22": 13,
+        "Sep 22": 13
+      },
+      "Summary": {
+        "Active at Start": 24,
+        "Non-Inflow": 24,
+        "Inflow": 36,
+        "Active at End": 24,
+        "Non-Outflow": 12,
+        "Outflow": 36
+      },
+      "PlotFillGroups": {
+        "Active at Start: Housed": 12,
+        "Active at Start: Homeless": 12,
+        "Inflow": 36,
+        "Non-Inflow": 24,
+        "Active at End: Housed": 12,
+        "Active at End: Homeless": 12,
+        "Outflow": 36,
+        "Non-Outflow": 12
+      },
+      "Detail": {
+        "Housed": 24,
+        "Homeless": 24,
+        "First-Time Homeless": 12,
+        "Returned from Permanent": 12,
+        "Re-engaged from Non-Permanent": 12,
+        "Continuous at Start": 12,
+        "Unknown": 12,
+        "First-of-Month Exit": 0,
+        "something's wrong": 0,
+        "Exited, Non-Permanent": 12,
+        "Exited, Permanent": 12,
+        "Continuous at End": 12,
+        "Last-of-Month Entry": 0,
+        "Inactive": 12
+      },
+      "Count": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 2,
+        "Mean": 9.282051282051283,
+        "3rd Qu.": 13,
+        "Max.": 45
+      }
+    },
     "syso_inflow_outflow_report": {
       "Detail": [
         "Housed",
