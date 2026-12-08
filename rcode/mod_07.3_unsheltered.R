@@ -136,9 +136,8 @@ mod_unsheltered_server <- function(id, global_vars) {
         get_pits(session) %>% sort()
       })
       
-      unsh_pit_df <- reactive({
-        
-        joined <- unsh_client_enrl_filt() %>% #enrl_sub %>% 
+      unsh_pit_prelim_df <- reactive({
+        unsh_client_enrl_filt() %>% #enrl_sub %>% 
           fsubset(!is.na(homeless_type_full_period)) %>% 
           fmutate(active_at_pit1 = unsh_pit_dates()[1] %between% list(active_start, active_end),
                   active_at_pit2 = unsh_pit_dates()[2] %between% list(active_start, active_end),
@@ -156,12 +155,31 @@ mod_unsheltered_server <- function(id, global_vars) {
             homeless_at_pit3 = calc_homeless_type2(unsheltered, sheltered, permanent_housing, housed = housed_pit3, cond=active_at_pit3),
             homeless_at_pit4 = calc_homeless_type2(unsheltered, sheltered, permanent_housing, housed = housed_pit4, cond=active_at_pit4)
           ) 
+      })
+      
+      unsh_pit_df <- reactive({
         
-        joined %>% 
+        unsh_pit_prelim_df() %>% 
           fselect(PersonalID, #homeless_type_full_period, 
                   homeless_at_pit1:homeless_at_pit4) %>% 
           pivot(ids=1,how='longer', values=2:5, names=list('period','homeless_type'))
         
+      })
+      
+      unsh_pit_project_type_df <- reactive({
+        
+        joined <- unsh_pit_prelim_df() %>% 
+          join(unsh_client_enrl_filt() %>% fsubset(!is.na(ProjectType)) %>% fselect(PersonalID, ProjectType), how='right') %>% 
+          fmutate(ProjectType = project_type(ProjectType)) 
+        
+        joined %>% 
+          pivot(ids=c('PersonalID','ProjectType'),how='longer', values=2:5, 
+                names=list('period','homeless_type')) %>% 
+          fcount(homeless_type, ProjectType, period) %>% 
+          pivot(how='wider', names='period', values='N') %>%
+          replace_na(0) %>% 
+          roworder(homeless_type, ProjectType) %>% 
+          setNames(c("Homeless Type","Project Type",format(unname(unsh_pit_dates()), '%m/%d/%Y') ))
       })
       
       unsh_level_of_detail_text <- reactive({
@@ -250,13 +268,26 @@ mod_unsheltered_server <- function(id, global_vars) {
         
       })
       
-      gg_dist_chart <- reactive({
+      unsh_dist_data <- reactive({
+        
         dist_enrl <- unsh_client_enrl_filt() %>% 
           fsubset(!is.na(homeless_type_full_period) & homeless_type_full_period != 'PH Only') %>% 
           fselect('PersonalID', 'homeless_type_full_period') %>% 
           funique()
         
-        build_dist_chart(dist_enrl, filter_vals = filter_vals, level_of_detail = unsh_level_of_detail_text(),
+       dist_enrl %>% 
+          fsubset(homeless_type_full_period != 'Housed') %>% 
+          fcount(homeless_type_full_period, name='Count') %>% 
+          fmutate(Percent = Count/fsum(Count),
+                  label = str_c(homeless_type_full_period, ': ', scales::label_comma()(Count),
+                                ' (', scales::label_percent(accuracy = 0.1)(Percent),')'
+                  ))
+      })
+      
+      gg_dist_chart <- reactive({
+        
+        #browser()
+        build_dist_chart(unsh_dist_data(), filter_vals = filter_vals, level_of_detail = unsh_level_of_detail_text(),
                          chart_colors = unsh_colors)
       })
       
@@ -354,7 +385,7 @@ mod_unsheltered_server <- function(id, global_vars) {
         pit_dt_df <- unsh_pit_counts() %>% 
           pivot_wider(id_cols='homeless_type',names_from='period', values_from='n') %>% 
           setNames(c(' ',format(unname(unsh_pit_dates()), '%m/%d/%Y') ))
-        
+       # browser()
         datatable(pit_dt_df, 
                   options = list(dom='t', ordering = FALSE), style='default',
                   filter = 'none', selection='none', rownames = FALSE)
@@ -421,7 +452,9 @@ mod_unsheltered_server <- function(id, global_vars) {
      return(
        list(
          summary_items = reactive(unsh_summary_items()),
+         dist_tabs = reactive(unsh_dist_data() %>% fselect(-label) %>% fmutate(Percent = scales::label_percent(accuracy = 0.1)(Percent))),#reactive(unsh_dist_data()),
          dist_chart = gg_dist_chart,
+         pit_tabs = reactive(unsh_pit_project_type_df()),
          pit_chart = gg_pit_chart,
          status_chart = gg_status_chart,
          demog_chart = unsh_demog_out$demog_chart,
@@ -485,23 +518,16 @@ get_unsheltered_universe <- function(enrl, client, session){
   
 }
 
-build_dist_chart <- function(dist_enrl, filter_vals, level_of_detail, chart_colors = unsh_colors){
+build_dist_chart <- function(tree_unsh_data, filter_vals, level_of_detail, chart_colors = unsh_colors){
   
-  nr <- nrow(dist_enrl)
-  
+  nr <- fsum(tree_unsh_data$Count)
   validate(need(nr > 0, "No data to show."))
   validate(need(nr > 10, "The chart cannot be displayed because there are fewer than 11 clients."))
   
   border_color <- 'black'
   
   ## client level counts and %ages of HomelessnessType
-  tree_unsh_data <-  dist_enrl %>% 
-    fsubset(homeless_type_full_period != 'Housed') %>% 
-    fcount(homeless_type_full_period, name='Count') %>% 
-    fmutate(Percent = Count/fsum(Count),
-            label = str_c(homeless_type_full_period, ': ', scales::label_comma()(Count),
-                          ' (', scales::label_percent(accuracy = 0.1)(Percent),')'
-            ))
+  
   
   nr2 <- tree_unsh_data %>% 
     fsubset(homeless_type_full_period %in% c('Unsheltered', 'Both')) %>% 
@@ -566,6 +592,38 @@ unsh_ppt_download <- function(file, session = session, mod_outputs, suffix) {
 }
 
 
+unsh_data_download <- function(file, session = session, mod_outputs, suffix) {
+  # create a list of the 3 excel tabs and export
+  tabs_to_use <- switch(
+    suffix,
+    "dist" = mod_outputs$dist_tabs(),
+    "pit" = mod_outputs$pit_tabs(),
+    "status" = mod_outputs$status_tabs(),
+    "demog" = mod_outputs$demog_tabs()
+  )
+  
+  tab_names <- switch(suffix,
+  "dist" = list(
+    "UnshelteredDistributionMetadata" = mod_outputs$summary_items(),
+     "UnshelteredDistributionData" = tabs_to_use
+  ),
+  "pit" = list( "UnshelteredPITCountMetadata" = mod_outputs$summary_items(),
+                "UnshelteredPITCountData" = tabs_to_use)
+  )
+ 
+  write_xlsx(
+    tab_names,
+    path = file,
+    format_headers = FALSE,
+    col_names = TRUE
+  )
+  
+ # exportTestValues(syso_status_report = get_sankey_data())
+  
+  # logMetadata(session, paste0("Downloaded System Overview Tabular Data: ", input$unsh_tabbox,
+  #                             if_else(isTruthy(input$in_demo_mode), " - DEMO MODE", "")))
+ 
+}
 
 render_unsh_sankey_data <- function(period_data = unsh_period_specific_data(), client_df = unsh_client_enrl_filt(), display_var = unsh_full_unit_of_analysis_display()){
   hl_type <- client_df %>% 
