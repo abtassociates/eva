@@ -1293,3 +1293,278 @@ create_filtered_enrollments_reactive <- function(prefix, prev_yr = FALSE, filter
     )
   })
 }
+
+# Preparing exports --------------
+sys_export_summary_initial_df <- function(type = 'overview', tabbox,filter_vals=NULL, global_vars = NULL, session = session) {
+  
+  # tabbox <- switch(type,
+  #                  'overview' = input$syso_tabbox,
+  #                  'unsh' = input$unsh_tabbox,
+  #                   input$syse_tabbox
+  #                  )
+  in_demo_mode <- ifelse(!is.null(global_vars), global_vars$in_demo_mode, input$in_demo_mode)
+  
+  logMetadata(session, glue("Downloaded System {ttype} Tabular Data: {tabbox}{demotext}",
+                            ttype=str_to_title(type),
+                            demotext = if_else(isTruthy(in_demo_mode), " - DEMO MODE", "")))
+  #browser()
+  if(type == 'exits_time'){
+    
+    df <- data.frame(
+      Chart = c(
+        "Current Year Start Date",
+        "Current Year End Date",
+        "Previous Year Start Date",
+        "Previous Year End Date",
+        "Methodology Type",
+        "Household Type",
+        "Level of Detail",
+        "Project Type Group"
+      )
+    ) 
+  } else if(type == 'unsh'){
+    df <- data.frame(
+      Chart = c(
+        "Start Date",
+        "End Date",
+        "Methodology Type",
+        "Household Type",
+        "Level of Detail",
+        "Unsheltered Project Type Group"
+      )
+    )
+  } else {
+    
+    df <- data.frame(
+      Chart = c(
+        "Start Date",
+        "End Date",
+        "Methodology Type",
+        "Household Type",
+        "Level of Detail",
+        "Project Type Group"
+      )
+    )
+    
+  }
+  
+  values <- c(
+    strftime(session$userData$ReportStart, "%m/%d/%y"),
+    strftime(session$userData$ReportEnd, "%m/%d/%y")
+  )
+  
+  values <- c(
+    values, 
+    switch(type,
+           'overview' = c(
+             getNameByValue(sys_methodology_types, 
+                            ifelse(tabbox == '<h4>System Demographics',
+                                   ifelse('All Races/Ethnicities' %in% input$syso_composition_selections, '1',
+                                          ifelse('Grouped Races/Ethnicities' %in% input$syso_composition_selections, '2', NA)),
+                                   input$syso_methodology_type))
+           ),
+           'exits' = c(
+             getNameByValue(sys_methodology_types, 
+                            ifelse(tabbox == '<h4>Exits to PH Demographics</h4>',
+                                   ifelse('All Races/Ethnicities' %in% input$syse_phd_selections, '1',
+                                          ifelse('Grouped Races/Ethnicities' %in% input$syse_phd_selections, '2', NA)),
+                                   input$syse_methodology_type))
+           ),
+           'exits_time' = c(
+             strftime(session$userData$ReportStart - years(1), "%m/%d/%y"),
+             strftime(session$userData$ReportEnd - years(1), "%m/%d/%y"),
+             getNameByValue(sys_methodology_types, input$syse_methodology_type)
+           ),
+           'unsh' = c(
+             getNameByValue(sys_methodology_types,
+                            ifelse(tabbox == '<h4>Unsheltered Demographics</h4>',
+                                   ifelse('All Races/Ethnicities' %in% input$`demog-demog_selections`, '1',
+                                          ifelse('Grouped Races/Ethnicities' %in% input$`demog-demog_selections`, '2', NA)),
+                                   filter_vals$methodology_type()))
+           ),
+    )
+  )
+  
+  prefix <- fcase(
+    type == "overview", "syso",
+    type == "unsh", "unsh",
+    grepl("exits", type), "syse",
+    default = "syso"
+  )
+  
+  if(is.null(filter_vals)){
+    
+    values <- c(
+      values,
+      getNameByValue(sys_hh_types, input[[paste0(prefix, "_hh_type")]]),
+      getNameByValue(sys_level_of_detail, input[[paste0(prefix, "_level_of_detail")]]),
+      getNameByValue(sys_project_types, input[[paste0(prefix, "_project_type")]])
+    )
+  } else {
+    values <- c(
+      values,
+      getNameByValue(sys_hh_types, filter_vals$hh_type()),
+      getNameByValue(sys_level_of_detail, filter_vals$level_of_detail()),
+      getNameByValue(sys_project_types, filter_vals$project_type())
+    )
+  }
+  
+  
+  df$Value <- values
+  # remove Methodology Type line if value was NA
+  df <- df[df$Value != 'NA, NA',]
+  return(df)
+}
+
+sys_export_filter_selections <- function(type = 'overview', filter_vals = NULL, session = session) {
+  
+  selections <- tibble(
+    Chart = if(type == 'exits_subpop')
+      c('Subpopulation Age', 'Subpopulation Veteran Status', 'Subpopulation Race/Ethnicity')
+    else
+      c('Age', 'Veteran Status', 'Race/Ethnicity')
+  )
+  
+  values <- switch(type,
+                   'overview' = c(
+                     if(identical(sys_age_cats, input$syso_age)) {"All Ages"} else {paste(input$syso_age, collapse=", ")},
+                     getNameByValue(sys_spec_pops_people, input$syso_spec_pops),
+                     getNameByValue(sys_race_ethnicity_cats(input$syso_methodology_type), input$syso_race_ethnicity)
+                   ),
+                   'exits' = c(
+                     if(identical(sys_age_cats, input$syse_age)) {"All Ages"} else {paste(input$syse_age, collapse=", ")},
+                     getNameByValue(sys_spec_pops_people, input$syse_spec_pops),
+                     getNameByValue(sys_race_ethnicity_cats(input$syse_methodology_type), input$syse_race_ethnicity)
+                   ),
+                   'exits_subpop' = c(
+                     if(identical(sys_age_cats, input$syse_subpop_age)) {"All Ages"} else {paste(input$syse_subpop_age, collapse=", ")},
+                     getNameByValue(sys_spec_pops_people, input$syse_subpop_spec_pops),
+                     getNameByValue(sys_race_ethnicity_cats(input$syse_methodology_type), input[[glue('syse_subpop_race_ethnicity{input$syse_methodology_type}')]])
+                   ),
+                   'unsheltered' = c(
+                     if(identical(sys_age_cats, filter_vals$age())) {"All Ages"} else {paste(filter_vals$age(), collapse=", ")},
+                     getNameByValue(sys_spec_pops_people, filter_vals$spec_pops()),
+                     getNameByValue(sys_race_ethnicity_cats(filter_vals$methodology_type()), filter_vals$race_ethnicity())
+                   ),
+  )
+  selections$Value <- values
+  
+  return(selections)
+}
+
+sys_perf_ppt_export <- function(file,
+                                type = 'overview',
+                                title_slide_title,
+                                summary_items,
+                                plots,
+                                summary_font_size,
+                                startDate = session$userData$ReportStart, 
+                                endDate = session$userData$ReportEnd, 
+                                sourceID = session$userData$Export$SourceID,
+                                in_demo_mode = input$in_demo_mode, session = session) {
+  
+  logToConsole(session, paste0("In sys_perf_ppt_export, where type = ", type))
+  logMetadata(session, paste0("Downloaded System ", stringr::str_to_title(type), " Powerpoint: ", title_slide_title,
+                              if_else(isTruthy(in_demo_mode), " - DEMO MODE", "")))
+  
+  #NEED TO UPDATE - if want to get more granular, need to detect with title slide
+  
+  report_period <- paste0("Report Period: ", 
+                          format(startDate, "%m/%d/%Y"),
+                          " - ",
+                          format(endDate, "%m/%d/%Y")
+  )
+  loc_title <- ph_location_type(type = "title")
+  loc_footer <- ph_location_type(type = "ftr")
+  loc_dt <- ph_location_type(type = "dt")
+  loc_slidenum <- ph_location_type(type = "sldNum")
+  loc_body <- ph_location_type(type = "body")
+  loc_subtitle <- ph_location_type(type = "subTitle")
+  loc_ctrtitle <- ph_location_type(type = "ctrTitle")
+  
+  fp_normal <- fp_text(font.size = summary_font_size)
+  fp_title <- fp_text(font.size = ppt_chart_title_font_size)
+  fp_bold <- update(fp_normal, bold = TRUE)
+  fp_red <- update(fp_normal, color = "red")
+  
+  ppt <- read_pptx(here("www","system_pptx_template.pptx"))
+  
+  add_footer <- function(.ppt) {
+    return(
+      .ppt %>%
+        ph_with(value = paste0("CoC Code: ", sourceID), location = loc_footer) %>%
+        ph_with(value = report_period, location = loc_dt) %>%
+        ph_with(
+          value = paste0(
+            "Export Generated: ",
+            format(Sys.Date()),
+            "\n",
+            "https://hmis.abtsites.com/eva/"
+          ),
+          location = loc_slidenum
+        )
+    )
+  }
+  
+  # title Slide
+  ppt <- add_slide(ppt, layout = "Title Slide", master = "Office Theme") %>%
+    ph_with(value = title_slide_title, location = loc_ctrtitle) %>%
+    ph_with(value = "Eva Image Export", location = loc_subtitle) %>%
+    add_footer()
+  
+  
+  
+  if(type == 'exits_comparison'){
+    for(summary_slide_title in names(summary_items)) {
+      p <- summary_items[[summary_slide_title]]
+      if(!is.null(p)) {
+        
+        s_items <- do.call(block_list, lapply(1:nrow(p), function(i) {
+          fpar(
+            ftext(paste0(p$Chart[i], ": ", p$Value[i]), fp_normal)
+          )
+        }))
+        
+        ppt <- add_slide(ppt, layout = "Title and Content") %>%
+          ph_with(value = summary_slide_title, location = loc_title) %>%
+          ph_with(
+            value = s_items,
+            level_list = c(rep(1L, length(s_items))),
+            location = loc_body
+          ) %>% 
+          add_footer()
+      }
+    }
+  } else {
+    # Summary
+    s_items <- do.call(block_list, lapply(1:nrow(summary_items), function(i) {
+      fpar(
+        ftext(paste0(summary_items$Chart[i], ": ", summary_items$Value[i]), fp_normal)
+      )
+    }))
+    
+    ppt <- add_slide(ppt, layout = "Title and Content") %>%
+      ph_with(value = "Summary", location = loc_title) %>%
+      ph_with(
+        value = s_items,
+        level_list = c(rep(1L, length(s_items))),
+        location = loc_body
+      ) %>% 
+      add_footer()
+  }
+  
+  
+  # Chart
+  for(plot_slide_title in names(plots)) {
+    p <- plots[[plot_slide_title]]
+    if(!is.null(p)) {
+      ppt <- add_slide(ppt, layout = "Title and Content", master = "Office Theme") %>%
+        ph_with(value = fpar(ftext(plot_slide_title, fp_title)), location = loc_title) %>%
+        ph_with(value = p, location = loc_body) %>%
+        add_footer()
+    }
+  }
+  
+  # Export the PowerPoint
+  return(print(ppt, target = file))
+}

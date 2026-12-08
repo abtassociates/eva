@@ -261,6 +261,7 @@ mod_unsheltered_server <- function(id, global_vars) {
       })
       
       output$dist_chart <- renderPlot({
+        req(session$userData$valid_file() == 1 )
          gg_dist_chart()
       })
       
@@ -274,13 +275,17 @@ mod_unsheltered_server <- function(id, global_vars) {
       })
       
       unsh_summary_items <- reactive({
+        req(session$userData$valid_file() == 1 )
         #browser()
-        sys_export_summary_initial_df(type = 'unsh') %>%
-          fsubset(Chart != "Start Date" & Chart != "End Date") %>% 
+        sys_export_summary_initial_df(type = 'unsh', tabbox = input$unsh_tabbox, filter_vals = filter_vals, 
+                                      global_vars = global_vars, session = session) %>% 
+          #fsubset(Chart != "Start Date" & Chart != "End Date")
           rowbind(
-            sys_export_filter_selections(type = 'unsh'),
-            data.table(Chart="Total Unsheltered Enrollments", Value = scales::label_comma()(fnrow(unsh_client_enrl_filt())))
+            sys_export_filter_selections(type = 'unsheltered',filter_vals = filter_vals, session  =session),
+            data.table(Chart="Total Unsheltered People",
+                       Value = scales::label_comma()(fnrow(unsh_client_enrl_filt() %>% fsubset(homeless_type_full_period %in% c('Unsheltered','Both')))))
           )
+       
       })
       
       unsh_status_chart_validation <- reactive({
@@ -415,11 +420,12 @@ mod_unsheltered_server <- function(id, global_vars) {
  
      return(
        list(
-         summary_items = unsh_summary_items,
+         summary_items = reactive(unsh_summary_items()),
          dist_chart = gg_dist_chart,
          pit_chart = gg_pit_chart,
          status_chart = gg_status_chart,
-         demog_chart = unsh_demog_out$demog_chart
+         demog_chart = unsh_demog_out$demog_chart,
+         in_demo_mode = reactive(global_vars$in_demo_mode)
        )
      )
     }
@@ -548,15 +554,18 @@ unsh_ppt_download <- function(file, session = session, mod_outputs, suffix) {
     file = file, 
     type = 'unsheltered',
     title_slide_title = slide_title,
-    summary_items = data.frame(a=1,b=2),#mod_outputs$summary_items(),
+    summary_items = mod_outputs$summary_items(),
     plots = setNames(list(plot_to_use), slide_title),
     summary_font_size = 19,
     startDate = session$userData$ReportStart, 
     endDate = session$userData$ReportEnd, 
     sourceID = session$userData$Export$SourceID,
-    in_demo_mode = global_vars$in_demo_mode
+    in_demo_mode = mod_outputs$in_demo_mode(),
+    session = session
   )
 }
+
+
 
 render_unsh_sankey_data <- function(period_data = unsh_period_specific_data(), client_df = unsh_client_enrl_filt(), display_var = unsh_full_unit_of_analysis_display()){
   hl_type <- client_df %>% 
