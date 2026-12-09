@@ -37,7 +37,7 @@ library(ggarchery) # ggarchery: arrows for System Exit Comparison dotplots
 library(ggnewscale) # used for applying pattern fills to sankey charts
 library(brand.yml) # used for extracting style info from brand.yml file
 
-options(shiny.maxRequestSize = 250 * 1024^2) # was 190MB, is now 222 MB, aka 222*1024^2=210763776
+options(shiny.maxRequestSize = 300 * 1024^2) # was 190MB, is now 222 MB, aka 222*1024^2=210763776
 options(shiny.fullstacktrace = TRUE)
 options(shiny.stacktraceon = TRUE)
 
