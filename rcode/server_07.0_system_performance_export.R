@@ -1,36 +1,4 @@
 
-sys_export_filter_selections <- function(type = 'overview') {
-  
-  selections <- tibble(
-    Chart = if(type == 'exits_subpop')
-      c('Subpopulation Age', 'Subpopulation Veteran Status', 'Subpopulation Race/Ethnicity')
-    else
-      c('Age', 'Veteran Status', 'Race/Ethnicity')
-  )
-  
-  values <- switch(type,
-                   'overview' = c(
-                     if(identical(sys_age_cats, input$syso_age)) {"All Ages"} else {paste(input$syso_age, collapse=", ")},
-                     getNameByValue(sys_spec_pops_people, input$syso_spec_pops),
-                     getNameByValue(sys_race_ethnicity_cats(input$syso_methodology_type), input$syso_race_ethnicity)
-                   ),
-                   'exits' = c(
-                     if(identical(sys_age_cats, input$syse_age)) {"All Ages"} else {paste(input$syse_age, collapse=", ")},
-                     getNameByValue(sys_spec_pops_people, input$syse_spec_pops),
-                     getNameByValue(sys_race_ethnicity_cats(input$syse_methodology_type), input$syse_race_ethnicity)
-                   ),
-                   'exits_subpop' = c(
-                     if(identical(sys_age_cats, input$syse_subpop_age)) {"All Ages"} else {paste(input$syse_subpop_age, collapse=", ")},
-                     getNameByValue(sys_spec_pops_people, input$syse_subpop_spec_pops),
-                     getNameByValue(sys_race_ethnicity_cats(input$syse_methodology_type), input[[glue('syse_subpop_race_ethnicity{input$syse_methodology_type}')]])
-                   )
-  )
-  selections$Value <- values
-  
-  return(selections)
-}
-
-
 sys_heatmap_xl_export <- function(file, 
                                   type = 'overview',
                                   methodology_type,
