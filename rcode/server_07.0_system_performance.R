@@ -691,60 +691,6 @@ sys_race_ethnicity_cats <- function(methodology = 1){
   else sys_race_ethnicity_method2
 }
 
-# Demographic chart-specific stuff-----------------
-sys_demographics_selection_info <- function(type = 'overview', selection = input$sys_composition_selections){
-  
-  if(type == 'overview'){
-    df <- data.frame(
-      Chart = c(
-        "Demographic Selection 1",
-        "Demographic Selection 2",
-        "Total Served People"
-      ),
-      Value = c(
-        selection[1],
-        selection[2],
-        nrow(get_people_universe_filtered() %>% remove_non_applicables(selection = selection))
-      )
-    )
-  } else if (type == 'exits'){
-    if(length(selection) == 1){
-      df <- data.frame(
-        Chart = c(
-          "Demographic Selection 1",
-          "Total People with System Exit",
-          "Total People with PH System Exit"
-        ),
-        Value = c(
-          selection[1],
-          fnrow(all_filtered_syse_demog()),
-          fnrow(all_filtered_syse_demog() %>% fsubset(Destination %in% perm_livingsituation))
-          
-        )
-      )
-    } else if(length(selection) == 2){
-      
-      df <- data.frame(
-        Chart = c(
-          "Demographic Selection 1",
-          "Demographic Selection 2",
-          "Total People with System Exit",
-          "Total People with PH System Exit"
-        ),
-        Value = c(
-          selection[1],
-          selection[2],
-          fnrow(all_filtered_syse_demog()),
-          fnrow(all_filtered_syse_demog() %>% fsubset(Destination %in% perm_livingsituation))
-          
-        )
-      )
-    }
-  }
-  
-  return(df)
-}
-
 get_selection_cats <- function(selection,methodology_type){
   # this gets all the categories of the selected variable
   # this is used to make sure even empty categories are included in the chart

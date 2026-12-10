@@ -1,45 +1,4 @@
 
-# Demographic chart-specific stuff-----------------
-sys_demographics_selection_info <- function(type = 'overview', selection){
-  
-  Chart <- "Demographic Selection 1"
-  Value <- selection[1]
-  
-  if(length(selection) == 2) {
-    Chart <- c(Chart, "Demographic Selection 2")
-    Value <- c(Value, selection[2])
-  }
-  
-  if(type == 'overview'){
-    df <- data.frame(
-      Chart = c(
-        Chart,
-        "Total Served People"
-      ),
-      Value = c(
-        Value,
-        fnrow(syso_get_people_universe_filtered() %>% remove_non_applicables(selection = selection))
-      )
-    )
-  } else if (type == 'exits'){
-    df <- data.frame(
-      Chart = c(
-        Chart, 
-        "Total People with System Exit",
-        "Total People with PH System Exit"
-      ),
-      Value = c(
-        Value, 
-        fnrow(all_filtered_syse_demog()),
-        fnrow(all_filtered_syse_demog() %>% fsubset(Destination %in% perm_livingsituation))
-      )
-    )
-  }
-  
-  return(df)
-}
-
-
 
 build_demographic_heatmap <- function(plot_df, 
                                       selections, 
