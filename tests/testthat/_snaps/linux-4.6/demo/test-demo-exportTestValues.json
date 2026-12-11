@@ -76,6 +76,142 @@
         "Max.": 0
       }
     },
+    "client_count_download_date_range_org": {
+      "Organization Name": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project ID": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project Name": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project Type": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Currently in Project": {
+        "Min.": 2,
+        "1st Qu.": 3.25,
+        "Median": 11,
+        "Mean": 20.33333333333333,
+        "3rd Qu.": 30,
+        "Max.": 61
+      },
+      "Active No Move in": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.6666666666666666,
+        "3rd Qu.": 0.75,
+        "Max.": 3
+      },
+      "Currently Moved in": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.3333333333333333,
+        "3rd Qu.": 0.75,
+        "Max.": 1
+      },
+      "Exited Project": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0,
+        "3rd Qu.": 0,
+        "Max.": 0
+      },
+      "Exited No Move in": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0,
+        "3rd Qu.": 0,
+        "Max.": 0
+      },
+      "Exited with Move in": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0,
+        "3rd Qu.": 0,
+        "Max.": 0
+      }
+    },
+    "client_count_download_detail_org": {
+      "Organization Name": {
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project ID": {
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project Name": {
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project Type": {
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Personal ID": {
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Enrollment ID": {
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Relationship to HoH": {
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Entry Date": {
+        "Min.": "2007-05-05",
+        "1st Qu.": "2020-06-23",
+        "Median": "2021-06-09",
+        "Mean": "2021-02-27",
+        "3rd Qu.": "2022-01-18",
+        "Max.": "2022-09-19"
+      },
+      "Move in Date ": {
+        "Min.": "2007-05-05",
+        "1st Qu.": "2017-10-31",
+        "Median": "2018-02-09",
+        "Mean": "2017-01-11",
+        "3rd Qu.": "2019-02-17",
+        "Max.": "2021-05-31"
+      },
+      "Exit Date": {
+        "Min.": "2019-10-07",
+        "1st Qu.": "2020-10-02",
+        "Median": "2021-07-16",
+        "Mean": "2021-06-05",
+        "3rd Qu.": "2022-01-20",
+        "Max.": "2022-09-20"
+      },
+      "Status": {
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
+      }
+    },
     "client_count_download_full_export_range": {
       "Organization Name": {
 
@@ -136,6 +272,76 @@
         "Mean": 17.48148148148148,
         "3rd Qu.": 7,
         "Max.": 257
+      }
+    },
+    "client_count_download_full_export_range_org": {
+      "Organization Name": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project ID": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project Name": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project Type": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Currently in Project": {
+        "Min.": 2,
+        "1st Qu.": 3.25,
+        "Median": 11,
+        "Mean": 20.33333333333333,
+        "3rd Qu.": 30,
+        "Max.": 61
+      },
+      "Active No Move in": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.6666666666666666,
+        "3rd Qu.": 0.75,
+        "Max.": 3
+      },
+      "Currently Moved in": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.3333333333333333,
+        "3rd Qu.": 0.75,
+        "Max.": 1
+      },
+      "Exited Project": {
+        "Min.": 3,
+        "1st Qu.": 4,
+        "Median": 45.5,
+        "Mean": 60.5,
+        "3rd Qu.": 114,
+        "Max.": 142
+      },
+      "Exited No Move in": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 1,
+        "3rd Qu.": 0,
+        "Max.": 6
+      },
+      "Exited with Move in": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.6666666666666666,
+        "3rd Qu.": 0.75,
+        "Max.": 3
       }
     },
     "client_count_download_timeliness_ce_assess": {
@@ -419,6 +625,84 @@
         "NAs": 1
       }
     },
+    "client_count_download_timeliness_exit_org": {
+      "Organization Name": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project ID": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project Name": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project Type": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "< 0 Days": {
+        "Min.": 3,
+        "1st Qu.": 4,
+        "Median": 51,
+        "Mean": 61,
+        "3rd Qu.": 113,
+        "Max.": 139
+      },
+      "0 Days": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.5,
+        "3rd Qu.": 0,
+        "Max.": 3
+      },
+      "1-3 Days": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 1,
+        "3rd Qu.": 0.75,
+        "Max.": 5
+      },
+      "4-6 Days": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0,
+        "3rd Qu.": 0,
+        "Max.": 0
+      },
+      "7-10 Days": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0,
+        "3rd Qu.": 0,
+        "Max.": 0
+      },
+      "11 + Days": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 1.166666666666667,
+        "3rd Qu.": 0.75,
+        "Max.": 6
+      },
+      "Median Days to Project Exit Record Entry": {
+        "Min.": -1381,
+        "1st Qu.": -491.5,
+        "Median": -163,
+        "Mean": -409.5,
+        "3rd Qu.": -94.75,
+        "Max.": -77
+      }
+    },
     "client_count_download_timeliness_start": {
       "Organization Name": {
 
@@ -487,6 +771,84 @@
         "Mean": 14.38888888888889,
         "3rd Qu.": 5,
         "Max.": 265
+      }
+    },
+    "client_count_download_timeliness_start_org": {
+      "Organization Name": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project ID": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project Name": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Project Type": {
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "< 0 Days": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.1666666666666667,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "0 Days": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 1.5,
+        "Mean": 8.833333333333334,
+        "3rd Qu.": 18,
+        "Max.": 27
+      },
+      "1-3 Days": {
+        "Min.": 0,
+        "1st Qu.": 0.25,
+        "Median": 1,
+        "Mean": 26.83333333333333,
+        "3rd Qu.": 41.5,
+        "Max.": 104
+      },
+      "4-6 Days": {
+        "Min.": 0,
+        "1st Qu.": 0.75,
+        "Median": 3.5,
+        "Mean": 12.5,
+        "3rd Qu.": 17.5,
+        "Max.": 46
+      },
+      "7-10 Days": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 4.5,
+        "Mean": 6.666666666666667,
+        "3rd Qu.": 9.75,
+        "Max.": 21
+      },
+      "11 + Days": {
+        "Min.": 0,
+        "1st Qu.": 0.5,
+        "Median": 2,
+        "Mean": 21.83333333333333,
+        "3rd Qu.": 8,
+        "Max.": 117
+      },
+      "Median Days to Project Start Record Entry": {
+        "Min.": 0,
+        "1st Qu.": 2,
+        "Median": 2,
+        "Mean": 8.666666666666666,
+        "3rd Qu.": 5,
+        "Max.": 40
       }
     },
     "file_structure_analysis_main": {
