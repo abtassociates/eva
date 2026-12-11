@@ -2,9 +2,13 @@
 # Eva Changelog
 
 ## 2016-12-29
+### Bug Fixes
+ - Ensure System Performance is hidden in cases where it is not useful (e.g. only HP enrollments or no Continuum records) 
+ - Fix display of try-catch popup title in some cases
 
 ### New Features
  - New comprehensive System Performance export interface.
+
 
 ## 2026-11-05
 ### Bug Fixes
