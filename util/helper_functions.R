@@ -1,3 +1,6 @@
+get_brand_color <- function(color) {
+  brand.yml::brand_color_pluck(brand, color)
+}
 
 # Age ---------------------------------------------------------------------
 
@@ -251,8 +254,8 @@ importFile <- function(upload_filepath = NULL, csvFile, guess_max = 1000) {
     return(x)
   }), .SDcols = names(data)]
   
-  # handle dates - new data.table converts to IDate, but we want "Date" for FSA
-  settransformv(data, get_vars(data, \(x) inherits(x, "IDate"), return = "names"), as.Date)
+  # handle dates - new data.table stores IDate as integer, but we want double for FSA
+  settransformv(data, \(x) inherits(x, "IDate"), \(x) structure(as.double(x), class = "Date"))
   
   if(csvFile != "Export" & "DateDeleted" %in% colnames(data)){
     data <- data %>%
