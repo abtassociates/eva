@@ -711,8 +711,7 @@ get_inflows_and_outflows <- function(all_filtered_w_active_info, chart_type = 'm
     inflows_and_outflows <- inflows_and_outflows %>%
       fselect(-first_active_date_in_period, -prev_active)
   }
-
-  browser()
+  
   # inflows_and_outflows[PersonalID == 637203, .(PersonalID, period, EnrollmentID, ProjectType, EntryDate, MoveInDateAdjust, ExitAdjust, InflowTypeDetail, OutflowTypeDetail)]
   return(inflows_and_outflows)
 }
