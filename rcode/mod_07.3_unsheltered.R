@@ -360,8 +360,38 @@ mod_unsheltered_server <- function(id, global_vars) {
         ))
       })
       
+      ## df passed to status chart and data download
+      status_input_data <- reactive({
+        hl_type <- unsh_client_enrl_filt() %>% #client_df %>% 
+          fsubset(!is.na(homeless_type_full_period) & homeless_type_full_period %in% c('Sheltered','Unsheltered','Both')) %>% 
+          fselect('PersonalID', 'homeless_type_full_period') %>% 
+          funique()
+        
+        plot_data <- join(hl_type, unsh_period_specific_data()$Full %>% 
+                            fselect(PersonalID, InflowTypeSummary, InflowTypeDetail, OutflowTypeSummary, OutflowTypeDetail))#get_sankey_data()
+        
+        plot_data
+      })
+      
+      ## df formatted for status data download
+      status_export_data <- reactive({
+        
+        export_df <- status_input_data() %>% 
+          fselect(-PersonalID) %>% 
+          fmutate(Inflow_combined = paste0(InflowTypeSummary,': ', InflowTypeDetail), 
+                  OutflowTypeDetail = as.character(OutflowTypeDetail)) %>%  
+          fselect("Active at Start or Inflow" = Inflow_combined, 
+                  "Unsheltered Status" = homeless_type_full_period, 
+                  "Status at Period End" = OutflowTypeDetail) %>% 
+          fcount(name = 'Total') %>% 
+          roworder("Status at Period End", "Active at Start or Inflow") 
+        
+        export_df
+      })
+      
       gg_status_chart <- reactive({
-        render_unsh_sankey_data(period_data = unsh_period_specific_data(), client_df = unsh_client_enrl_filt(),
+       
+        render_unsh_sankey_data(plot_data = status_input_data(), 
                                 display_var = unsh_full_unit_of_analysis_display())
       })
       
@@ -456,6 +486,7 @@ mod_unsheltered_server <- function(id, global_vars) {
          dist_chart = gg_dist_chart,
          pit_tabs = reactive(unsh_pit_project_type_df()),
          pit_chart = gg_pit_chart,
+         status_tabs = reactive(status_export_data()),
          status_chart = gg_status_chart,
          demog_chart = unsh_demog_out$demog_chart,
          in_demo_mode = reactive(global_vars$in_demo_mode)
@@ -608,7 +639,11 @@ unsh_data_download <- function(file, session = session, mod_outputs, suffix) {
      "UnshelteredDistributionData" = tabs_to_use
   ),
   "pit" = list( "UnshelteredPITCountMetadata" = mod_outputs$summary_items(),
-                "UnshelteredPITCountData" = tabs_to_use)
+                "UnshelteredPITCountData" = tabs_to_use),
+  "status" = list(
+    "UnshelteredStatusMetadata" = mod_outputs$summary_items(),
+    "UnshelteredStatusData" = tabs_to_use
+  )
   )
  
   write_xlsx(
@@ -625,14 +660,7 @@ unsh_data_download <- function(file, session = session, mod_outputs, suffix) {
  
 }
 
-render_unsh_sankey_data <- function(period_data = unsh_period_specific_data(), client_df = unsh_client_enrl_filt(), display_var = unsh_full_unit_of_analysis_display()){
-  hl_type <- client_df %>% 
-    fsubset(!is.na(homeless_type_full_period) & homeless_type_full_period %in% c('Sheltered','Unsheltered','Both')) %>% 
-    fselect('PersonalID', 'homeless_type_full_period') %>% 
-    funique()
-  
-  plot_data <- join(hl_type, period_data$Full %>% 
-                      fselect(PersonalID, InflowTypeSummary, OutflowTypeDetail))#get_sankey_data()
+render_unsh_sankey_data <- function(plot_data, display_var = unsh_full_unit_of_analysis_display()){
   
   plot_data2 <- plot_data %>%
     fmutate(homeless_type_full_period = factor(homeless_type_full_period)) %>% 
