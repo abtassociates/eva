@@ -507,6 +507,7 @@ get_inflows_and_outflows <- function(all_filtered_w_active_info, chart_type = 'm
             # AS 11/4/26: Removing because it is conceptually flipped 
             # (should be first_active_date_in_period <= startDate + 14) 
             # and is redundant/unecessary given the next gap-check condition.
+            # 
             # startDate <= first_active_date_in_period + 14 &
             (first_active_date_in_period - prev_active) %between% c(0, 14)
         )
@@ -564,6 +565,7 @@ get_inflows_and_outflows <- function(all_filtered_w_active_info, chart_type = 'm
         # AS 11/4/26: Removing because it is conceptually flipped 
         # (should be first_active_date_in_period <= startDate + 14) 
         # and is redundant/unecessary given the next gap-check condition.
+        #
         # startDate <= first_active_date_in_period + 14 & # active within first 2 weeks of month
         (first_active_date_in_period - prev_active) %between% c(0, 14), # no more than 2 weeks since last active
       
