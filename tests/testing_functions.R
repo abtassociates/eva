@@ -163,26 +163,23 @@ inputs_no_bindings <- function(DTs=NULL, plotlys=NULL, htmlWidgets=NULL) {
 }
 
 
+helper_datasets <- c(
+  "non_ascii_files_detail", 
+  "client_count_download_detail", 
+  "dq_main",
+  "pdde_main",
+  "period_data",
+  "syso_comp_df",
+  "dq_overlaps"
+)
+
 main_test_script <- function(test_script_name = "main-valid", test_dataset = "tests/temp/FY26-test-main-valid.zip",
                              run_system_exits = FALSE) {
   non_download_exports <- c()
   
-  helper_datasets <- c(
-    "non_ascii_files_detail", 
-    "client_count_download_detail", 
-    "dq_main",
-    "pdde_main",
-    "period_data",
-    "syso_comp_df",
-    "dq_overlaps"
-  )
-  # if(Sys.info()["sysname"] != "ubuntu")
-  #   helper_datasets <- c(helper_datasets, "client_level_export_details")
-  # 
   is_gha <- Sys.info()["user"] == "runner"
   if(!is_gha)
     helper_datasets <- c(helper_datasets, "client_level_export_details")
-  
   
   test_that(paste0("{shinytest2} recording: ",test_script_name), {
     print(paste0("Running ",test_script_name))
@@ -198,430 +195,473 @@ main_test_script <- function(test_script_name = "main-valid", test_dataset = "te
     app$upload_file(imported = here(test_dataset))
     
     print(paste0("Just uploaded in ", test_script_name))
-    app$wait_for_idle(timeout = 1e+06)
-    app$click(selector="#shiny-modal .btn-default")
-    app$expect_values(name="just-uploaded", input=TRUE, output=TRUE)
     
-    app$wait_for_idle(timeout = 1e+06)
-    
-    app$run_js("$('#downloadImpermissibleCharacterDetail').css('visibility', 'visible');")
-    customDownload(app, "downloadImpermissibleCharacterDetail", "Impermissible-Character-Detail.xlsx")
-    
-    app$set_inputs(pageid = "tabProjectDashboard")
-    app$wait_for_idle(timeout = 1e+06)
-    #app$set_inputs(client_count_subtabs = as.character(headerTab("Client Counts")))
-    #app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(project_dashboard_cc_subtabs = as.character(headerSubTab('Detail')))
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(project_dashboard_subtabs = as.character(headerTab("Timeliness")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "client-count",
-      input = c(
-        "currentProviderList",
-        "dateRangeCount",
-        inputs_no_bindings(DTs = c("clientCountData", "clientCountSummary"))
-      ),
-      output = c(
-        "headerProjectDashboard",
-        "headerProjectDashboard_supp",
-        "clientCountData",
-        "clientCountSummary",
-        "timelinessTable",
-        "downloadProjectDashboardReportButton"
-      )
-    )
-    
-    
-    #app$set_inputs(sidebarItemExpanded = "AssessDataQuality")
-    app$set_inputs(pageid = "tabPDDE")
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(pdde_subtabs = as.character(headerTab("Guidance")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "pdde",
-      input = c(
-        "pageid",
-        inputs_no_bindings(DTs = c("pdde_guidance_summary", "pdde_summary_table"))
-      ),
-      output = c(
-        "headerPDDE",
-        "pdde_guidance_summary",
-        "pdde_summary_table",
-        "downloadPDDEReportButton"
-      )
-    )
-    
-    app$set_inputs(pageid = "tabDQSystem")
-    app$wait_for_idle(timeout = 1e+06)
-    # not needed right now as this is the default subtab
-    #app$set_inputs(tabDQSystem_subtabs = "High Priority Errors")
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(hp_errors_dqsystem_subtabs = as.character(headerSubTab("Top Organizations")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(tabDQSystem_subtabs = as.character(headerTab("General Errors")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(g_errors_dqsystem_subtabs = as.character(headerSubTab("Top Organizations")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(tabDQSystem_subtabs = as.character(headerTab("Warnings")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(warnings_dqsystem_subtabs = as.character(headerSubTab("Top Organizations")))
-    app$expect_values(
-      name = "dq-system",
-      input = c(
-        #"sidebarCollapsed",
-        #"sidebarItemExpanded",
-        "pageid"
-      ),
-      output = c(
-        "headerSystemDQ",
-        "sysDQErrorByIssue",
-        "sysDQErrorByIssue_ui",
-        "sysDQHighPriorityByIssue",
-        "sysDQHighPriorityByIssue_ui",
-        "sysDQWarningByIssue",
-        "sysDQWarningByIssue_ui",
-        "sysDQErrorByProject",
-        "sysDQErrorByProject_ui",
-        "sysDQHighPriorityByProject",
-        "sysDQHighPriorityByProject_ui",
-        "sysDQWarningByProject",
-        "sysDQWarningByProject_ui",
-        "downloadSystemDQReportButton"
-      )
-    )
-    
-    non_download_dq_org_exports <- c(
-      "dq_org_guidance_summary",
-      "dq_organization_summary_table"
-    )
-    
-    app$set_inputs(pageid = "tabDQOrg")
-    app$wait_for_idle(timeout = 1e+06)
-    # not needed right now as this is the default subtab
-    #app$set_inputs(tabDQOrg_subtabs = "High Priority Errors")
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(hp_errors_dqorg_subtabs = as.character(headerSubTab("Top Projects")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(tabDQOrg_subtabs = as.character(headerTab("General Errors")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(g_errors_dqorg_subtabs = as.character(headerSubTab("Top Projects")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(tabDQOrg_subtabs = as.character(headerTab("Warnings")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(warnings_dqorg_subtabs = as.character(headerSubTab("Top Projects")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$set_inputs(dq_summary_subtabs = as.character(headerTab("Data Quality Guidance")))
-    app$wait_for_idle(timeout = 1e+06)
-    
-    app$expect_values(
-      name = "dq-org",
-      input = c(
-        "pageid",
-        "orgList",
-        inputs_no_bindings(DTs = c("dq_org_guidance_summary", "dq_organization_summary_table"))
-      ),
-      output = c(
-        "headerDataQuality",
-        "dq_org_guidance_summary",
-        "dq_organization_summary_table",
-        "orgDQErrorByIssue",
-        "orgDQErrorByIssue_ui",
-        "orgDQHighPriorityByIssue",
-        "orgDQHighPriorityByIssue_ui",
-        "orgDQWarningByIssue",
-        "orgDQWarningByIssue_ui",
-        "orgDQErrorByProject",
-        "orgDQErrorByProject_ui",
-        "orgDQHighPriorityByProject",
-        "orgDQHighPriorityByProject_ui",
-        "orgDQWarningByProject",
-        "orgDQWarningByProject_ui",
-        "downloadOrgDQReportButton"
-      ),
-      export = non_download_dq_org_exports
-    )
-    non_download_exports <- c(
-      non_download_exports,
-      non_download_dq_org_exports
-    )
-    
-    # System Flow
-    syso_universe_filters <- c(
-      "syso_age",
-      "syso_spec_pops",
-      "syso_race_ethnicity"
-    )
-    
-    syso_flow_filters <- c(
-      "syso_hh_type",
-      "syso_level_of_detail",
-      "syso_methodology_type",
-      "syso_project_type"
-    )
-    
-    syso_other_inputs <- c(
-      "syso_tabbox"
-    )
-    
-    syso_inflow_outflow_inputs <- c(
-      "pageid",
-      "syso_inflow_outflow_subtabs",
-      syso_universe_filters,
-      syso_flow_filters,
-      syso_other_inputs
-    )
-    syso_inflow_outflow_summary_outputs <- c(
-      "headerSystemOverview",
-      "syso_inflow_outflow_summary_filter_selections",
-      "syso_inflow_outflow_summary_ui_chart"
-    )
-    
-    app$set_inputs(pageid = "tabSystemOverview")
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "syso-flow-summary",
-      input = syso_inflow_outflow_inputs,
-      output = syso_inflow_outflow_summary_outputs
-    )
-    
-    syso_inflow_outflow_detail_outputs <- c(
-      "headerSystemOverview",
-      "syso_inflow_outflow_detail_filter_selections",
-      "syso_inflow_outflow_detail_ui_chart"
-    )
-    app$set_inputs(syso_inflow_outflow_subtabs = as.character(headerSubTab("Detail Chart")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "syso-flow-detail",
-      input = syso_inflow_outflow_inputs,
-      output = syso_inflow_outflow_detail_outputs
-    )
-
-    
-    # change universe filters
-    app$set_inputs(syso_hh_type = "AO", syso_project_type = "LHRes")
-    app$wait_for_idle(timeout = 2e+06)
-    app$expect_values(
-      name = "syso-flow-detail-w-AO-Residential",
-      input = syso_inflow_outflow_inputs,
-      output = syso_inflow_outflow_detail_outputs
-    )
-    
-    # change universe filters
-    app$set_inputs(syso_project_type = "PHRes")
-    app$wait_for_idle(timeout = 2e+06)
-    app$expect_values(
-      name = "syso-flow-detail-w-AO-Residential-PH",
-      input = syso_inflow_outflow_inputs,
-      output = syso_inflow_outflow_detail_outputs
-    )
-    
-    # change client filter to Hispanic/Latino. This should lead to < 11 people to check validation/redacting
-    # AS TODO: Add Demographic output?
-    app$set_inputs(syso_race_ethnicity = "LatinoAloneMethod1Detailed")
-    app$wait_for_idle(timeout = 2e+06)
-    app$expect_values(
-      name = "syso-flow-detail-w-AO-Residential-PH-hisp",
-      input = syso_inflow_outflow_inputs,
-      output = syso_inflow_outflow_detail_outputs
-    )
-    
-    app$set_inputs(syso_race_ethnicity = "All")
-    app$wait_for_idle(timeout = 2e+06)
-    
-    # go back to summary tab
-    app$set_inputs(syso_inflow_outflow_subtabs = as.character(headerSubTab("Summary Chart")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "syso-flow-summary-w-AO-Residential-PH",
-      input = syso_inflow_outflow_inputs,
-      output = syso_inflow_outflow_summary_outputs
-    )
-    
-    # go Month-by-Month tab
-    syso_inflow_outflow_mbm_outputs <- c(
-      "headerSystemOverview",
-      "syso_inflow_outflow_monthly_filter_selections"
-    )
-    app$set_inputs(syso_inflow_outflow_subtabs = as.character(headerSubTab("Month-by-Month Chart")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "syso-flow-mbm-w-AO-Residential-PH",
-      input = syso_inflow_outflow_inputs,
-      output = c(
-        syso_inflow_outflow_mbm_outputs,
-        "syso_inflow_outflow_monthly_ui_chart",
-        "syso_inflow_outflow_monthly_table"
-      )
-    )
-    
-    # go to FTH chart
-    app$set_inputs(mbm_status_filter = "First-Time Homeless")
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "syso-flow-fth-w-AO-Residential-PH",
-      input = syso_inflow_outflow_inputs,
-      output = c(
-        syso_inflow_outflow_mbm_outputs,
-        "syso_fth_monthly_ui_chart"
-      )
-    )
-    
-    # go to Inactive chart
-    app$set_inputs(mbm_status_filter = "Inactive")
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "syso-flow-inactive-w-AO-Residential-PH",
-      input = syso_inflow_outflow_inputs,
-      output = c(
-        syso_inflow_outflow_mbm_outputs,
-        "syso_inactive_monthly_ui_chart"
-      )
-    )
-    
-    # go to information
-    app$set_inputs(syso_inflow_outflow_subtabs = as.character(headerSubTab("Information")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "syso-flow-information",
-      input = c(
-        "pageid",
-        "syso_inflow_outflow_subtabs"
-      )
-    )
-    
-    # System Status/Sankey
-    syso_status_inputs <- c(
-      "pageid",
-      "syso_status_subtabs",
-      syso_universe_filters,
-      syso_flow_filters,
-      syso_other_inputs
-    )
-    syso_status_outputs <- c(
-      "headerSystemOverview",
-      "syso_status_filter_selections",
-      "syso_status_ui_chart"
-    )
-    app$set_inputs(syso_tabbox = as.character(headerTab("Client System Status")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "syso-status-chart",
-      input = syso_status_inputs,
-      output = syso_status_outputs
-    )
-    
-    app$set_inputs(syso_status_subtabs = as.character(headerSubTab("Information")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "syso-status-information",
-      input = syso_status_inputs,
-      output = syso_status_outputs
-    )
-    
-    # System Composition/Demographics
-    syso_comp_inputs <- c(
-      "pageid",
-      "syso_comp_subtabs",
-      syso_universe_filters,
-      # even though sys_flow_filters are hidden for System Demographics, 
-      # include to make sure they aren't changing
-      syso_flow_filters, 
-      syso_other_inputs,
-      "syso_composition_selections"
-    )
-    
-    syso_comp_outputs <- c(
-      "headerSystemOverview",
-      "syso_comp_summary_selections",
-      "syso_comp_summary_ui_chart"
-    )
-    
-    app$set_inputs(syso_tabbox = as.character(headerTab("System Demographics")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "syso-comp-chart-default",
-      input = syso_comp_inputs,
-      output = syso_comp_outputs
-    )
-    
-    app$set_inputs(syso_composition_selections = c("All Races/Ethnicities"))
-    app$wait_for_idle(timeout = 2e+05)
-    app$expect_values(
-      name = "syso-comp-all-re",
-      input = syso_comp_inputs,
-      output = syso_comp_outputs
-    )
-    
-    app$set_inputs(syso_composition_selections = c("Veteran Status (Adult Only)", "All Races/Ethnicities"))
-    app$wait_for_idle(timeout = 2e+06)
-    app$expect_values(
-      name = "syso-comp-all-re-veteran",
-      input = syso_comp_inputs,
-      output = syso_comp_outputs
-    )
-    
-    app$set_inputs(syso_comp_subtabs = as.character(headerSubTab("Information")))
-    app$wait_for_idle(timeout = 1e+06)
-    app$expect_values(
-      name = "syso-comp-information",
-      input = syso_comp_inputs,
-      output = syso_comp_outputs
-    )
-
-    ## optionally run system exits tests
-    if(run_system_exits){
-      app <- system_exits_tests(app, test_script_name = test_script_name,
-                                      test_dataset = test_dataset)  
-    }
-    
-    
-    customDownload(app, "downloadFileStructureAnalysis", "File-Structure-Analysis-Download.xlsx")
-    customDownload(app, "downloadProjectDashboardReport", "Project-Dashboard-Download.xlsx")
-    customDownload(app, "downloadPDDEReport", "PDDE-Download.xlsx")
-    customDownload(app, "downloadSystemDQReport", "System-DQ-Download.xlsx")
-    customDownload(app, "downloadOrgDQReport", "Org-DQ-Download.xlsx")
-    
-    app$set_inputs(pageid = "tabSystemOverview")
-    app$wait_for_idle(timeout = 2e+06)
-    app$click(selector = "#syso_export_btn button")
-    app$set_inputs(syso_export_client_xlsx = !is_gha, wait_ = FALSE) # doesn't cause reactive changes
-    app$wait_for_idle(timeout = 2e+06)
-    customDownload(app, "syso_export_act", "System-Overview-Full-Export.zip")
-    
-    if(run_system_exits){
-      app$set_inputs(pageid = "tabSystemExits")
-      app$wait_for_idle(timeout = 2e+06)
-      app$click(selector = "#syse_export_btn button")
-      app$set_inputs(syse_export_client_xlsx = !is_gha, wait_ = FALSE)
-      app$wait_for_idle(timeout = 2e+06)
-      customDownload(app, "syse_export_act", "System-Exit-Full-Export.zip")
-    }
-   
-    # export non-large/helper datasets
-    all_export_names <- names(app$get_values(export=TRUE)$export)
-    exports_to_keep <- setdiff(all_export_names, c(helper_datasets, non_download_exports))
-    app$expect_values(export = exports_to_keep, name = "exportTestValues")
-    
-    print("handling helper datasets")
-    # will handle period data AFTER undoing filters so we capture everyone
-    # handle large/helper datasets
-    lapply(setdiff(helper_datasets, "period_data"), function(df_name) {
-      print(paste0("handling ", df_name))
-      handle_helper_data(app, test_script_name, df_name)
-    })
-    
-    app$set_inputs(syso_hh_type = "All", syso_project_type = "All")
-    handle_helper_data(app, test_script_name, "period_data")
-    
-    if(Sys.getenv('RSTUDIO') == "1") {
-      print("viewing shiny log")
-      View(app$get_logs())
-    }
+    main_test_steps(app, run_system_exits, helper_datasets)
   })
 }
 
+back_to_back_test_script <- function(
+    test_script_name = "00fail_pass", 
+    test_dataset1 = here("tests","temp", "FY26-test-unhashed.zip"),
+    test_dataset2 = here("util","demo.zip"),
+    run_system_exits = FALSE
+) {
+  non_download_exports <- c()
+  
+  is_gha <- Sys.info()["user"] == "runner"
+  if(!is_gha)
+    helper_datasets <- c(helper_datasets, "client_level_export_details")
+  
+  test_that(paste0("{shinytest2} recording: ",test_script_name), {
+    print(paste0("Running ",test_script_name))
+    testthat::local_edition(3)
+    
+    app <- generate_shinytest2_app(test_script_name)
+    on.exit(teardown_shinytest2_app(app), add = TRUE)
+    
+    print(paste0("About to click in ",test_script_name))
+    
+    app$set_inputs(Go_to_upload = "click")
+    app$wait_for_idle(timeout = 2e+05)
+    app$upload_file(imported = here(test_dataset1))
+    
+    print(paste0("Just uploaded in ", test_script_name))
+    
+    main_test_steps(app, run_system_exits, helper_datasets)
+    
+    app$set_inputs(Go_to_upload = "click")
+    app$wait_for_idle(timeout = 2e+05)
+    app$upload_file(imported = here(test_dataset2))
+    
+    print(paste0("Just uploaded in ", test_script_name))
+    
+    main_test_steps(app, run_system_exits, helper_datasets)
+  })
+}
+
+main_test_steps <- function(app, run_system_exits, helper_datasets) {
+  app$wait_for_idle(timeout = 1e+06)
+  app$click(selector="#shiny-modal .btn-default")
+  app$expect_values(name="just-uploaded", input=TRUE, output=TRUE)
+  
+  app$wait_for_idle(timeout = 1e+06)
+  
+  app$run_js("$('#downloadImpermissibleCharacterDetail').css('visibility', 'visible');")
+  customDownload(app, "downloadImpermissibleCharacterDetail", "Impermissible-Character-Detail.xlsx")
+  
+  app$set_inputs(pageid = "tabProjectDashboard")
+  app$wait_for_idle(timeout = 1e+06)
+  #app$set_inputs(client_count_subtabs = as.character(headerTab("Client Counts")))
+  #app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(project_dashboard_cc_subtabs = as.character(headerSubTab('Detail')))
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(project_dashboard_subtabs = as.character(headerTab("Timeliness")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "client-count",
+    input = c(
+      "currentProviderList",
+      "dateRangeCount",
+      inputs_no_bindings(DTs = c("clientCountData", "clientCountSummary"))
+    ),
+    output = c(
+      "headerProjectDashboard",
+      "headerProjectDashboard_supp",
+      "clientCountData",
+      "clientCountSummary",
+      "timelinessTable",
+      "downloadProjectDashboardReportButton"
+    )
+  )
+  
+  
+  #app$set_inputs(sidebarItemExpanded = "AssessDataQuality")
+  app$set_inputs(pageid = "tabPDDE")
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(pdde_subtabs = as.character(headerTab("Guidance")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "pdde",
+    input = c(
+      "pageid",
+      inputs_no_bindings(DTs = c("pdde_guidance_summary", "pdde_summary_table"))
+    ),
+    output = c(
+      "headerPDDE",
+      "pdde_guidance_summary",
+      "pdde_summary_table",
+      "downloadPDDEReportButton"
+    )
+  )
+  
+  app$set_inputs(pageid = "tabDQSystem")
+  app$wait_for_idle(timeout = 1e+06)
+  # not needed right now as this is the default subtab
+  #app$set_inputs(tabDQSystem_subtabs = "High Priority Errors")
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(hp_errors_dqsystem_subtabs = as.character(headerSubTab("Top Organizations")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(tabDQSystem_subtabs = as.character(headerTab("General Errors")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(g_errors_dqsystem_subtabs = as.character(headerSubTab("Top Organizations")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(tabDQSystem_subtabs = as.character(headerTab("Warnings")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(warnings_dqsystem_subtabs = as.character(headerSubTab("Top Organizations")))
+  app$expect_values(
+    name = "dq-system",
+    input = c(
+      #"sidebarCollapsed",
+      #"sidebarItemExpanded",
+      "pageid"
+    ),
+    output = c(
+      "headerSystemDQ",
+      "sysDQErrorByIssue",
+      "sysDQErrorByIssue_ui",
+      "sysDQHighPriorityByIssue",
+      "sysDQHighPriorityByIssue_ui",
+      "sysDQWarningByIssue",
+      "sysDQWarningByIssue_ui",
+      "sysDQErrorByProject",
+      "sysDQErrorByProject_ui",
+      "sysDQHighPriorityByProject",
+      "sysDQHighPriorityByProject_ui",
+      "sysDQWarningByProject",
+      "sysDQWarningByProject_ui",
+      "downloadSystemDQReportButton"
+    )
+  )
+  
+  non_download_dq_org_exports <- c(
+    "dq_org_guidance_summary",
+    "dq_organization_summary_table"
+  )
+  
+  app$set_inputs(pageid = "tabDQOrg")
+  app$wait_for_idle(timeout = 1e+06)
+  # not needed right now as this is the default subtab
+  #app$set_inputs(tabDQOrg_subtabs = "High Priority Errors")
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(hp_errors_dqorg_subtabs = as.character(headerSubTab("Top Projects")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(tabDQOrg_subtabs = as.character(headerTab("General Errors")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(g_errors_dqorg_subtabs = as.character(headerSubTab("Top Projects")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(tabDQOrg_subtabs = as.character(headerTab("Warnings")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(warnings_dqorg_subtabs = as.character(headerSubTab("Top Projects")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs(dq_summary_subtabs = as.character(headerTab("Data Quality Guidance")))
+  app$wait_for_idle(timeout = 1e+06)
+  
+  app$expect_values(
+    name = "dq-org",
+    input = c(
+      "pageid",
+      "orgList",
+      inputs_no_bindings(DTs = c("dq_org_guidance_summary", "dq_organization_summary_table"))
+    ),
+    output = c(
+      "headerDataQuality",
+      "dq_org_guidance_summary",
+      "dq_organization_summary_table",
+      "orgDQErrorByIssue",
+      "orgDQErrorByIssue_ui",
+      "orgDQHighPriorityByIssue",
+      "orgDQHighPriorityByIssue_ui",
+      "orgDQWarningByIssue",
+      "orgDQWarningByIssue_ui",
+      "orgDQErrorByProject",
+      "orgDQErrorByProject_ui",
+      "orgDQHighPriorityByProject",
+      "orgDQHighPriorityByProject_ui",
+      "orgDQWarningByProject",
+      "orgDQWarningByProject_ui",
+      "downloadOrgDQReportButton"
+    ),
+    export = non_download_dq_org_exports
+  )
+  non_download_exports <- c(
+    non_download_exports,
+    non_download_dq_org_exports
+  )
+  
+  # System Flow
+  syso_universe_filters <- c(
+    "syso_age",
+    "syso_spec_pops",
+    "syso_race_ethnicity"
+  )
+  
+  syso_flow_filters <- c(
+    "syso_hh_type",
+    "syso_level_of_detail",
+    "syso_methodology_type",
+    "syso_project_type"
+  )
+  
+  syso_other_inputs <- c(
+    "syso_tabbox"
+  )
+  
+  syso_inflow_outflow_inputs <- c(
+    "pageid",
+    "syso_inflow_outflow_subtabs",
+    syso_universe_filters,
+    syso_flow_filters,
+    syso_other_inputs
+  )
+  syso_inflow_outflow_summary_outputs <- c(
+    "headerSystemOverview",
+    "syso_inflow_outflow_summary_filter_selections",
+    "syso_inflow_outflow_summary_ui_chart"
+  )
+  
+  app$set_inputs(pageid = "tabSystemOverview")
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "syso-flow-summary",
+    input = syso_inflow_outflow_inputs,
+    output = syso_inflow_outflow_summary_outputs
+  )
+  
+  syso_inflow_outflow_detail_outputs <- c(
+    "headerSystemOverview",
+    "syso_inflow_outflow_detail_filter_selections",
+    "syso_inflow_outflow_detail_ui_chart"
+  )
+  app$set_inputs(syso_inflow_outflow_subtabs = as.character(headerSubTab("Detail Chart")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "syso-flow-detail",
+    input = syso_inflow_outflow_inputs,
+    output = syso_inflow_outflow_detail_outputs
+  )
+  
+  
+  # change universe filters
+  app$set_inputs(syso_hh_type = "AO", syso_project_type = "LHRes")
+  app$wait_for_idle(timeout = 2e+06)
+  app$expect_values(
+    name = "syso-flow-detail-w-AO-Residential",
+    input = syso_inflow_outflow_inputs,
+    output = syso_inflow_outflow_detail_outputs
+  )
+  
+  # change universe filters
+  app$set_inputs(syso_project_type = "PHRes")
+  app$wait_for_idle(timeout = 2e+06)
+  app$expect_values(
+    name = "syso-flow-detail-w-AO-Residential-PH",
+    input = syso_inflow_outflow_inputs,
+    output = syso_inflow_outflow_detail_outputs
+  )
+  
+  # change client filter to Hispanic/Latino. This should lead to < 11 people to check validation/redacting
+  # AS TODO: Add Demographic output?
+  app$set_inputs(syso_race_ethnicity = "LatinoAloneMethod1Detailed")
+  app$wait_for_idle(timeout = 2e+06)
+  app$expect_values(
+    name = "syso-flow-detail-w-AO-Residential-PH-hisp",
+    input = syso_inflow_outflow_inputs,
+    output = syso_inflow_outflow_detail_outputs
+  )
+  
+  app$set_inputs(syso_race_ethnicity = "All")
+  app$wait_for_idle(timeout = 2e+06)
+  
+  # go back to summary tab
+  app$set_inputs(syso_inflow_outflow_subtabs = as.character(headerSubTab("Summary Chart")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "syso-flow-summary-w-AO-Residential-PH",
+    input = syso_inflow_outflow_inputs,
+    output = syso_inflow_outflow_summary_outputs
+  )
+  
+  # go Month-by-Month tab
+  syso_inflow_outflow_mbm_outputs <- c(
+    "headerSystemOverview",
+    "syso_inflow_outflow_monthly_filter_selections"
+  )
+  app$set_inputs(syso_inflow_outflow_subtabs = as.character(headerSubTab("Month-by-Month Chart")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "syso-flow-mbm-w-AO-Residential-PH",
+    input = syso_inflow_outflow_inputs,
+    output = c(
+      syso_inflow_outflow_mbm_outputs,
+      "syso_inflow_outflow_monthly_ui_chart",
+      "syso_inflow_outflow_monthly_table"
+    )
+  )
+  
+  # go to FTH chart
+  app$set_inputs(mbm_status_filter = "First-Time Homeless")
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "syso-flow-fth-w-AO-Residential-PH",
+    input = syso_inflow_outflow_inputs,
+    output = c(
+      syso_inflow_outflow_mbm_outputs,
+      "syso_fth_monthly_ui_chart"
+    )
+  )
+  
+  # go to Inactive chart
+  app$set_inputs(mbm_status_filter = "Inactive")
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "syso-flow-inactive-w-AO-Residential-PH",
+    input = syso_inflow_outflow_inputs,
+    output = c(
+      syso_inflow_outflow_mbm_outputs,
+      "syso_inactive_monthly_ui_chart"
+    )
+  )
+  
+  # go to information
+  app$set_inputs(syso_inflow_outflow_subtabs = as.character(headerSubTab("Information")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "syso-flow-information",
+    input = c(
+      "pageid",
+      "syso_inflow_outflow_subtabs"
+    )
+  )
+  
+  # System Status/Sankey
+  syso_status_inputs <- c(
+    "pageid",
+    "syso_status_subtabs",
+    syso_universe_filters,
+    syso_flow_filters,
+    syso_other_inputs
+  )
+  syso_status_outputs <- c(
+    "headerSystemOverview",
+    "syso_status_filter_selections",
+    "syso_status_ui_chart"
+  )
+  app$set_inputs(syso_tabbox = as.character(headerTab("Client System Status")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "syso-status-chart",
+    input = syso_status_inputs,
+    output = syso_status_outputs
+  )
+  
+  app$set_inputs(syso_status_subtabs = as.character(headerSubTab("Information")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "syso-status-information",
+    input = syso_status_inputs,
+    output = syso_status_outputs
+  )
+  
+  # System Composition/Demographics
+  syso_comp_inputs <- c(
+    "pageid",
+    "syso_comp_subtabs",
+    syso_universe_filters,
+    # even though sys_flow_filters are hidden for System Demographics, 
+    # include to make sure they aren't changing
+    syso_flow_filters, 
+    syso_other_inputs,
+    "syso_composition_selections"
+  )
+  
+  syso_comp_outputs <- c(
+    "headerSystemOverview",
+    "syso_comp_summary_selections",
+    "syso_comp_summary_ui_chart"
+  )
+  
+  app$set_inputs(syso_tabbox = as.character(headerTab("System Demographics")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "syso-comp-chart-default",
+    input = syso_comp_inputs,
+    output = syso_comp_outputs
+  )
+  
+  app$set_inputs(syso_composition_selections = c("All Races/Ethnicities"))
+  app$wait_for_idle(timeout = 2e+05)
+  app$expect_values(
+    name = "syso-comp-all-re",
+    input = syso_comp_inputs,
+    output = syso_comp_outputs
+  )
+  
+  app$set_inputs(syso_composition_selections = c("Veteran Status (Adult Only)", "All Races/Ethnicities"))
+  app$wait_for_idle(timeout = 2e+06)
+  app$expect_values(
+    name = "syso-comp-all-re-veteran",
+    input = syso_comp_inputs,
+    output = syso_comp_outputs
+  )
+  
+  app$set_inputs(syso_comp_subtabs = as.character(headerSubTab("Information")))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "syso-comp-information",
+    input = syso_comp_inputs,
+    output = syso_comp_outputs
+  )
+  
+  ## optionally run system exits tests
+  if(run_system_exits){
+    app <- system_exits_tests(app, test_script_name = test_script_name,
+                              test_dataset = test_dataset)  
+  }
+  
+  
+  customDownload(app, "downloadFileStructureAnalysis", "File-Structure-Analysis-Download.xlsx")
+  customDownload(app, "downloadProjectDashboardReport", "Project-Dashboard-Download.xlsx")
+  customDownload(app, "downloadPDDEReport", "PDDE-Download.xlsx")
+  customDownload(app, "downloadSystemDQReport", "System-DQ-Download.xlsx")
+  customDownload(app, "downloadOrgDQReport", "Org-DQ-Download.xlsx")
+  
+  app$set_inputs(pageid = "tabSystemOverview")
+  app$wait_for_idle(timeout = 2e+06)
+  app$click(selector = "#syso_export_btn button")
+  app$set_inputs(syso_export_client_xlsx = !is_gha, wait_ = FALSE) # doesn't cause reactive changes
+  app$wait_for_idle(timeout = 2e+06)
+  customDownload(app, "syso_export_act", "System-Overview-Full-Export.zip")
+  
+  if(run_system_exits){
+    app$set_inputs(pageid = "tabSystemExits")
+    app$wait_for_idle(timeout = 2e+06)
+    app$click(selector = "#syse_export_btn button")
+    app$set_inputs(syse_export_client_xlsx = !is_gha, wait_ = FALSE)
+    app$wait_for_idle(timeout = 2e+06)
+    customDownload(app, "syse_export_act", "System-Exit-Full-Export.zip")
+  }
+  
+  # export non-large/helper datasets
+  all_export_names <- names(app$get_values(export=TRUE)$export)
+  exports_to_keep <- setdiff(all_export_names, c(helper_datasets, non_download_exports))
+  app$expect_values(export = exports_to_keep, name = "exportTestValues")
+  
+  print("handling helper datasets")
+  # will handle period data AFTER undoing filters so we capture everyone
+  # handle large/helper datasets
+  lapply(setdiff(helper_datasets, "period_data"), function(df_name) {
+    print(paste0("handling ", df_name))
+    handle_helper_data(app, test_script_name, df_name)
+  })
+  
+  app$set_inputs(syso_hh_type = "All", syso_project_type = "All")
+  handle_helper_data(app, test_script_name, "period_data")
+  
+  if(Sys.getenv('RSTUDIO') == "1") {
+    print("viewing shiny log")
+    View(app$get_logs())
+  }
+}
 
 # This is equivalent to snapshot_review(), but for the helper csv files
 get_all_helper_filenames <- function(test_script_name) {

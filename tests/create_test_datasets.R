@@ -179,6 +179,12 @@ lapply(names(reduced_data_fsa), function(fname) {
 Sys.sleep(1)
 save_new_zip("FY26-test-fsa.zip", "reduced_fsa")
 
+write.csv(reduced_data_fsa[["Projects"]] |> frename(ProjectTypee = ProjectType),
+          here("tests/temp/reduced_fsa/Projects.csv"),
+          row.names = FALSE, na="")
+Sys.sleep(1)
+save_new_zip("FY26-test-fsa-HPerror.zip", "reduced_fsa")
+
 # DQ AND PDDE ---------------------------------------------------
 source(here("tests/update_test_good_dq.R"), local = TRUE)
 
