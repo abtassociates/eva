@@ -461,8 +461,11 @@ enrollment_categories <- enrollment_categories %>%
 if(fnrow(enrollment_categories) == 0) {
   session$userData$enrollment_categories <- data.table()
   session$userData$enrollment_categories_prev <- data.table()
+  session$userData$passed_07_curr(0)
+  session$userData$passed_07_prev(0)
   intentional_stop(session, message = "enrollment_categories has no rows after removing problematic enrollments")
 }
+session$userData$passed_07_curr(1)
 
 # Set MoveInDateAdjust to no_end_date if NA. 
 # This will allow us to just use MoveInDateAdjust without also checking for NA
@@ -594,8 +597,10 @@ enrollment_categories_prev <- enrollment_prep_hohs %>%
 
 if(fnrow(enrollment_categories_prev) == 0) {
   session$userData$enrollment_categories_prev <- data.table()
+  session$userData$passed_07_prev(0)
   intentional_stop(session, message = "enrollment_categories_prev has no rows after removing HP and enrollments outside Report window and 2 years prior")
 }
+session$userData$passed_07_prev(1)
 
 enrollment_categories_prev <- enrollment_categories_prev %>%
   fmutate(
@@ -682,8 +687,10 @@ enrollment_categories_prev <- enrollment_categories_prev %>%
 
 if(fnrow(enrollment_categories_prev) == 0) {
   session$userData$enrollment_categories_prev <- data.table()
+  session$userData$passed_07_prev(0)
   intentional_stop(session, message = "enrollment_categories_prev has no rows after removing problematic enrollments")
 }
+session$userData$passed_07_prev(1)
 
 # Set MoveInDateAdjust to no_end_date if NA. 
 # This will allow us to just use MoveInDateAdjust without also checking for NA
