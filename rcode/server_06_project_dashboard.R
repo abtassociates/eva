@@ -353,7 +353,7 @@ get_project_dashboard_download_info <- function(orgList = unique(client_count_da
     exportTestValues(
       client_count_download_date_range = summarize_df(validationDateRange %>% nice_names()),
       client_count_download_full_export_range = summarize_df(validationFullExportRange %>% nice_names()),
-      client_count_download_detail = summarize_df(validationDetail %>% nice_names()),
+      client_count_download_detail = validationDetail %>% nice_names(),
       client_count_download_timeliness_start = summarize_df(validationStart %>% nice_names_timeliness(record_type = 'start')),
       client_count_download_timeliness_exit = summarize_df(validationExit %>% nice_names_timeliness(record_type = 'exit'))
       )    
@@ -361,7 +361,7 @@ get_project_dashboard_download_info <- function(orgList = unique(client_count_da
     exportTestValues(
       client_count_download_date_range_org = summarize_df(validationDateRange %>% nice_names()),
       client_count_download_full_export_range_org = summarize_df(validationFullExportRange %>% nice_names()),
-      client_count_download_detail_org = summarize_df(validationDetail %>% nice_names()),
+      client_count_download_detail_org = validationDetail %>% nice_names(),
       client_count_download_timeliness_start_org = summarize_df(validationStart %>% nice_names_timeliness(record_type = 'start')),
       client_count_download_timeliness_exit_org = summarize_df(validationExit %>% nice_names_timeliness(record_type = 'exit'))
     )

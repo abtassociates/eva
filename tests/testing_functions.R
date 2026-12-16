@@ -170,6 +170,7 @@ main_test_script <- function(test_script_name = "main-valid", test_dataset = "te
   helper_datasets <- c(
     "non_ascii_files_detail", 
     "client_count_download_detail", 
+    "client_count_download_detail_org", 
     "dq_main",
     "pdde_main",
     "period_data",
