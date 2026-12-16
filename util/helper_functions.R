@@ -630,7 +630,11 @@ min_cols_selected_except <- function(df, list, exception, num_cols_selected) {
 
 
 summarize_df <- function(df) {
-  lapply(df, function(col) {summary(col)})
+  lapply(df, function(col) {
+    ## summary defaults were modified in R 4.6.0 to work differently than before
+    ## adding character.method = NULL should handle character columns consistently with R < 4.6.0
+    summary(col, character.method = NULL)
+  })
 }
 
 
