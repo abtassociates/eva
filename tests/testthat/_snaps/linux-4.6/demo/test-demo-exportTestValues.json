@@ -86,16 +86,24 @@
     },
     "client_count_download_date_range_org": {
       "Organization Name": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Currently in Project": {
         "Min.": 2,
@@ -148,25 +156,39 @@
     },
     "client_count_download_detail_org": {
       "Organization Name": {
-
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
       },
       "Personal ID": {
-
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
       },
       "Enrollment ID": {
-
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
       },
       "Relationship to HoH": {
-
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
       },
       "Entry Date": {
         "Min.": "2007-05-05",
@@ -193,7 +215,9 @@
         "Max.": "2022-09-20"
       },
       "Status": {
-
+        "Length": "505",
+        "Class": "character",
+        "Mode": "character"
       }
     },
     "client_count_download_full_export_range": {
@@ -268,16 +292,24 @@
     },
     "client_count_download_full_export_range_org": {
       "Organization Name": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Currently in Project": {
         "Min.": 2,
@@ -643,16 +675,24 @@
     },
     "client_count_download_timeliness_exit_org": {
       "Organization Name": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "< 0 Days": {
         "Min.": 3,
@@ -791,16 +831,24 @@
     },
     "client_count_download_timeliness_start_org": {
       "Organization Name": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "6",
+        "Class": "character",
+        "Mode": "character"
       },
       "< 0 Days": {
         "Min.": 0,
