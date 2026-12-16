@@ -27,16 +27,24 @@
     },
     "client_count_download_date_range": {
       "Organization Name": {
-
+        "Length": "173",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "173",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "173",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "173",
+        "Class": "character",
+        "Mode": "character"
       },
       "Currently in Project": {
         "Min.": 1,
@@ -89,16 +97,24 @@
     },
     "client_count_download_full_export_range": {
       "Organization Name": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "Currently in Project": {
         "Min.": 0,
@@ -151,16 +167,24 @@
     },
     "client_count_download_timeliness_ce_assess": {
       "Organization Name": {
-
+        "Length": "84",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "84",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "84",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "84",
+        "Class": "character",
+        "Mode": "character"
       },
       "< 0 Days": {
         "Min.": 0,
@@ -221,16 +245,24 @@
     },
     "client_count_download_timeliness_ce_event": {
       "Organization Name": {
-
+        "Length": "107",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "107",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "107",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "107",
+        "Class": "character",
+        "Mode": "character"
       },
       "< 0 Days": {
         "Min.": 0,
@@ -291,16 +323,24 @@
     },
     "client_count_download_timeliness_cls": {
       "Organization Name": {
-
+        "Length": "34",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "34",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "34",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "34",
+        "Class": "character",
+        "Mode": "character"
       },
       "< 0 Days": {
         "Min.": 0,
@@ -361,16 +401,24 @@
     },
     "client_count_download_timeliness_exit": {
       "Organization Name": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "< 0 Days": {
         "Min.": 0,
@@ -432,16 +480,24 @@
     },
     "client_count_download_timeliness_nbn": {
       "Organization Name": {
-
+        "Length": "1",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "1",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "1",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "1",
+        "Class": "character",
+        "Mode": "character"
       },
       "< 0 Days": {
         "Min.": 0,
@@ -502,16 +558,24 @@
     },
     "client_count_download_timeliness_start": {
       "Organization Name": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project ID": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Name": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "Project Type": {
-
+        "Length": "205",
+        "Class": "character",
+        "Mode": "character"
       },
       "< 0 Days": {
         "Min.": 0,
@@ -1552,23 +1616,23 @@
     "orgDQ_download": {
       "Export Detail": [
         [
-          "Length   : 3  ",
+          "Length:3          ",
           "Min.   :2019-10-01  "
         ],
         [
-          "N.unique : 3  ",
+          "Class :character  ",
           "1st Qu.:2021-03-31  "
         ],
         [
-          "N.blank  : 0  ",
+          "Mode  :character  ",
           "Median :2022-09-30  "
         ],
         [
-          "Min.nchar:10  ",
+          null,
           "Mean   :2022-01-22  "
         ],
         [
-          "Max.nchar:12  ",
+          null,
           "3rd Qu.:2023-03-20  "
         ],
         [
@@ -1615,31 +1679,31 @@
       ],
       "Project Summary": [
         [
-          "Length   :123  ",
+          "Length:123        ",
           "High Priority: 9  ",
           "Invalid Homelessness Start Date/Number of Months Homeless: 7  ",
           "Min.   :  1.000  "
         ],
         [
-          "N.unique :  9  ",
+          "Class :character  ",
           "Error        :54  ",
           "Unknown Destination                                      : 6  ",
           "1st Qu.:  1.000  "
         ],
         [
-          "N.blank  :  0  ",
+          "Mode  :character  ",
           "Warning      :59  ",
           "Unknown SSN                                              : 6  ",
           "Median :  3.000  "
         ],
         [
-          "Min.nchar: 19  ",
+          null,
           "NAs          : 1  ",
           "Conflicting Health Insurance yes/no at Entry             : 5  ",
           "Mean   :  8.707  "
         ],
         [
-          "Max.nchar: 24  ",
+          null,
           null,
           "Missing Length of Stay                                   : 5  ",
           "3rd Qu.:  7.000  "
@@ -1696,64 +1760,64 @@
       ],
       "High Priority": [
         [
-          "Length   :21  ",
-          "Length   :21  ",
-          "Length   :21  ",
-          "Length   :21  ",
+          "Length:21         ",
+          "Length:21         ",
+          "Length:21         ",
+          "Length:21         ",
           "Missing Relationship to Head of Household              :7  ",
-          "Length   :21  ",
-          "Length   :21  ",
-          "Length   :21  ",
+          "Length:21         ",
+          "Length:21         ",
+          "Length:21         ",
           "Min.   :2021-03-09  ",
-          "Length   : 21  "
+          "Length:21         "
         ],
         [
-          "N.unique : 1  ",
-          "N.unique : 4  ",
-          "N.unique : 4  ",
-          "N.unique : 3  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "Head of Household Exited Before Other Household Members:5  ",
-          "N.unique :17  ",
-          "N.unique :19  ",
-          "N.unique :12  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2021-09-08  ",
-          "N.unique :  2  "
+          "Class :character  "
         ],
         [
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Duplicate Entries                                      :4  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2022-07-01  ",
-          "N.blank  :  0  "
+          "Mode  :character  "
         ],
         [
-          "Min.nchar:15  ",
-          "Min.nchar: 4  ",
-          "Min.nchar:19  ",
-          "Min.nchar: 2  ",
+          null,
+          null,
+          null,
+          null,
           "Too Many Heads of Household                            :4  ",
-          "Min.nchar: 5  ",
-          "Min.nchar: 6  ",
-          "Min.nchar: 8  ",
+          null,
+          null,
+          null,
           "Mean   :2022-03-03  ",
-          "Min.nchar: 34  "
+          null
         ],
         [
-          "Max.nchar:15  ",
-          "Max.nchar: 4  ",
-          "Max.nchar:24  ",
-          "Max.nchar: 3  ",
+          null,
+          null,
+          null,
+          null,
           "Dependent Field Data Collection Issue                  :1  ",
-          "Max.nchar: 6  ",
-          "Max.nchar: 6  ",
-          "Max.nchar: 8  ",
+          null,
+          null,
+          null,
           "3rd Qu.:2022-07-01  ",
-          "Max.nchar:120  "
+          null
         ],
         [
           null,
@@ -1765,7 +1829,7 @@
           null,
           null,
           "Max.   :2022-08-23  ",
-          "NAs      : 13  "
+          null
         ],
         [
           null,
@@ -1782,64 +1846,64 @@
       ],
       "Errors": [
         [
-          "Length   :252  ",
-          "Length   :252  ",
-          "Length   :252  ",
-          "Length   :252  ",
+          "Length:252        ",
+          "Length:252        ",
+          "Length:252        ",
+          "Length:252        ",
           "Incomplete Living Situation Data           : 41  ",
-          "Length   :252  ",
-          "Length   :252  ",
-          "Length   :252  ",
+          "Length:252        ",
+          "Length:252        ",
+          "Length:252        ",
           "Min.   :2018-06-27  ",
-          "Length   :252  "
+          "Length:252        "
         ],
         [
-          "N.unique :  1  ",
-          "N.unique :  7  ",
-          "N.unique :  7  ",
-          "N.unique :  5  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "Conflicting Income yes/no at Exit          : 23  ",
-          "N.unique :174  ",
-          "N.unique :179  ",
-          "N.unique :165  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2021-01-06  ",
-          "N.unique :  9  "
+          "Class :character  "
         ],
         [
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Invalid Move-In Date                       : 22  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2021-08-19  ",
-          "N.blank  :  0  "
+          "Mode  :character  "
         ],
         [
-          "Min.nchar: 15  ",
-          "Min.nchar:  3  ",
-          "Min.nchar: 19  ",
-          "Min.nchar:  2  ",
+          null,
+          null,
+          null,
+          null,
           "Missing Months or Times Homeless           : 22  ",
-          "Min.nchar:  5  ",
-          "Min.nchar:  6  ",
-          "Min.nchar:  8  ",
+          null,
+          null,
+          null,
           "Mean   :2021-06-12  ",
-          "Min.nchar:117  "
+          null
         ],
         [
-          "Max.nchar: 15  ",
-          "Max.nchar:  4  ",
-          "Max.nchar: 24  ",
-          "Max.nchar:  8  ",
+          null,
+          null,
+          null,
+          null,
           "Conflicting Income yes/no at Entry         : 18  ",
-          "Max.nchar:  6  ",
-          "Max.nchar:  6  ",
-          "Max.nchar:  8  ",
+          null,
+          null,
+          null,
           "3rd Qu.:2022-01-25  ",
-          "Max.nchar:164  "
+          null
         ],
         [
           null,
@@ -1851,7 +1915,7 @@
           null,
           null,
           "Max.   :2022-09-20  ",
-          "NAs      :243  "
+          null
         ],
         [
           null,
@@ -1868,64 +1932,64 @@
       ],
       "Warnings": [
         [
-          "Length   :797  ",
-          "Length   :797  ",
-          "Length   :797  ",
-          "Length   :797  ",
+          "Length:797        ",
+          "Length:797        ",
+          "Length:797        ",
+          "Length:797        ",
           "Unknown SSN                                                 :251  ",
-          "Length   :797  ",
-          "Length   :797  ",
-          "Length   :797  ",
+          "Length:797        ",
+          "Length:797        ",
+          "Length:797        ",
           "Min.   :2019-08-17  ",
-          "Length   :797  "
+          "Length:797        "
         ],
         [
-          "N.unique :  1  ",
-          "N.unique :  9  ",
-          "N.unique :  9  ",
-          "N.unique :  5  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "Invalid Homelessness Start Date/Number of Months Homeless   :169  ",
-          "N.unique :591  ",
-          "N.unique :658  ",
-          "N.unique :558  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2020-11-02  ",
-          "N.unique : 35  "
+          "Class :character  "
         ],
         [
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Unknown Destination                                         :102  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2021-07-27  ",
-          "N.blank  :  0  "
+          "Mode  :character  "
         ],
         [
-          "Min.nchar: 15  ",
-          "Min.nchar:  3  ",
-          "Min.nchar: 19  ",
-          "Min.nchar:  2  ",
+          null,
+          null,
+          null,
+          null,
           "Days since Most Recent CLS Exceeds Local Settings           : 51  ",
-          "Min.nchar:  5  ",
-          "Min.nchar:  6  ",
-          "Min.nchar:  8  ",
+          null,
+          null,
+          null,
           "Mean   :2021-06-29  ",
-          "Min.nchar: 14  "
+          null
         ],
         [
-          "Max.nchar: 15  ",
-          "Max.nchar:  4  ",
-          "Max.nchar: 24  ",
-          "Max.nchar:  8  ",
+          null,
+          null,
+          null,
+          null,
           "Homelessness Start Date conflicts with Living Situation data: 40  ",
-          "Max.nchar:  6  ",
-          "Max.nchar:  6  ",
-          "Max.nchar:  8  ",
+          null,
+          null,
+          null,
           "3rd Qu.:2022-03-01  ",
-          "Max.nchar:136  "
+          null
         ],
         [
           null,
@@ -1937,7 +2001,7 @@
           null,
           null,
           "Max.   :2022-09-21  ",
-          "NAs      :287  "
+          null
         ],
         [
           null,
@@ -1954,28 +2018,28 @@
       ],
       "Overlap Details": [
         [
-          "Length   :43  ",
-          "Length   :43  ",
+          "Length:43         ",
+          "Length:43         ",
           "AO   :14  ",
-          "Length   :43  ",
-          "Length   :43  ",
-          "Length   :43  ",
-          "Length   :43  ",
-          "Length   :43  ",
+          "Length:43         ",
+          "Length:43         ",
+          "Length:43         ",
+          "Length:43         ",
+          "Length:43         ",
           "Min.   :2019-10-02  ",
           "Min.   :2019-10-04  ",
           "Min.   :NA  ",
           "Min.   :2020-01-06  ",
           "Min.   :NA  ",
           "Min.   :NA  ",
-          "Length   :43  ",
-          "Length   :43  ",
+          "Length:43         ",
+          "Length:43         ",
           "AO   :13  ",
-          "Length   :43  ",
-          "Length   :43  ",
-          "Length   :43  ",
-          "Length   :43  ",
-          "Length   :43  ",
+          "Length:43         ",
+          "Length:43         ",
+          "Length:43         ",
+          "Length:43         ",
+          "Length:43         ",
           "Min.   :2019-09-17  ",
           "Min.   :2021-07-23  ",
           "Min.   :2019-10-05  ",
@@ -1983,28 +2047,28 @@
           "Min.   :NA  "
         ],
         [
-          "N.unique :43  ",
-          "N.unique :26  ",
+          "Class :character  ",
+          "Class :character  ",
           "AC   :23  ",
-          "N.unique :42  ",
-          "N.unique : 6  ",
-          "N.unique : 8  ",
-          "N.unique : 8  ",
-          "N.unique : 3  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2021-03-15  ",
           "1st Qu.:2021-03-17  ",
           "1st Qu.:NA  ",
           "1st Qu.:2021-03-26  ",
           "1st Qu.:NA  ",
           "1st Qu.:NA  ",
-          "N.unique :43  ",
-          "N.unique :27  ",
+          "Class :character  ",
+          "Class :character  ",
           "AC   :23  ",
-          "N.unique :42  ",
-          "N.unique : 4  ",
-          "N.unique : 6  ",
-          "N.unique : 6  ",
-          "N.unique : 2  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2021-01-30  ",
           "1st Qu.:2021-09-08  ",
           "1st Qu.:2021-02-13  ",
@@ -2012,28 +2076,28 @@
           "1st Qu.:NA  "
         ],
         [
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "CO   : 0  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2021-04-17  ",
           "Median :2021-04-04  ",
           "Median :NA  ",
           "Median :2021-08-20  ",
           "Median :NA  ",
           "Median :NA  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "CO   : 1  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
-          "N.blank  : 0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2021-03-14  ",
           "Median :2021-10-25  ",
           "Median :2021-03-20  ",
@@ -2041,28 +2105,28 @@
           "Median :NA  "
         ],
         [
-          "Min.nchar: 6  ",
-          "Min.nchar: 8  ",
+          null,
+          null,
           "UN   : 0  ",
-          "Min.nchar: 5  ",
-          "Min.nchar:14  ",
-          "Min.nchar: 3  ",
-          "Min.nchar:19  ",
-          "Min.nchar:15  ",
+          null,
+          null,
+          null,
+          null,
+          null,
           "Mean   :2021-06-17  ",
           "Mean   :2021-05-26  ",
           "Mean   :NaN  ",
           "Mean   :2021-09-28  ",
           "Mean   :NaN  ",
           "Mean   :NaN  ",
-          "Min.nchar: 6  ",
-          "Min.nchar: 8  ",
+          null,
+          null,
           "UN   : 0  ",
-          "Min.nchar: 5  ",
-          "Min.nchar:14  ",
-          "Min.nchar: 3  ",
-          "Min.nchar:19  ",
-          "Min.nchar:15  ",
+          null,
+          null,
+          null,
+          null,
+          null,
           "Mean   :2021-05-07  ",
           "Mean   :2021-09-27  ",
           "Mean   :2021-05-22  ",
@@ -2070,28 +2134,28 @@
           "Mean   :NaN  "
         ],
         [
-          "Max.nchar: 6  ",
-          "Max.nchar: 8  ",
+          null,
+          null,
           "AC-PY: 2  ",
-          "Max.nchar: 6  ",
-          "Max.nchar:15  ",
-          "Max.nchar: 4  ",
-          "Max.nchar:24  ",
-          "Max.nchar:28  ",
+          null,
+          null,
+          null,
+          null,
+          null,
           "3rd Qu.:2022-07-08  ",
           "3rd Qu.:2021-12-01  ",
           "3rd Qu.:NA  ",
           "3rd Qu.:2022-08-06  ",
           "3rd Qu.:NA  ",
           "3rd Qu.:NA  ",
-          "Max.nchar: 6  ",
-          "Max.nchar: 8  ",
+          null,
+          null,
           "AC-PY: 2  ",
-          "Max.nchar: 6  ",
-          "Max.nchar:15  ",
-          "Max.nchar: 4  ",
-          "Max.nchar:24  ",
-          "Max.nchar:23  ",
+          null,
+          null,
+          null,
+          null,
+          null,
           "3rd Qu.:2021-11-13  ",
           "3rd Qu.:2021-10-30  ",
           "3rd Qu.:2022-03-05  ",
@@ -2159,63 +2223,63 @@
       ],
       "Referral Details": [
         [
-          "Length   : 4  ",
-          "Length   :4  ",
-          "Length   : 4  ",
-          "Length   :4  ",
-          "Length   :4  ",
-          "Length   :4  ",
-          "Length   :4  ",
+          "Length:4          ",
+          "Length:4          ",
+          "Length:4          ",
+          "Length:4          ",
+          "Length:4          ",
+          "Length:4          ",
+          "Length:4          ",
           "Min.   :2021-03-15  ",
-          "Length   : 4  ",
+          "Length:4          ",
           "Min.   :402.0  "
         ],
         [
-          "N.unique : 1  ",
-          "N.unique :3  ",
-          "N.unique : 3  ",
-          "N.unique :3  ",
-          "N.unique :4  ",
-          "N.unique :4  ",
-          "N.unique :4  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2021-04-11  ",
-          "N.unique : 2  ",
+          "Class :character  ",
           "1st Qu.:642.0  "
         ],
         [
-          "N.blank  : 0  ",
-          "N.blank  :0  ",
-          "N.blank  : 0  ",
-          "N.blank  :0  ",
-          "N.blank  :0  ",
-          "N.blank  :0  ",
-          "N.blank  :0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2021-07-04  ",
-          "N.blank  : 0  ",
+          "Mode  :character  ",
           "Median :796.0  "
         ],
         [
-          "Min.nchar:15  ",
-          "Min.nchar:3  ",
-          "Min.nchar:19  ",
-          "Min.nchar:2  ",
-          "Min.nchar:7  ",
-          "Min.nchar:6  ",
-          "Min.nchar:6  ",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
           "Mean   :2021-09-12  ",
-          "Min.nchar:40  ",
+          null,
           "Mean   :725.2  "
         ],
         [
-          "Max.nchar:15  ",
-          "Max.nchar:4  ",
-          "Max.nchar:23  ",
-          "Max.nchar:8  ",
-          "Max.nchar:7  ",
-          "Max.nchar:6  ",
-          "Max.nchar:6  ",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
           "3rd Qu.:2021-12-05  ",
-          "Max.nchar:40  ",
+          null,
           "3rd Qu.:879.2  "
         ],
         [
@@ -2395,7 +2459,9 @@
     },
     "syse_client_level_export_details": {
       "PersonalID": {
-
+        "Length": "4845",
+        "Class": "character",
+        "Mode": "character"
       },
       "AgeCategory": {
         "0 to 12": 888,
@@ -2735,7 +2801,9 @@
         "something's wrong": 0
       },
       "Earliest-EnrollmentID": {
-
+        "Length": "4845",
+        "Class": "character",
+        "Mode": "character"
       },
       "Earliest-HouseholdType": {
         "AO": 2755,
@@ -2771,7 +2839,9 @@
         "Max.": "2022-09-20"
       },
       "Earliest-LivingSituation": {
-
+        "Length": "4845",
+        "Class": "character",
+        "Mode": "character"
       },
       "Earliest-MoveInDateAdjust": {
         "Min.": null,
@@ -2790,10 +2860,14 @@
         "Max.": "2022-09-29"
       },
       "Earliest-Destination": {
-
+        "Length": "4845",
+        "Class": "character",
+        "Mode": "character"
       },
       "Latest-EnrollmentID": {
-
+        "Length": "4845",
+        "Class": "character",
+        "Mode": "character"
       },
       "Latest-HouseholdType": {
         "AO": 2762,
@@ -2829,7 +2903,9 @@
         "Max.": "2022-09-22"
       },
       "Latest-LivingSituation": {
-
+        "Length": "4845",
+        "Class": "character",
+        "Mode": "character"
       },
       "Latest-MoveInDateAdjust": {
         "Min.": null,
@@ -2848,7 +2924,9 @@
         "Max.": "2022-09-29"
       },
       "Latest-Destination": {
-
+        "Length": "4845",
+        "Class": "character",
+        "Mode": "character"
       }
     },
     "syse_phd_df": {
@@ -3076,7 +3154,9 @@
     },
     "syso_client_level_export_details": {
       "PersonalID": {
-
+        "Length": "1942",
+        "Class": "character",
+        "Mode": "character"
       },
       "AgeCategory": {
         "0 to 12": 0,
@@ -3416,7 +3496,9 @@
         "something's wrong": 0
       },
       "Earliest-EnrollmentID": {
-
+        "Length": "1942",
+        "Class": "character",
+        "Mode": "character"
       },
       "Earliest-HouseholdType": {
         "AO": 1809,
@@ -3451,7 +3533,9 @@
         "Max.": "2022-09-26"
       },
       "Earliest-LivingSituation": {
-
+        "Length": "1942",
+        "Class": "character",
+        "Mode": "character"
       },
       "Earliest-MoveInDateAdjust": {
         "Min.": "2005-04-14",
@@ -3470,10 +3554,14 @@
         "Max.": "2099-09-09"
       },
       "Earliest-Destination": {
-
+        "Length": "1942",
+        "Class": "character",
+        "Mode": "character"
       },
       "Latest-EnrollmentID": {
-
+        "Length": "1942",
+        "Class": "character",
+        "Mode": "character"
       },
       "Latest-HouseholdType": {
         "AO": 1811,
@@ -3508,7 +3596,9 @@
         "Max.": "2022-09-26"
       },
       "Latest-LivingSituation": {
-
+        "Length": "1942",
+        "Class": "character",
+        "Mode": "character"
       },
       "Latest-MoveInDateAdjust": {
         "Min.": "2005-04-14",
@@ -3527,7 +3617,9 @@
         "Max.": "2099-09-09"
       },
       "Latest-Destination": {
-
+        "Length": "1942",
+        "Class": "character",
+        "Mode": "character"
       }
     },
     "syso_comp_report_num_df": {
@@ -3795,23 +3887,23 @@
     "systemDQ_download": {
       "Export Detail": [
         [
-          "Length   : 3  ",
+          "Length:3          ",
           "Min.   :2019-10-01  "
         ],
         [
-          "N.unique : 3  ",
+          "Class :character  ",
           "1st Qu.:2021-03-31  "
         ],
         [
-          "N.blank  : 0  ",
+          "Mode  :character  ",
           "Median :2022-09-30  "
         ],
         [
-          "Min.nchar:10  ",
+          null,
           "Mean   :2022-01-22  "
         ],
         [
-          "Max.nchar:12  ",
+          null,
           "3rd Qu.:2023-03-20  "
         ],
         [
@@ -3858,31 +3950,31 @@
       ],
       "Organization Summary": [
         [
-          "Length   :1026  ",
+          "Length:1026       ",
           "High Priority: 90  ",
           "Dependent Field Data Collection Issue: 33  ",
           "Min.   :   1.00  "
         ],
         [
-          "N.unique :  26  ",
+          "Class :character  ",
           "Error        :456  ",
           "Unknown Destination                  : 26  ",
           "1st Qu.:   3.00  "
         ],
         [
-          "N.blank  :   0  ",
+          "Mode  :character  ",
           "Warning      :473  ",
           "Incomplete or Unknown Name           : 26  ",
           "Median :   8.00  "
         ],
         [
-          "Min.nchar:  14  ",
+          null,
           "NAs          :  7  ",
           "Unknown SSN                          : 26  ",
           "Mean   :  53.43  "
         ],
         [
-          "Max.nchar:  15  ",
+          null,
           null,
           "Incomplete Living Situation Data     : 26  ",
           "3rd Qu.:  24.00  "
@@ -3939,64 +4031,64 @@
       ],
       "High Priority": [
         [
-          "Length   :1570  ",
-          "Length   :1570  ",
-          "Length   :1570  ",
-          "Length   :1570  ",
+          "Length:1570       ",
+          "Length:1570       ",
+          "Length:1570       ",
+          "Length:1570       ",
           "Missing Relationship to Head of Household              :660  ",
-          "Length   :1570  ",
-          "Length   :1570  ",
-          "Length   :1570  ",
+          "Length:1570       ",
+          "Length:1570       ",
+          "Length:1570       ",
           "Min.   :2016-09-15  ",
-          "Length   :1570  "
+          "Length:1570       "
         ],
         [
-          "N.unique :  26  ",
-          "N.unique :  72  ",
-          "N.unique :  72  ",
-          "N.unique :   9  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "Head of Household Exited Before Other Household Members:365  ",
-          "N.unique :1369  ",
-          "N.unique :1539  ",
-          "N.unique :1111  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2020-08-26  ",
-          "N.unique : 123  "
+          "Class :character  "
         ],
         [
-          "N.blank  :   0  ",
-          "N.blank  :   0  ",
-          "N.blank  :   0  ",
-          "N.blank  :   0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Too Many Heads of Household                            :286  ",
-          "N.blank  :   0  ",
-          "N.blank  :   0  ",
-          "N.blank  :   0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2021-04-06  ",
-          "N.blank  :   0  "
+          "Mode  :character  "
         ],
         [
-          "Min.nchar:  14  ",
-          "Min.nchar:   2  ",
-          "Min.nchar:  19  ",
-          "Min.nchar:   2  ",
+          null,
+          null,
+          null,
+          null,
           "Duplicate Entries                                      :136  ",
-          "Min.nchar:   5  ",
-          "Min.nchar:   6  ",
-          "Min.nchar:   8  ",
+          null,
+          null,
+          null,
           "Mean   :2021-05-07  ",
-          "Min.nchar:  34  "
+          null
         ],
         [
-          "Max.nchar:  15  ",
-          "Max.nchar:   4  ",
-          "Max.nchar:  30  ",
-          "Max.nchar:   8  ",
+          null,
+          null,
+          null,
+          null,
           "Dependent Field Data Collection Issue                  :123  ",
-          "Max.nchar:   6  ",
-          "Max.nchar:   6  ",
-          "Max.nchar:   8  ",
+          null,
+          null,
+          null,
           "3rd Qu.:2022-04-05  ",
-          "Max.nchar: 184  "
+          null
         ],
         [
           null,
@@ -4008,7 +4100,7 @@
           null,
           null,
           "Max.   :2022-09-26  ",
-          "NAs      : 787  "
+          null
         ],
         [
           null,
@@ -4025,64 +4117,64 @@
       ],
       "Errors": [
         [
-          "Length   :12583  ",
-          "Length   :12583  ",
-          "Length   :12583  ",
-          "Length   :12583  ",
+          "Length:12583      ",
+          "Length:12583      ",
+          "Length:12583      ",
+          "Length:12583      ",
           "No bed night on Entry Date                   :2122  ",
-          "Length   :12583  ",
-          "Length   :12583  ",
-          "Length   :12583  ",
+          "Length:12583      ",
+          "Length:12583      ",
+          "Length:12583      ",
           "Min.   :2007-05-05  ",
-          "Length   :12583  "
+          "Length:12583      "
         ],
         [
-          "N.unique :   26  ",
-          "N.unique :  177  ",
-          "N.unique :  177  ",
-          "N.unique :   12  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "Missing Length of Stay                       :1358  ",
-          "N.unique : 5898  ",
-          "N.unique : 8443  ",
-          "N.unique : 7568  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2020-05-29  ",
-          "N.unique :  517  "
+          "Class :character  "
         ],
         [
-          "N.blank  :    0  ",
-          "N.blank  :    0  ",
-          "N.blank  :    0  ",
-          "N.blank  :    0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Bed night entered on Project Exit Date       :1219  ",
-          "N.blank  :    0  ",
-          "N.blank  :    0  ",
-          "N.blank  :    0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2021-02-26  ",
-          "N.blank  :    0  "
+          "Mode  :character  "
         ],
         [
-          "Min.nchar:   14  ",
-          "Min.nchar:    2  ",
-          "Min.nchar:   19  ",
-          "Min.nchar:    2  ",
+          null,
+          null,
+          null,
+          null,
           "Missing Residence Prior                      :1094  ",
-          "Min.nchar:    3  ",
-          "Min.nchar:    6  ",
-          "Min.nchar:    8  ",
+          null,
+          null,
+          null,
           "Mean   :2021-01-17  ",
-          "Min.nchar:  117  "
+          null
         ],
         [
-          "Max.nchar:   15  ",
-          "Max.nchar:    4  ",
-          "Max.nchar:   37  ",
-          "Max.nchar:   11  ",
+          null,
+          null,
+          null,
+          null,
           "Conflicting Non-cash Benefits yes/no at Entry: 877  ",
-          "Max.nchar:    6  ",
-          "Max.nchar:    6  ",
-          "Max.nchar:    8  ",
+          null,
+          null,
+          null,
           "3rd Qu.:2021-12-07  ",
-          "Max.nchar:  164  "
+          null
         ],
         [
           null,
@@ -4094,7 +4186,7 @@
           null,
           null,
           "Max.   :2022-09-26  ",
-          "NAs      :12066  "
+          null
         ],
         [
           null,
@@ -4111,64 +4203,64 @@
       ],
       "Warnings": [
         [
-          "Length   :40660  ",
-          "Length   :40660  ",
-          "Length   :40660  ",
-          "Length   :40660  ",
+          "Length:40660      ",
+          "Length:40660      ",
+          "Length:40660      ",
+          "Length:40660      ",
           "Unknown Destination                                         :11744  ",
-          "Length   :40660  ",
-          "Length   :40660  ",
-          "Length   :40660  ",
+          "Length:40660      ",
+          "Length:40660      ",
+          "Length:40660      ",
           "Min.   :2005-04-14  ",
-          "Length   :40660  "
+          "Length:40660      "
         ],
         [
-          "N.unique :   26  ",
-          "N.unique :  194  ",
-          "N.unique :  194  ",
-          "N.unique :   12  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "Unknown SSN                                                 :11200  ",
-          "N.unique :20313  ",
-          "N.unique :31321  ",
-          "N.unique :22393  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2020-05-07  ",
-          "N.unique :  911  "
+          "Class :character  "
         ],
         [
-          "N.blank  :    0  ",
-          "N.blank  :    0  ",
-          "N.blank  :    0  ",
-          "N.blank  :    0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Invalid Homelessness Start Date/Number of Months Homeless   : 6525  ",
-          "N.blank  :    0  ",
-          "N.blank  :    0  ",
-          "N.blank  :    0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2021-02-08  ",
-          "N.blank  :    0  "
+          "Mode  :character  "
         ],
         [
-          "Min.nchar:   14  ",
-          "Min.nchar:    2  ",
-          "Min.nchar:   19  ",
-          "Min.nchar:    2  ",
+          null,
+          null,
+          null,
+          null,
           "Unknown Disabling Condition                                 : 2058  ",
-          "Min.nchar:    4  ",
-          "Min.nchar:    6  ",
-          "Min.nchar:    8  ",
+          null,
+          null,
+          null,
           "Mean   :2021-01-22  ",
-          "Min.nchar:   14  "
+          null
         ],
         [
-          "Max.nchar:   15  ",
-          "Max.nchar:    4  ",
-          "Max.nchar:   37  ",
-          "Max.nchar:   11  ",
+          null,
+          null,
+          null,
+          null,
           "Homelessness Start Date conflicts with Living Situation data: 1917  ",
-          "Max.nchar:    6  ",
-          "Max.nchar:    6  ",
-          "Max.nchar:    8  ",
+          null,
+          null,
+          null,
           "3rd Qu.:2021-11-22  ",
-          "Max.nchar:  136  "
+          null
         ],
         [
           null,
@@ -4180,7 +4272,7 @@
           null,
           null,
           "Max.   :2022-09-26  ",
-          "NAs      : 9913  "
+          null
         ],
         [
           null,
@@ -4197,28 +4289,28 @@
       ],
       "Overlap Details": [
         [
-          "Length   :759  ",
-          "Length   :759  ",
+          "Length:759        ",
+          "Length:759        ",
           "AO   :462  ",
-          "Length   :759  ",
-          "Length   :759  ",
-          "Length   :759  ",
-          "Length   :759  ",
-          "Length   :759  ",
+          "Length:759        ",
+          "Length:759        ",
+          "Length:759        ",
+          "Length:759        ",
+          "Length:759        ",
           "Min.   :2013-12-11  ",
           "Min.   :2018-04-04  ",
           "Min.   :2020-03-20  ",
           "Min.   :2019-10-01  ",
           "Min.   :2019-09-25  ",
           "Min.   :2019-10-01  ",
-          "Length   :759  ",
-          "Length   :759  ",
+          "Length:759        ",
+          "Length:759        ",
           "AO   :470  ",
-          "Length   :759  ",
-          "Length   :759  ",
-          "Length   :759  ",
-          "Length   :759  ",
-          "Length   :759  ",
+          "Length:759        ",
+          "Length:759        ",
+          "Length:759        ",
+          "Length:759        ",
+          "Length:759        ",
           "Min.   :2012-03-22  ",
           "Min.   :2012-06-01  ",
           "Min.   :2019-10-04  ",
@@ -4226,28 +4318,28 @@
           "Min.   :2019-10-15  "
         ],
         [
-          "N.unique :750  ",
-          "N.unique :567  ",
+          "Class :character  ",
+          "Class :character  ",
           "AC   :232  ",
-          "N.unique :673  ",
-          "N.unique : 24  ",
-          "N.unique : 73  ",
-          "N.unique : 73  ",
-          "N.unique :  6  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2020-03-25  ",
           "1st Qu.:2020-05-27  ",
           "1st Qu.:2020-09-15  ",
           "1st Qu.:2020-07-19  ",
           "1st Qu.:2020-09-07  ",
           "1st Qu.:2020-09-10  ",
-          "N.unique :748  ",
-          "N.unique :573  ",
+          "Class :character  ",
+          "Class :character  ",
           "AC   :229  ",
-          "N.unique :673  ",
-          "N.unique : 24  ",
-          "N.unique : 69  ",
-          "N.unique : 69  ",
-          "N.unique :  7  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2020-03-03  ",
           "1st Qu.:2019-09-13  ",
           "1st Qu.:2020-05-12  ",
@@ -4255,28 +4347,28 @@
           "1st Qu.:2020-11-24  "
         ],
         [
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "CO   :  1  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2020-12-07  ",
           "Median :2021-01-06  ",
           "Median :2021-02-24  ",
           "Median :2021-03-26  ",
           "Median :2021-08-11  ",
           "Median :2021-08-15  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "CO   :  2  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2020-11-13  ",
           "Median :2020-10-23  ",
           "Median :2021-01-23  ",
@@ -4284,28 +4376,28 @@
           "Median :2021-08-01  "
         ],
         [
-          "Min.nchar:  6  ",
-          "Min.nchar:  8  ",
+          null,
+          null,
           "UN   :  0  ",
-          "Min.nchar:  4  ",
-          "Min.nchar: 14  ",
-          "Min.nchar:  2  ",
-          "Min.nchar: 19  ",
-          "Min.nchar: 10  ",
+          null,
+          null,
+          null,
+          null,
+          null,
           "Mean   :2021-01-11  ",
           "Mean   :2021-01-28  ",
           "Mean   :2021-05-24  ",
           "Mean   :2021-04-01  ",
           "Mean   :2021-05-08  ",
           "Mean   :2021-06-08  ",
-          "Min.nchar:  6  ",
-          "Min.nchar:  8  ",
+          null,
+          null,
           "UN   :  0  ",
-          "Min.nchar:  4  ",
-          "Min.nchar: 14  ",
-          "Min.nchar:  2  ",
-          "Min.nchar: 19  ",
-          "Min.nchar: 10  ",
+          null,
+          null,
+          null,
+          null,
+          null,
           "Mean   :2020-11-18  ",
           "Mean   :2020-07-13  ",
           "Mean   :2021-02-17  ",
@@ -4313,28 +4405,28 @@
           "Mean   :2021-07-19  "
         ],
         [
-          "Max.nchar:  6  ",
-          "Max.nchar:  8  ",
+          null,
+          null,
           "AC-PY: 35  ",
-          "Max.nchar:  6  ",
-          "Max.nchar: 15  ",
-          "Max.nchar:  4  ",
-          "Max.nchar: 30  ",
-          "Max.nchar: 28  ",
+          null,
+          null,
+          null,
+          null,
+          null,
           "3rd Qu.:2021-11-01  ",
           "3rd Qu.:2021-11-01  ",
           "3rd Qu.:2022-05-29  ",
           "3rd Qu.:2021-12-10  ",
           "3rd Qu.:2022-01-10  ",
           "3rd Qu.:2022-02-06  ",
-          "Max.nchar:  6  ",
-          "Max.nchar:  8  ",
+          null,
+          null,
           "AC-PY: 29  ",
-          "Max.nchar:  6  ",
-          "Max.nchar: 15  ",
-          "Max.nchar:  4  ",
-          "Max.nchar: 37  ",
-          "Max.nchar: 28  ",
+          null,
+          null,
+          null,
+          null,
+          null,
           "3rd Qu.:2021-08-30  ",
           "3rd Qu.:2021-04-30  ",
           "3rd Qu.:2021-11-15  ",
@@ -4402,63 +4494,63 @@
       ],
       "Referral Details": [
         [
-          "Length   :480  ",
-          "Length   :480  ",
-          "Length   :480  ",
-          "Length   :480  ",
-          "Length   :480  ",
-          "Length   :480  ",
-          "Length   :480  ",
+          "Length:480        ",
+          "Length:480        ",
+          "Length:480        ",
+          "Length:480        ",
+          "Length:480        ",
+          "Length:480        ",
+          "Length:480        ",
           "Min.   :2019-11-14  ",
-          "Length   :480  ",
+          "Length:480        ",
           "Min.   : 351.0  "
         ],
         [
-          "N.unique : 19  ",
-          "N.unique : 33  ",
-          "N.unique : 33  ",
-          "N.unique :  9  ",
-          "N.unique :480  ",
-          "N.unique :461  ",
-          "N.unique :470  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
+          "Class :character  ",
           "1st Qu.:2021-01-05  ",
-          "N.unique :  8  ",
+          "Class :character  ",
           "1st Qu.: 415.0  "
         ],
         [
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
-          "N.blank  :  0  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
+          "Mode  :character  ",
           "Median :2021-09-01  ",
-          "N.blank  :  0  ",
+          "Mode  :character  ",
           "Median : 736.5  "
         ],
         [
-          "Min.nchar: 14  ",
-          "Min.nchar:  2  ",
-          "Min.nchar: 19  ",
-          "Min.nchar:  2  ",
-          "Min.nchar:  7  ",
-          "Min.nchar:  5  ",
-          "Min.nchar:  6  ",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
           "Mean   :2021-09-01  ",
-          "Min.nchar: 39  ",
+          null,
           "Mean   : 736.8  "
         ],
         [
-          "Max.nchar: 15  ",
-          "Max.nchar:  4  ",
-          "Max.nchar: 30  ",
-          "Max.nchar:  8  ",
-          "Max.nchar:  7  ",
-          "Max.nchar:  6  ",
-          "Max.nchar:  6  ",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
           "3rd Qu.:2022-07-20  ",
-          "Max.nchar: 54  ",
+          null,
           "3rd Qu.: 976.0  "
         ],
         [
