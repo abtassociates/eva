@@ -1167,7 +1167,9 @@
     },
     "dq_organization_summary_table": {
       "Project Name": {
-
+        "Length": "119",
+        "Class": "character",
+        "Mode": "character"
       },
       "Priority": {
         "High Priority": 9,
