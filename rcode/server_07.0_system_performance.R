@@ -248,7 +248,11 @@ get_inflows_and_outflows <- function(all_filtered_w_active_info, chart_type = 'm
             (first_active_date_in_period - prev_active) %between% c(0, 14)
         ) | (
           startDate == reportStart &
-            startDate <= (first_active_date_in_period + 14) &
+            # AS 11/4/26: Removing because it is conceptually flipped 
+            # (should be first_active_date_in_period <= startDate + 14) 
+            # and is redundant/unecessary given the next gap-check condition.
+            # 
+            # startDate <= first_active_date_in_period + 14 &
             (first_active_date_in_period - prev_active) %between% c(0, 14)
         )
       )
@@ -296,13 +300,17 @@ get_inflows_and_outflows <- function(all_filtered_w_active_info, chart_type = 'm
       
       ### First-Time Homeless  ----------
       first_time_homeless = !active_at_start & 
-        (first_active_date_in_period - pmax(prev_active, prev_exit)) > 730 &
+        first_active_date_in_period - pmax(prev_active, prev_exit, na.rm = TRUE) > 730 &
         first_active_date_in_period != as.Date(Inf),
       
       ### Continuous at Start  ----------
       continuous_at_start = !active_at_start &
-        startDate > reportStart & 
-        startDate <= first_active_date_in_period + 14 &
+        startDate > reportStart & # after the first month
+        # AS 11/4/26: Removing because it is conceptually flipped 
+        # (should be first_active_date_in_period <= startDate + 14) 
+        # and is redundant/unecessary given the next gap-check condition.
+        #
+        # startDate <= first_active_date_in_period + 14 & # active within first 2 weeks of month
         (first_active_date_in_period - prev_active) %between% c(0, 14),
       
       ### Returned / Reengaged ----------
@@ -919,11 +927,6 @@ get_enrollments_filtered <- function(
 # A function that returns a reactive expression
 create_filtered_enrollments_reactive <- function(prefix, prev_yr = FALSE, filter_hh_type = TRUE) {
   reactive({
-    if(prev_yr) 
-      req(session$userData$passed_07_prev() == 1) 
-    else 
-      req(session$userData$passed_07_curr() == 1)
-    
     enrollment_cats <- if (prev_yr) session$userData$enrollment_categories_prev else session$userData$enrollment_categories
     
     get_enrollments_filtered(
@@ -939,7 +942,7 @@ create_filtered_enrollments_reactive <- function(prefix, prev_yr = FALSE, filter
 }
 
 # Preparing exports --------------
-sys_export_summary_initial_df <- function(type = 'overview', tabbox,filter_vals=NULL, global_vars = NULL, session = session) {
+sys_export_summary_initial_df <- function(type = 'overview', tabbox,filter_vals=NULL, global_vars = NULL, session = session, input = input) {
   
   # tabbox <- switch(type,
   #                  'overview' = input$syso_tabbox,
@@ -947,7 +950,7 @@ sys_export_summary_initial_df <- function(type = 'overview', tabbox,filter_vals=
   #                   input$syse_tabbox
   #                  )
   in_demo_mode <- ifelse(!is.null(global_vars), global_vars$in_demo_mode, input$in_demo_mode)
-  
+  #browser()
   logMetadata(session, glue("Downloaded System {ttype} Tabular Data: {tabbox}{demotext}",
                             ttype=str_to_title(type),
                             demotext = if_else(isTruthy(in_demo_mode), " - DEMO MODE", "")))

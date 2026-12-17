@@ -1100,16 +1100,16 @@ get_active_spans <- function(all_filtered_by_period, all_filtered, lh_info_df = 
                              reportStart = session$userData$ReportStart, reportEnd = session$userData$ReportEnd){
   #logToConsole(session, "In get_active_spans")
   lh_info_filtered <- lh_info_df %>%
-    fselect(-first_lh_date, -last_lh_date, -lh_prior_livingsituation, -CurrentLivingSituation) %>%
+    # Bring in the adjusted/recoded EntryDate and ExitAdjust after session$userData$lh_info was created,
     join(
       all_filtered %>% fselect(EnrollmentID, EntryDate, ExitAdjust),
       on = "EnrollmentID",
       drop.dup.cols = "x",
       how = "inner",
       multiple = TRUE
-    ) %>%
-    frename(
-      active_start = lh_date
+    )  %>%
+    fselect(
+      PersonalID, EnrollmentID, ProjectType, EntryDate, MoveInDateAdjust, ExitAdjust, days_lh_valid, "active_start" = lh_date
     )
   
   entry_as_active <- all_filtered %>%
@@ -1117,8 +1117,10 @@ get_active_spans <- function(all_filtered_by_period, all_filtered, lh_info_df = 
     fmutate(active_start = EntryDate)
   
   exit_as_active <- all_filtered %>%
-    fsubset(ProjectType %in% nbn_non_res & !Destination %in% other_livingsituation & !is.na(Destination)) %>%
-    fselect(PersonalID, EnrollmentID, ProjectType, EntryDate, MoveInDateAdjust, ExitAdjust, days_lh_valid) %>%
+    fsubset(
+      ProjectType %in% nbn_non_res & !Destination %in% other_livingsituation & !is.na(Destination),
+      PersonalID, EnrollmentID, ProjectType, EntryDate, MoveInDateAdjust, ExitAdjust, days_lh_valid
+    ) %>%
     fmutate(active_start = pmax(ExitAdjust - 15, EntryDate, na.rm=TRUE))
   
   lh_spans <- rbindlist(list(
@@ -1138,20 +1140,36 @@ get_active_spans <- function(all_filtered_by_period, all_filtered, lh_info_df = 
       )
     ) 
   
-  ph_housed_spans <- lh_info_filtered %>%
-    fsubset(ProjectType %in% ph_project_types & !is.na(MoveInDateAdjust)) %>%
+  ph_housed_spans <- all_filtered %>%
+    fsubset(
+      ProjectType %in% ph_project_types & !is.na(MoveInDateAdjust),
+      PersonalID, EnrollmentID, ProjectType, EntryDate, MoveInDateAdjust, ExitAdjust, days_lh_valid
+    ) %>%
     fmutate(
       active_start = MoveInDateAdjust,
       active_end = ExitAdjust
     )
   
-  active_info <-  rbindlist(list(
-    lh_spans %>% fmutate(span_type = 'lh_span'),
-    ph_housed_spans %>% fmutate(span_type = 'ph_housed_span')
-  )) %>%
-    fselect(PersonalID, EnrollmentID, ProjectType, EntryDate, MoveInDateAdjust, ExitAdjust, active_start, active_end, span_type) %>%
+  active_info <-  rowbind(
+    lh_info_filtered,
+    entry_as_active,
+    exit_as_active,
+    ph_housed_spans,
+    fill = TRUE
+  ) %>%
+    fsubset(active_start >= EntryDate) %>%
+    funique() %>%
     fmutate(
-      active_in_full_period = active_start <= reportEnd & active_end >= reportStart
+      MoveInDateAdjust = fifelse(MoveInDateAdjust > ExitAdjust, NA, MoveInDateAdjust),
+      
+      active_end = fcase(
+        !is.na(active_end), active_end,
+        ProjectType %in% lh_project_types_nonbn, ExitAdjust,
+        ProjectType %in% ph_project_types, fcoalesce(MoveInDateAdjust, ExitAdjust),
+        default = pmin(active_start + days_lh_valid, ExitAdjust, na.rm=TRUE)
+      ),
+      active_in_full_period = active_start <= reportEnd & active_end >= reportStart,
+      days_lh_valid = NULL
     )
   
   return(active_info)
