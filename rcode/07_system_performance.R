@@ -34,7 +34,7 @@ if (fnrow(enrollment_prep) == 0) {
 
 if (allv(enrollment_prep$ProjectType, 12)) {
   logToConsole(session, "Only HP enrollments found - skipping System Performance")
-  stop("Only HP enrollments found - skipping System Performance")
+  intentional_stop(session, "Only HP enrollments found - skipping System Performance")
 }
 
 
@@ -347,8 +347,6 @@ rm(hh_adjustments)
 session$userData$report_dates <- get_report_dates()
 
 # **ProjectTypeWeight** helps determine eecr/lecr
-# **lh_prior_livingsituation** is used to define was_lh_at_start and was_lh_at_end
-# which are then used to select the EECR/LECR
 # throws out HP and enrollments outside Report window and 2 years prior
 # limits to only necessary columns
 
@@ -461,8 +459,11 @@ enrollment_categories <- enrollment_categories %>%
 if(fnrow(enrollment_categories) == 0) {
   session$userData$enrollment_categories <- data.table()
   session$userData$enrollment_categories_prev <- data.table()
+  session$userData$passed_07_curr(0)
+  session$userData$passed_07_prev(0)
   intentional_stop(session, message = "enrollment_categories has no rows after removing problematic enrollments")
 }
+session$userData$passed_07_curr(1)
 
 # Set MoveInDateAdjust to no_end_date if NA. 
 # This will allow us to just use MoveInDateAdjust without also checking for NA
@@ -594,8 +595,10 @@ enrollment_categories_prev <- enrollment_prep_hohs %>%
 
 if(fnrow(enrollment_categories_prev) == 0) {
   session$userData$enrollment_categories_prev <- data.table()
+  session$userData$passed_07_prev(0)
   intentional_stop(session, message = "enrollment_categories_prev has no rows after removing HP and enrollments outside Report window and 2 years prior")
 }
+session$userData$passed_07_prev(1)
 
 enrollment_categories_prev <- enrollment_categories_prev %>%
   fmutate(
@@ -682,8 +685,10 @@ enrollment_categories_prev <- enrollment_categories_prev %>%
 
 if(fnrow(enrollment_categories_prev) == 0) {
   session$userData$enrollment_categories_prev <- data.table()
+  session$userData$passed_07_prev(0)
   intentional_stop(session, message = "enrollment_categories_prev has no rows after removing problematic enrollments")
 }
+session$userData$passed_07_prev(1)
 
 # Set MoveInDateAdjust to no_end_date if NA. 
 # This will allow us to just use MoveInDateAdjust without also checking for NA
@@ -695,8 +700,7 @@ enrollment_categories_prev <- enrollment_categories_prev %>%
 #  1. Compute lh_date, first_lh_date. and last_lh_date
 #  2. Modify EntryDate and ExitAdjust to be these first and last LH dates. 
 #     (Only applicable to non-res projects with no LH PLS or no ExitDate, but with an LH CLS)
-# lh_date is the InformationDate (Non-Res) or DateProvided (ES-NbN) 
-# first_lh_date and last_lh_date are also used to determine days_since_last_lh. And first_lh_date is used for the FTH Inflow status
+# lh_date is the InformationDate (Non-Res) or DateProvided (ES-NbN)
 session$userData$lh_info_prev <- enrollment_categories_prev %>%
   join(
     lh_cls %>% frename(InformationDate = lh_date),
