@@ -60,8 +60,8 @@ output$downloadPDDEReport <- downloadHandler(
     logMetadata(session, paste0("Downloaded PDDE Report",
                        if_else(isTruthy(input$in_demo_mode), " - DEMO MODE", "")))
     
-    exportTestValues(pdde_download_summary = summary_df)
-    exportTestValues(pdde_main = data_df)
+    exportTestValues(pdde_download_summary = summary_df,
+                     pdde_main = data_df)
   }
 )
 
@@ -615,8 +615,8 @@ dqDownloadInfo <- reactive({
   logToConsole(session, "in dqDownloadInfo")
   req(session$userData$dq_pdde_mirai_complete() == 1)
 
-  exportTestValues(dq_main = dq_full() %>% nice_names())
-  exportTestValues(dq_overlaps = session$userData$overlap_details %>% nice_names())
+  exportTestValues(dq_main = dq_full() %>% nice_names(),
+                   dq_overlaps = session$userData$overlap_details %>% nice_names())
   
   # org-level data prep (filtering to selected org)
   orgDQData <- dq_full() %>%
@@ -710,8 +710,8 @@ get_dqDownloadInfo_export <- function(org_name, value = "org"){
     return(NULL)
   }
   
-  exportTestValues(dq_main = dq_full() %>% nice_names())
-  exportTestValues(dq_overlaps = session$userData$overlap_details %>% nice_names())
+  exportTestValues(dq_main = dq_full() %>% nice_names(),
+                   dq_overlaps = session$userData$overlap_details %>% nice_names())
   
   if(!is.null(dq_full())){
     orgDQData <- dq_full() %>%
@@ -1002,8 +1002,10 @@ output$dq_export_download_btn <- downloadHandler(
             dir.create(path_prefix)
           }
           proj_dash_filename <- date_stamped_filename(str_glue('{org_name_std} - Project Dashboard Report-'))
+          
           pd_org_export <- get_project_dashboard_download_info( 
-                                        orgList = i, dateRangeEnd = dq_export_date_range_end())
+                                        orgList = i, dateRangeEnd = dq_export_date_range_end(),
+                                        level = 'org')
           if(length(pd_org_export) > 1){
             write_xlsx(pd_org_export, path = file.path(tempdir(), str_glue(zip_prefix, proj_dash_filename)))
             zip_files <- c(zip_files, str_glue(zip_prefix, proj_dash_filename))
@@ -1048,7 +1050,7 @@ output$dq_export_download_btn <- downloadHandler(
         
         proj_dash_filename <- date_stamped_filename('System-level Project Dashboard Report-')
         if(fnrow(client_count_data_df()) > 0){
-          pd_sys_export <- get_project_dashboard_download_info(dateRangeEnd = dq_export_date_range_end())
+          pd_sys_export <- get_project_dashboard_download_info(dateRangeEnd = dq_export_date_range_end(), level='system')
           if(length(pd_sys_export) > 1){
             write_xlsx(pd_sys_export, path = file.path(path_prefix, proj_dash_filename))
             zip_files <- c(zip_files, str_glue(zip_prefix, proj_dash_filename))
