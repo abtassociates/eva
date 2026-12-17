@@ -346,87 +346,218 @@ rm(hh_adjustments)
 # Full Enrollment-level Data Prep ----------------------------------------------
 session$userData$report_dates <- get_report_dates()
 
-# **ProjectTypeWeight** helps determine eecr/lecr
-# throws out HP and enrollments outside Report window and 2 years prior
-# limits to only necessary columns
-
-enrollment_categories <- enrollment_prep_hohs %>% 
-  fsubset(
-    ProjectType != hp_project_type & 
-    EntryDate <= session$userData$ReportEnd & ExitAdjust >= (session$userData$ReportStart %m-% years(2))
-  )
-
-if(fnrow(enrollment_categories) == 0) {
-  session$userData$enrollment_categories <- data.table()
-  session$userData$enrollment_categories_prev <- data.table()
-  intentional_stop(session, message = "enrollment_categories has no rows after removing HP and enrollments outside Report window and 2 years prior")
+## Helpers -----------------------
+# Throw out HP and enrollments outside Report window and 2 years prior
+remove_hp_and_out_of_date <- function(df, startDate, endDate) {
+  df <- df %>%
+    fsubset(
+      ProjectType != hp_project_type & 
+        EntryDate <= endDate & ExitAdjust >= (startDate %m-% years(2))
+    )
+  return(df)
 }
 
-enrollment_categories <- enrollment_categories %>%
-  fmutate(
-    during_period = EntryDate <= session$userData$ReportEnd & ExitAdjust >= session$userData$ReportStart
-  ) %>%
-  fgroup_by(PersonalID) %>%
-  fmutate(has_enrl_in_date_range = anyv(during_period, TRUE)) %>%
-  fungroup() %>%
-  fsubset(has_enrl_in_date_range) %>%
-  fmutate(
-    ProjectTypeWeight = fcase(
-      ProjectType %in% ph_project_types & !is.na(MoveInDateAdjust), 100,
-      ProjectType %in% ph_project_types & is.na(MoveInDateAdjust), 80,
-      ProjectType %in% lh_residential_project_types, 60,
-      ProjectType %in% setdiff(non_res_project_types, ce_project_type), 40,
-      ProjectType == ce_project_type, 30,
-      default = 20
-    ),
-    lh_prior_livingsituation = !is.na(LivingSituation) &
-      (LivingSituation %in% homeless_livingsituation_incl_TH |
-         (LivingSituation %in% institutional_livingsituation &
-            LOSUnderThreshold == 1 & PreviousStreetESSH == 1 &
-            !is.na(LOSUnderThreshold) & !is.na(PreviousStreetESSH)
-         )
+subset_to_enrollments_in_range <- function(df, startDate, endDate) {
+  df <- df %>%
+    fmutate(
+      during_period = EntryDate <= endDate & ExitAdjust >= startDate
+    ) %>%
+    fgroup_by(PersonalID) %>%
+    fmutate(has_enrl_in_date_range = anyv(during_period, TRUE)) %>%
+    fungroup() %>%
+    fsubset(has_enrl_in_date_range)
+  
+  return(df)
+}
+
+get_key_vars <- function(df) {
+  df <- df %>%
+    fmutate(
+      # **ProjectTypeWeight** helps determine eecr/lecr
+      ProjectTypeWeight = fcase(
+        ProjectType %in% ph_project_types & !is.na(MoveInDateAdjust), 100,
+        ProjectType %in% ph_project_types & is.na(MoveInDateAdjust), 80,
+        ProjectType %in% lh_residential_project_types, 60,
+        ProjectType %in% setdiff(non_res_project_types, ce_project_type), 40,
+        ProjectType == ce_project_type, 30,
+        default = 20
       ),
-    # The purpose of this variable is to capture the idea that an LH date (LH PLS, LH CLS, or Bed Night)
-    # Can tell us something about a person's LH status for some time beyond that particular date
-    # In this way, it will help us construct an enrollment's last LH date
-    # It also helps us determine if an enrollment is LH at period start/end, 
-    # by looking back from the period start/end this number of days to see if there's an LH date
-    days_lh_valid = fcase(
-      ProjectType == ce_project_type, 90,
-      ProjectType %in% non_res_project_types, 60,
-      ProjectType == es_nbn_project_type, 15,
-      ProjectType %in% c(lh_project_types_nonbn, ph_project_types), as.numeric(pmin(MoveInDateAdjust, ExitAdjust, no_end_date, na.rm=TRUE) - EntryDate),
-      default = 0
-    ),
-    
-    lh_at_entry = ProjectType %in% c(lh_project_types, ph_project_types) | 
-      (ProjectType %in% non_res_project_types & lh_prior_livingsituation)
-  ) %>% 
-  fselect(
-    EnrollmentID,
-    PersonalID,
-    HouseholdID,
-    ProjectID,
-    EntryDate,
-    MoveInDateAdjust,
-    ExitDate,
-    ExitAdjust,
-    ProjectType,
-    MostRecentAgeAtEntry,
-    LivingSituation,
-    lh_prior_livingsituation,
-    LOSUnderThreshold,
-    PreviousStreetESSH,
-    Destination,
-    AgeAtEntry,
-    CorrectedHoH,
-    # DomesticViolenceCategory,
-    HouseholdType,
-    ProjectTypeWeight,
-    days_lh_valid,
-    lh_at_entry
-  ) %>% 
-  setkeyv(cols = c("EnrollmentID", "PersonalID", "ProjectType"))
+      lh_prior_livingsituation = !is.na(LivingSituation) &
+        (LivingSituation %in% homeless_livingsituation_incl_TH |
+           (LivingSituation %in% institutional_livingsituation &
+              LOSUnderThreshold == 1 & PreviousStreetESSH == 1 &
+              !is.na(LOSUnderThreshold) & !is.na(PreviousStreetESSH)
+           )
+        ),
+      # The purpose of this variable is to capture the idea that an LH date (LH PLS, LH CLS, or Bed Night)
+      # Can tell us something about a person's LH status for some time beyond that particular date
+      # In this way, it will help us construct an enrollment's last LH date
+      # It also helps us determine if an enrollment is LH at period start/end, 
+      # by looking back from the period start/end this number of days to see if there's an LH date
+      days_lh_valid = fcase(
+        ProjectType == ce_project_type, 90,
+        ProjectType %in% non_res_project_types, 60,
+        ProjectType == es_nbn_project_type, 15,
+        ProjectType %in% c(lh_project_types_nonbn, ph_project_types), as.numeric(pmin(MoveInDateAdjust, ExitAdjust, no_end_date, na.rm=TRUE) - EntryDate),
+        default = 0
+      ),
+      
+      # Set MoveInDateAdjust to no_end_date if NA. 
+      # This will allow us to just use MoveInDateAdjust without also checking for NA
+      # MoveInDateAdjust is used to determine if/when a person was Housed.
+      MoveInDateAdjust = fcoalesce(MoveInDateAdjust, no_end_date),
+        
+      lh_at_entry = ProjectType %in% c(lh_project_types, ph_project_types) | 
+        (ProjectType %in% non_res_project_types & lh_prior_livingsituation)
+    ) %>% 
+    fselect(
+      EnrollmentID,
+      PersonalID,
+      HouseholdID,
+      ProjectID,
+      EntryDate,
+      MoveInDateAdjust,
+      ExitDate,
+      ExitAdjust,
+      ProjectType,
+      MostRecentAgeAtEntry,
+      LivingSituation,
+      lh_prior_livingsituation,
+      LOSUnderThreshold,
+      PreviousStreetESSH,
+      Destination,
+      AgeAtEntry,
+      CorrectedHoH,
+      # DomesticViolenceCategory,
+      HouseholdType,
+      ProjectTypeWeight,
+      days_lh_valid,
+      lh_at_entry
+    ) %>% 
+    setkeyv(cols = c("EnrollmentID", "PersonalID", "ProjectType"))
+  return(df)
+}
+
+# Remove "problematic" enrollments ----------------------------------
+# These are non-residential (other than SO) enrollments for which we have no LH evidence: 
+# So any enrollment that is not lh_prior_livingsituation and has no LH CLS
+remove_problematic_enrollments <- function(df) {
+  problematic_enrollments <- base::setdiff(
+    (df %>% 
+       fsubset(ProjectType %in% non_res_nonlh_project_types & !lh_prior_livingsituation)
+    )$EnrollmentID,
+    funique(lh_cls$EnrollmentID)
+  )
+  
+  return(
+    df %>%
+      fsubset(
+        EnrollmentID %notin% problematic_enrollments &
+          EntryDate < ExitAdjust #exclude impossible enrollments. EntryDate == ExitAdjust is possible but not useful
+      )
+  )
+}
+
+
+get_all_lh_info <- function(enrollment_categories, startDate, endDate) {
+  # This step does 2 things:
+  #  1. Compute lh_date, first_lh_cls_date. and last_lh_date
+  #  2. Modify EntryDate and ExitAdjust to be these first and last LH CLS dates. 
+  # This is because such projects SHOULD have an LH CLS when they enter, but don't always do this.
+  # So we set Entry and Exit to the first/last LH CLS dates in these cases.
+  #     Entry trimming is only applicable to non-res non-lh projects with no LH PLS
+  #     Exit trimming is same but also includes NbNs with no ExitDate
+  # lh_date is the InformationDate (Non-Res) or DateProvided (ES-NbN)
+  lh_info <- rowbind(list(
+    "cls" = lh_cls %>% 
+      fselect(EnrollmentID, lh_date = InformationDate) |>
+      funique(),
+    "services" = Services %>% 
+      fsubset(RecordType == 200) %>%
+      fselect(EnrollmentID, lh_date = DateProvided) %>%
+      funique()
+  ),
+  idcol = "lh_source"
+  ) %>%
+    join(
+      enrollment_categories |> fselect(EnrollmentID, PersonalID, ProjectType, EntryDate, MoveInDateAdjust, ExitDate, ExitAdjust, days_lh_valid, lh_at_entry, lh_prior_livingsituation),
+      on="EnrollmentID"
+    ) %>%
+    fmutate(
+      non_exit_lh_in_report = 
+        ((EntryDate + days_lh_valid) %between% list(startDate, endDate) & lh_prior_livingsituation) |
+        (lh_date + days_lh_valid) %between% list(startDate, endDate)
+    ) %>%
+    fsubset(
+      ((lh_date + days_lh_valid) >= (startDate %m-% years(2)) &
+         lh_date <= endDate) | is.na(lh_date)
+    ) %>%
+    fgroup_by(EnrollmentID) %>%
+    fmutate(exit_is_only_lh = !any(non_exit_lh_in_report, na.rm=TRUE)) %>%
+    fungroup() %>%
+    fmutate(
+      first_lh_cls_compare_date = fifelse(
+        lh_source == "cls",
+        lh_date,
+        NA
+      ),
+      last_lh_compare_date = pmax(
+        lh_date,
+        EntryDate,
+        na.rm=TRUE
+      ) + days_lh_valid
+    ) %>%
+    fgroup_by(EnrollmentID) %>%
+    fmutate(
+      first_lh_cls_date = fmin(first_lh_cls_compare_date),
+      last_lh_date = fmax(last_lh_compare_date)
+    ) %>%
+    fungroup() %>%
+    fselect(
+      PersonalID, 
+      EnrollmentID,
+      ProjectType, 
+      MoveInDateAdjust,
+      lh_prior_livingsituation, 
+      days_lh_valid,
+      lh_date,
+      first_lh_cls_date,
+      last_lh_date,
+      EntryDate, ExitAdjust
+    )
+  return(lh_info)
+}
+
+trim_entry_exit <- function(df, lh_info) {
+  df <- df %>%
+    join(
+      lh_info %>% fselect(EnrollmentID, first_lh_date, last_lh_date) %>% funique(),
+      on = "EnrollmentID"
+    ) %>%
+    fmutate(
+      # "Trimming" EntryDate and ExitAdjust for non-res and NbN projects
+      # This is because such projects SHOULD have an LH CLS when they enter, but don't always do this.
+      # So we set Entry and Exit to the first/last LH dates in these cases.
+      EntryDate_orig = EntryDate,
+      
+      ExitAdjust_orig = ExitAdjust,
+      
+      EntryDate = fifelse(
+        ProjectType %in% non_res_nonlh_project_types & !lh_prior_living_situation & !is.na(first_lh_date),
+        first_lh_date,
+        EntryDate
+      ),
+      ExitAdjust = fifelse(
+        ProjectType %in% nbn_non_res & ExitAdjust == no_end_date,
+        last_lh_date,
+        ExitAdjust
+      ),
+      adjusted_dates = EntryDate != EntryDate_orig | ExitAdjust != ExitAdjust_orig
+    ) %>%
+    fsubset(EntryDate < ExitAdjust) # After trimming, want to ensure that the new EntryDate < new ExitAdjust
+  
+  return(df)
+}
 
 # Get dataset of literally homeless CLS records. This will be used to:
 # 1. remove problematic enrollments
@@ -439,364 +570,75 @@ lh_cls <- CurrentLivingSituation %>%
   ) %>%
   funique()
 
-# Remove "problematic" enrollments ----------------------------------
-# These are non-residential (other than SO) enrollments for which we have no LH evidence: 
-# So any enrollment that is not lh_prior_livingsituation and has no LH CLS
-problematic_nonres_enrollmentIDs <- base::setdiff(
-  (enrollment_categories %>% 
-     fsubset(ProjectType %in% non_res_nonlh_project_types & !lh_prior_livingsituation)
-  )$EnrollmentID,
-  unique(lh_cls$EnrollmentID)
+
+## Prep data--------------
+
+process_enrollments <- function(data, start_date, end_date, lh_info, previous = FALSE) {
+  category <- if (previous) "enrollment_categories_prev" else "enrollment_categories"
+  passed_07 <- if (previous) session$userData$passed_07_prev else session$userData$passed_07_curr
+  
+  check_empty <- function(data, stage) {
+    if (fnrow(data) != 0) return()
+    
+    session$userData[[category]] <- data.table()
+    passed_07(0)
+    
+    if (!previous) {
+      session$userData$enrollment_categories_prev <- data.table()
+      session$userData$passed_07_prev(0)
+    }
+    
+    intentional_stop(
+      session,
+      message = paste(category, "has no rows after", stage)
+    )
+  }
+  
+  data <- data %>%
+    remove_hp_and_out_of_date(report_start, report_end)
+  
+  check_empty(
+    data,
+    "removing HP and enrollments outside Report window and 2 years prior"
+  )
+  
+  data <- data %>%
+    subset_to_enrollments_in_range(start_date, end_date) %>%
+    get_key_vars() %>%
+    remove_problematic_enrollments()
+  
+  check_empty(data, "removing problematic enrollments")
+  passed_07(1)
+  
+  data <- data %>%
+    get_all_lh_info(report_start, report_end) %>%
+    trim_entry_exit(lh_info)
+  
+  return(data)
+}
+
+# Current Year -----------------------------------------------------------
+
+session$userData$enrollment_categories <- process_enrollments(
+  enrollment_prep_hohs,
+  session$userData$ReportStart,
+  session$userData$ReportEnd,
+  lh_info = session$userData$lh_info
 )
 
-enrollment_categories <- enrollment_categories %>%
-  fsubset(
-    !EnrollmentID %in% problematic_nonres_enrollmentIDs &
-    EntryDate < ExitAdjust #exclude impossible enrollments. EntryDate == ExitAdjust is possible but not useful
-  )
-
-
-if(fnrow(enrollment_categories) == 0) {
-  session$userData$enrollment_categories <- data.table()
-  session$userData$enrollment_categories_prev <- data.table()
-  session$userData$passed_07_curr(0)
-  session$userData$passed_07_prev(0)
-  intentional_stop(session, message = "enrollment_categories has no rows after removing problematic enrollments")
-}
-session$userData$passed_07_curr(1)
-
-# Set MoveInDateAdjust to no_end_date if NA. 
-# This will allow us to just use MoveInDateAdjust without also checking for NA
-# MoveInDateAdjust is used to determine if/when a person was Housed.
-enrollment_categories <- enrollment_categories %>%
-  ftransform(MoveInDateAdjust = MoveInDateAdjust)
-
-# This step does 2 things:
-#  1. Compute lh_date, first_lh_date. and last_lh_date
-#  2. Modify EntryDate and ExitAdjust to be these first and last LH dates. 
-#     (Only applicable to non-res projects with no LH PLS or no ExitDate, but with an LH CLS)
-# lh_date is the InformationDate (Non-Res) or DateProvided (ES-NbN) 
-# first_lh_date and last_lh_date are also used to determine days_since_last_lh. And first_lh_date is used for the FTH Inflow status
-session$userData$lh_info <- rowbind(
-  lh_cls %>% 
-    fselect(EnrollmentID, lh_date = InformationDate) |>
-    funique(),
-  Services %>% 
-    fselect(EnrollmentID, lh_date = DateProvided) %>%
-    funique()
-) %>%
-  join(
-    enrollment_categories |> fselect(EnrollmentID, PersonalID, ProjectType, EntryDate, MoveInDateAdjust, ExitDate, ExitAdjust, days_lh_valid, lh_at_entry, lh_prior_livingsituation),
-    on="EnrollmentID"
-  ) %>%
-  fmutate(
-    non_exit_lh_in_report = 
-      ((EntryDate + days_lh_valid) %between% list(session$userData$ReportStart, session$userData$ReportEnd) & lh_prior_livingsituation) |
-      (lh_date + days_lh_valid) %between% list(session$userData$ReportStart, session$userData$ReportEnd)
-  ) %>%
-  fsubset(
-    ((lh_date + days_lh_valid) >= (session$userData$ReportStart %m-% years(2)) &
-      lh_date <= session$userData$ReportEnd) | is.na(lh_date)
-  ) %>%
-  fgroup_by(EnrollmentID) %>%
-  fmutate(exit_is_only_lh = !any(non_exit_lh_in_report, na.rm=TRUE)) %>%
-  fungroup() %>%
-  fmutate(
-    first_lh_compare_date = pmin(
-      fifelse(MoveInDateAdjust <= session$userData$ReportStart, NA, ExitAdjust),
-      fifelse(
-        lh_at_entry,
-        EntryDate,
-        fifelse(lh_date < EntryDate, ExitAdjust, lh_date)
-      ),
-      na.rm=TRUE
-    ),
-    last_lh_compare_date = pmax(
-      pmin(lh_date + days_lh_valid, ExitAdjust), # Handle if lh_date + days_lh_valid goes beyond ExitDate.
-      fifelse(!exit_is_only_lh & !ProjectType %in% non_res_project_types, ExitDate, NA), # For non-res projects, we don't use ExitDate. LH_date + days_lh_valid is sufficient
-      fifelse(
-        lh_at_entry,
-        pmin(EntryDate + days_lh_valid, ExitAdjust),
-        NA
-      ),
-      na.rm=TRUE
-    )
-  ) %>%
-  fgroup_by(EnrollmentID) %>%
-  fmutate(
-    first_lh_date = fmin(first_lh_compare_date),
-    last_lh_date = fmax(last_lh_compare_date)
-  ) %>%
-  ftransform(
-    last_lh_date = fifelse(
-      ProjectType %in% c(lh_project_types_nonbn, ph_project_types),
-      fcoalesce(MoveInDateAdjust, ExitAdjust),
-      last_lh_date
-    )
-  ) %>%
-  fungroup() %>%
-  fselect(
-    PersonalID, 
-    EnrollmentID,
-    ProjectType, 
-    MoveInDateAdjust,
-    lh_prior_livingsituation, 
-    days_lh_valid,
-    lh_date,
-    first_lh_date,
-    last_lh_date,
-    EntryDate, ExitAdjust
-  )
-
-
-session$userData$enrollment_categories <- enrollment_categories %>%
-  join(
-    session$userData$lh_info %>% fselect(EnrollmentID, first_lh_date, last_lh_date) %>% funique(),
-    on = "EnrollmentID"
-  ) %>%
-  fmutate(
-    # "Trimming" EntryDate and ExitAdjust for non-res and NbN projects
-    # This is because such projects SHOULD have an LH CLS when they enter, but don't always do this.
-    # So we set Entry and Exit to the first/last LH dates in these cases.
-    EntryDate_orig = EntryDate,
-    
-    ExitAdjust_orig = ExitAdjust,
-    
-    EntryDate = fifelse(
-      ProjectType %in% c(sso_project_type, day_project_type, hp_project_type, ce_project_type),
-      fcoalesce(first_lh_date, EntryDate),
-      EntryDate
-    ),
-    ExitAdjust = fifelse(
-      ProjectType %in% nbn_non_res & ExitAdjust == no_end_date,
-      fcoalesce(last_lh_date, EntryDate + days_lh_valid),
-      ExitAdjust
-    ),
-    adjusted_dates = EntryDate != EntryDate_orig | ExitAdjust != ExitAdjust_orig
-  ) %>%
-  fsubset(EntryDate < ExitAdjust) # After trimming, want to ensure that the new EntryDate < new ExitAdjust
-
-# Force run/calculate period_specific_data reactive
-# Better to do it up-front than while charts are loading
 period_specific_data()
 
 
-# Previous Year Enrollments -----------------------------------------------
+# Previous Year ----------------------------------------------------------
 
 startDatePrev <- session$userData$ReportStart %m-% years(1)
-endDatePrev <- session$userData$ReportEnd %m-% years(1)
-session$userData$report_dates_prev <- get_report_dates(reportStart = startDatePrev, reportEnd = endDatePrev)
+endDatePrev   <- session$userData$ReportEnd %m-% years(1)
+session$userData$report_dates_prev <- get_report_dates(startDatePrev, endDatePrev)
 
-enrollment_categories_prev <- enrollment_prep_hohs %>% 
-  fsubset(
-    ProjectType != hp_project_type & 
-      EntryDate <= endDatePrev & ExitAdjust >= (startDatePrev %m-% years(2))
-  )
-
-if(fnrow(enrollment_categories_prev) == 0) {
-  session$userData$enrollment_categories_prev <- data.table()
-  session$userData$passed_07_prev(0)
-  intentional_stop(session, message = "enrollment_categories_prev has no rows after removing HP and enrollments outside Report window and 2 years prior")
-}
-session$userData$passed_07_prev(1)
-
-enrollment_categories_prev <- enrollment_categories_prev %>%
-  fmutate(
-    during_period = EntryDate <= endDatePrev & ExitAdjust >= startDatePrev
-  ) %>%
-  fgroup_by(PersonalID) %>%
-  fmutate(has_enrl_in_date_range = anyv(during_period, TRUE)) %>%
-  fungroup() %>%
-  fsubset(has_enrl_in_date_range) %>%
-  fmutate(
-    ProjectTypeWeight = fcase(
-      ProjectType %in% ph_project_types & !is.na(MoveInDateAdjust), 100,
-      ProjectType %in% ph_project_types & is.na(MoveInDateAdjust), 80,
-      ProjectType %in% lh_residential_project_types, 60,
-      ProjectType %in% setdiff(non_res_project_types, ce_project_type), 40,
-      ProjectType == ce_project_type, 30,
-      default = 20
-    ),
-    lh_prior_livingsituation = !is.na(LivingSituation) &
-      (LivingSituation %in% homeless_livingsituation_incl_TH |
-         (LivingSituation %in% institutional_livingsituation &
-            LOSUnderThreshold == 1 & PreviousStreetESSH == 1 &
-            !is.na(LOSUnderThreshold) & !is.na(PreviousStreetESSH)
-         )
-      ),
-    # The purpose of this variable is to capture the idea that an LH date (LH PLS, LH CLS, or Bed Night)
-    # Can tell us something about a person's LH status for some time beyond that particular date
-    # In this way, it will help us construct an enrollment's last LH date
-    # It also helps us determine if an enrollment is LH at period start/end, 
-    # by looking back from the period start/end this number of days to see if there's an LH date
-    days_lh_valid = fcase(
-      ProjectType == ce_project_type, 90,
-      ProjectType %in% non_res_project_types, 60,
-      ProjectType == es_nbn_project_type, 15,
-      ProjectType %in% c(lh_project_types_nonbn, ph_project_types), as.numeric(pmin(MoveInDateAdjust, ExitAdjust, no_end_date, na.rm=TRUE) - EntryDate),
-      default = 0
-    ),
-    
-    lh_at_entry = ProjectType %in% c(lh_project_types, ph_project_types) | 
-      (ProjectType %in% non_res_project_types & lh_prior_livingsituation)
-  ) %>% 
-  fselect(
-    EnrollmentID,
-    PersonalID,
-    HouseholdID,
-    ProjectID,
-    EntryDate,
-    MoveInDateAdjust,
-    ExitDate,
-    ExitAdjust,
-    ProjectType,
-    MostRecentAgeAtEntry,
-    LivingSituation,
-    lh_prior_livingsituation,
-    LOSUnderThreshold,
-    PreviousStreetESSH,
-    Destination,
-    AgeAtEntry,
-    CorrectedHoH,
-    # DomesticViolenceCategory,
-    HouseholdType,
-    ProjectTypeWeight,
-    days_lh_valid,
-    lh_at_entry
-  ) %>% 
-  setkeyv(cols = c("EnrollmentID", "PersonalID", "ProjectType"))
-
-# Remove "problematic" enrollments ----------------------------------
-# These are non-residential (other than SO) enrollments for which we have no LH evidence: 
-# So any enrollment that is not lh_prior_livingsituation and has no LH CLS
-problematic_nonres_enrollmentIDs_prev <- base::setdiff(
-  (enrollment_categories_prev %>% 
-     fsubset(ProjectType %in% non_res_nonlh_project_types & !lh_prior_livingsituation)
-  )$EnrollmentID,
-  unique(lh_cls$EnrollmentID)
+session$userData$enrollment_categories_prev <- process_enrollments(
+  enrollment_prep_hohs,
+  startDatePrev,
+  endDatePrev,
+  lh_info = session$userData$lh_info_prev,
+  previous = TRUE
 )
-
-enrollment_categories_prev <- enrollment_categories_prev %>%
-  fsubset(
-    !EnrollmentID %in% problematic_nonres_enrollmentIDs_prev &
-      EntryDate < ExitAdjust #exclude impossible enrollments. EntryDate == ExitAdjust is possible but not useful
-  )
-
-
-if(fnrow(enrollment_categories_prev) == 0) {
-  session$userData$enrollment_categories_prev <- data.table()
-  session$userData$passed_07_prev(0)
-  intentional_stop(session, message = "enrollment_categories_prev has no rows after removing problematic enrollments")
-}
-session$userData$passed_07_prev(1)
-
-# Set MoveInDateAdjust to no_end_date if NA. 
-# This will allow us to just use MoveInDateAdjust without also checking for NA
-# MoveInDateAdjust is used to determine if/when a person was Housed.
-enrollment_categories_prev <- enrollment_categories_prev %>%
-  ftransform(MoveInDateAdjust = MoveInDateAdjust)
-
-# This step does 2 things:
-#  1. Compute lh_date, first_lh_date. and last_lh_date
-#  2. Modify EntryDate and ExitAdjust to be these first and last LH dates. 
-#     (Only applicable to non-res projects with no LH PLS or no ExitDate, but with an LH CLS)
-# lh_date is the InformationDate (Non-Res) or DateProvided (ES-NbN)
-session$userData$lh_info_prev <- enrollment_categories_prev %>%
-  join(
-    lh_cls %>% frename(InformationDate = lh_date),
-    on="EnrollmentID", 
-    multiple =TRUE
-  ) %>%
-  join(
-    Services %>% 
-      fselect(EnrollmentID, lh_date_s = DateProvided) %>%
-      funique(), 
-    on="EnrollmentID", 
-    multiple =TRUE
-  ) %>%
-  fmutate(
-    lh_date = fcoalesce(lh_date, lh_date_s),
-    non_exit_lh_in_report = 
-      ((EntryDate + days_lh_valid) %between% list(startDatePrev, endDatePrev) & lh_prior_livingsituation) |
-      (lh_date + days_lh_valid) %between% list(startDatePrev, endDatePrev)
-  ) %>%
-  fsubset(
-    ((lh_date + days_lh_valid) >= (startDatePrev %m-% years(2)) & lh_date <= endDatePrev) | 
-      is.na(lh_date)
-  ) %>%
-  fgroup_by(EnrollmentID) %>%
-  fmutate(exit_is_only_lh = !any(non_exit_lh_in_report, na.rm=TRUE)) %>%
-  fungroup() %>%
-  fmutate(
-    first_lh_compare_date = pmin(
-      fifelse(MoveInDateAdjust <= startDatePrev, NA, ExitAdjust),
-      fifelse(
-        lh_at_entry,
-        EntryDate,
-        fifelse(lh_date < EntryDate, ExitAdjust, lh_date)
-      ),
-      na.rm=TRUE
-    ),
-    last_lh_compare_date = pmax(
-      pmin(lh_date + days_lh_valid, ExitAdjust), # Handle if lh_date + days_lh_valid goes beyond ExitDate.
-      fifelse(!exit_is_only_lh & !ProjectType %in% non_res_project_types, ExitDate, NA), # For non-res projects, we don't use ExitDate. LH_date + days_lh_valid is sufficient
-      fifelse(
-        lh_at_entry,
-        pmin(EntryDate + days_lh_valid, ExitAdjust),
-        NA
-      ),
-      na.rm=TRUE
-    )
-  ) %>%
-  fgroup_by(EnrollmentID) %>%
-  fmutate(
-    first_lh_date = fmin(first_lh_compare_date),
-    last_lh_date = fmax(last_lh_compare_date)
-  ) %>%
-  ftransform(
-    last_lh_date = fifelse(
-      ProjectType %in% c(lh_project_types_nonbn, ph_project_types),
-      fcoalesce(MoveInDateAdjust, ExitAdjust),
-      last_lh_date
-    )
-  ) %>%
-  fungroup() %>%
-  fselect(
-    PersonalID, 
-    EnrollmentID,
-    ProjectType, 
-    MoveInDateAdjust,
-    lh_prior_livingsituation, 
-    days_lh_valid,
-    lh_date,
-    first_lh_date,
-    last_lh_date,
-    EntryDate, ExitAdjust
-  )
-
-session$userData$enrollment_categories_prev <- enrollment_categories_prev %>%
-  join(
-    session$userData$lh_info_prev %>% fselect(EnrollmentID, first_lh_date, last_lh_date) %>% funique(),
-    on = "EnrollmentID"
-  ) %>%
-  fmutate(
-    # "Trimming" EntryDate and ExitAdjust for non-res and NbN projects
-    # This is because such projects SHOULD have an LH CLS when they enter, but don't always do this.
-    # So we set Entry and Exit to the first/last LH dates in these cases.
-    EntryDate_orig = EntryDate,
-    
-    ExitAdjust_orig = ExitAdjust,
-    
-    EntryDate = fifelse(
-      ProjectType %in% c(lh_project_types_nonbn, ph_project_types, out_project_type, es_nbn_project_type),
-      EntryDate,
-      first_lh_date
-    ),
-    ExitAdjust = fifelse(
-      ProjectType %in% nbn_non_res & ExitAdjust == no_end_date,
-      last_lh_date + days_lh_valid,
-      ExitAdjust
-    ),
-    adjusted_dates = EntryDate != EntryDate_orig | ExitAdjust != ExitAdjust_orig
-  ) %>%
-  fsubset(EntryDate < ExitAdjust) # After trimming, want to ensure that the new EntryDate < new ExitAdjust
