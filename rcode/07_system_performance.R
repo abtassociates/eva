@@ -481,7 +481,7 @@ session$userData$lh_info <- rowbind(
   lh_cls %>% 
     fselect(EnrollmentID, lh_date = InformationDate) |>
     funique(),
-  Services %>% 
+  session$userData$Services %>% 
     fselect(EnrollmentID, lh_date = DateProvided) %>%
     funique()
 ) %>%
