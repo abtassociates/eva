@@ -37,7 +37,7 @@
       ]
     },
     "syso_inflow_outflow_detail_ui_chart": {
-      "src": "[image data hash: 1afb5122e6b6e857d0e831c2aad5680a]",
+      "src": "[image data hash: 10253a7740d2ecf81022f5396126edfd]",
       "width": 1113,
       "height": 500,
       "alt": "A waterfall bar chart of the homeless system's inflow and \n      outflow during the report period. The detailed view of this chart \n      shows inflow as three subcategories: first-time homeless, returned from \n      permanent, and re-engaged from non-permanent and outflow as three \n      subcategories: exited non-permanent, exited permanent, and inactive.",
@@ -58,7 +58,7 @@
               "left": 0.3225,
               "right": 8.6275,
               "bottom": 0,
-              "top": 9450
+              "top": 9449
             },
             "mapping": {
               "y": null,
