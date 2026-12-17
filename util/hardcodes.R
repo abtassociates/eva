@@ -1,3 +1,4 @@
+brand <- brand.yml::read_brand_yml(here::here("_brand.yml"))
 
 suppression_msg <- "The chart cannot be displayed because there are fewer than 11 clients."
 no_data_msg <- "No data to show."
@@ -432,14 +433,18 @@ sessionVars <- c(
   "enrollment_categories",
   "client_categories",
   "lh_non_res",
-  "lh_nbn"
+  "lh_nbn",
+  "passed_07_curr",
+  "passed_07_prev"
 )
 
 reactive_session_vars <- c(
   "valid_file", 
   "initially_valid_import", 
   "file_structure_analysis_main", 
-  "dq_pdde_mirai_complete"
+  "dq_pdde_mirai_complete",
+  "passed_07_curr",
+  "passed_07_prev"
 )
 
 # environment depencies for DQ and PDDE mirai

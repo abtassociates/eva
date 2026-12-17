@@ -1,3 +1,6 @@
+get_brand_color <- function(color) {
+  brand.yml::brand_color_pluck(brand, color)
+}
 
 # Age ---------------------------------------------------------------------
 
@@ -251,8 +254,8 @@ importFile <- function(upload_filepath = NULL, csvFile, guess_max = 1000) {
     return(x)
   }), .SDcols = names(data)]
   
-  # handle dates - new data.table converts to IDate, but we want "Date" for FSA
-  settransformv(data, get_vars(data, \(x) inherits(x, "IDate"), return = "names"), as.Date)
+  # handle dates - new data.table stores IDate as integer, but we want double for FSA
+  settransformv(data, \(x) inherits(x, "IDate"), \(x) structure(as.double(x), class = "Date"))
   
   if(csvFile != "Export" & "DateDeleted" %in% colnames(data)){
     data <- data %>%
@@ -627,7 +630,11 @@ min_cols_selected_except <- function(df, list, exception, num_cols_selected) {
 
 
 summarize_df <- function(df) {
-  lapply(df, function(col) {summary(col)})
+  lapply(df, function(col) {
+    ## summary defaults were modified in R 4.6.0 to work differently than before
+    ## adding character.method = NULL should handle character columns consistently with R < 4.6.0
+    summary(col, character.method = NULL)
+  })
 }
 
 
@@ -959,8 +966,8 @@ release_worker_memory <- function() {
   }
 }
 
-# Format mirai traceback
-format_mirai_traceback <- function(err) {
+# Format traceback
+format_traceback <- function(err) {
   calls <- sys.calls()
   
   # 1. Find where the sourced script was executed
@@ -980,7 +987,7 @@ format_mirai_traceback <- function(err) {
   end_idx <- length(calls)
   for (i in seq(length(calls), start_idx)) {
     cl_str <- paste(deparse(calls[[i]][[1]]), collapse = " ")
-    if (grepl("format_mirai_traceback|\\.handleSimpleError|h\\(", cl_str)) {
+    if (grepl("format_traceback|\\.handleSimpleError|h\\(", cl_str)) {
       end_idx <- i - 1
     } else {
       break

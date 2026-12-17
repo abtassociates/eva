@@ -60,8 +60,8 @@ output$downloadPDDEReport <- downloadHandler(
     logMetadata(session, paste0("Downloaded PDDE Report",
                        if_else(isTruthy(input$in_demo_mode), " - DEMO MODE", "")))
     
-    exportTestValues(pdde_download_summary = summary_df)
-    exportTestValues(pdde_main = data_df)
+    exportTestValues(pdde_download_summary = summary_df,
+                     pdde_main = data_df)
   }
 )
 
@@ -248,18 +248,19 @@ dq_full <- reactive({
   
   if(!is.null(session$userData$long_stayers) &&
                      ('DaysSinceLastKnown' %in% names(session$userData$long_stayers))) {
+    lookup <- c(
+      es_nbn_project_type        = input$ESNbNLongStayers,
+      out_project_type           = input$OUTLongStayers,
+      sso_project_type           = input$ServicesOnlyLongStayers,
+      other_project_project_type = input$OtherLongStayers,
+      day_project_type           = input$DayShelterLongStayers,
+      ce_project_type            = input$CELongStayers
+    )
+    
     long_stayers_tc <- tryCatch(
       long_stayers <- session$userData$long_stayers %>%
         fmutate(
-          too_many_days = case_match(
-            ProjectType,
-            es_nbn_project_type ~ input$ESNbNLongStayers,
-            out_project_type ~ input$OUTLongStayers,
-            sso_project_type ~ input$ServicesOnlyLongStayers,
-            other_project_project_type ~ input$OtherLongStayers,
-            day_project_type ~ input$DayShelterLongStayers,
-            ce_project_type ~ input$CELongStayers
-          )
+          too_many_days = unname(lookup[ProjectType])
         ) %>% 
         fsubset(DaysSinceLastKnown > too_many_days) %>%
         fselect(c(vars_we_want, "Detail")), 
@@ -406,6 +407,21 @@ renderDQPlot <- function(level, Priority, byType, color) {
   })
   
   # RENDER THE PLOT (The Plot's Content)
+  alt_lookup <- c(
+    sysDQHighPriorityByIssue = "A bar chart of the top High Priority Errors in the system.",
+    sysDQHighPriorityByOrg   = "A bar chart of the top organizations with the most High Priority Errors in the system.",
+    sysDQErrorByIssue        = "A bar chart of the top General Errors in the system.",
+    sysDQErrorByOrg          = "A bar chart of the top organizations with the most General Errors in the system.",
+    sysDQWarningByIssue      = "A bar chart of the top Warnings in the system.",
+    sysDQWarningByOrg        = "A bar chart of the top organizations with the most Warnings in the system.",
+    orgDQHighPriorityByIssue = "A bar chart of the top High Priority Errors in the organization.",
+    orgDQHighPriorityProject = "A bar chart of the organization's projects with the most High Priority Errors.",
+    orgDQErrorByIssue        = "A bar chart of the top General Errors in the organization.",
+    orgDQErrorByProject      = "A bar chart of the organization's projects with the most General Errors.",
+    orgDQWarningByIssue      = "A bar count of the top Warnings in the organization.",
+    orgDQWarningByProject    = "A bar chart of the organization's projects with the most Warnings."
+  )
+  
   output[[plot_output_id]] <- renderPlot({
     issuePriorityDisplay <- if_else(Priority == "Warning", "warnings", "errors")
     
@@ -413,10 +429,7 @@ renderDQPlot <- function(level, Priority, byType, color) {
       need(
         !inherits(tryCatch(dq_full(), error = function(e){e}), "simpleError"),
         message = paste0("An error occurred in data quality calculations. This may be an issue in the code. Please reach out to Eva team via GitHub.")
-      )
-    )
-
-    validate(
+      ),
       need(
         fnrow(dq_full()) > 0,
         message = paste0("Great job! No ", issuePriorityDisplay, " to show.")
@@ -452,22 +465,8 @@ renderDQPlot <- function(level, Priority, byType, color) {
       ) +
       geom_text(aes(label =  format(countVar, big.mark = ",", scientific = FALSE, trim = TRUE)), hjust = -0.5, color = "black", size = sys_chart_text_font)
   },
-  alt = case_match(
-    plot_output_id,
-    "sysDQHighPriorityByIssue" ~ "A bar chart of the top High Priority Errors in the system.",
-    "sysDQHighPriorityByOrg" ~ "A bar chart of the top organizations with the most High Priority Errors in the system.",
-    "sysDQErrorByIssue" ~ "A bar chart of the top General Errors in the system.",
-    "sysDQErrorByOrg" ~ "A bar chart of the top organizations with the most General Errors in the system.",
-    "sysDQWarningByIssue" ~ "A bar chart of the top Warnings in the system.",
-    "sysDQWarningByOrg" ~ "A bar chart of the top organizations with the most Warnings in the system.",
-    "orgDQHighPriorityByIssue" ~ "A bar chart of the top High Priority Errors in the organization.",
-    "orgDQHighPriorityProject" ~ "A bar chart of the organization's projects with the most High Priority Errors.",
-    "orgDQErrorByIssue" ~ "A bar chart of the top General Errors in the organization.",
-    "orgDQErrorByProject" ~ "A bar chart of the organization's projects with the most General Errors.",
-    "orgDQWarningByIssue" ~ "A bar chart of the top Warnings in the organization.",
-    "orgDQWarningByProject" ~ "A bar chart of the organization's projects with the most Warnings.")
-  )
-}
+  alt = unname(alt_lookup[plot_output_id])
+)}
 
 
 # --- 3. ITERATE OVER THE CONFIGS TO CREATE ALL PLOTS ---
@@ -616,8 +615,8 @@ dqDownloadInfo <- reactive({
   logToConsole(session, "in dqDownloadInfo")
   req(session$userData$dq_pdde_mirai_complete() == 1)
 
-  exportTestValues(dq_main = dq_full() %>% nice_names())
-  exportTestValues(dq_overlaps = session$userData$overlap_details %>% nice_names())
+  exportTestValues(dq_main = dq_full() %>% nice_names(),
+                   dq_overlaps = session$userData$overlap_details %>% nice_names())
   
   # org-level data prep (filtering to selected org)
   orgDQData <- dq_full() %>%
@@ -711,8 +710,8 @@ get_dqDownloadInfo_export <- function(org_name, value = "org"){
     return(NULL)
   }
   
-  exportTestValues(dq_main = dq_full() %>% nice_names())
-  exportTestValues(dq_overlaps = session$userData$overlap_details %>% nice_names())
+  exportTestValues(dq_main = dq_full() %>% nice_names(),
+                   dq_overlaps = session$userData$overlap_details %>% nice_names())
   
   if(!is.null(dq_full())){
     orgDQData <- dq_full() %>%
@@ -1003,8 +1002,10 @@ output$dq_export_download_btn <- downloadHandler(
             dir.create(path_prefix)
           }
           proj_dash_filename <- date_stamped_filename(str_glue('{org_name_std} - Project Dashboard Report-'))
+          
           pd_org_export <- get_project_dashboard_download_info( 
-                                        orgList = i, dateRangeEnd = dq_export_date_range_end())
+                                        orgList = i, dateRangeEnd = dq_export_date_range_end(),
+                                        level = 'org')
           if(length(pd_org_export) > 1){
             write_xlsx(pd_org_export, path = file.path(tempdir(), str_glue(zip_prefix, proj_dash_filename)))
             zip_files <- c(zip_files, str_glue(zip_prefix, proj_dash_filename))
@@ -1049,7 +1050,7 @@ output$dq_export_download_btn <- downloadHandler(
         
         proj_dash_filename <- date_stamped_filename('System-level Project Dashboard Report-')
         if(fnrow(client_count_data_df()) > 0){
-          pd_sys_export <- get_project_dashboard_download_info(dateRangeEnd = dq_export_date_range_end())
+          pd_sys_export <- get_project_dashboard_download_info(dateRangeEnd = dq_export_date_range_end(), level='system')
           if(length(pd_sys_export) > 1){
             write_xlsx(pd_sys_export, path = file.path(path_prefix, proj_dash_filename))
             zip_files <- c(zip_files, str_glue(zip_prefix, proj_dash_filename))
