@@ -515,7 +515,8 @@ output$sys_comp_download_btn_ppt <- downloadHandler(
       startDate = session$userData$ReportStart, 
       endDate = session$userData$ReportEnd, 
       sourceID = session$userData$Export$SourceID,
-      in_demo_mode = input$in_demo_mode
+      in_demo_mode = input$in_demo_mode,
+      session = session
     )
   }
 )

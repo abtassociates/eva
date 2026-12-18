@@ -22,7 +22,7 @@ get_client_level_export <- function(type = 'syso'){
     )
 }
 
-populate_client_level_export <- function(type = 'syso', file){
+populate_client_level_export <- function(type = 'syso', file, session = session){
   
   detail_client_fields <- c(
     "PersonalID",

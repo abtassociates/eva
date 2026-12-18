@@ -229,10 +229,15 @@ get_enrollments_filtered <- function(
 }
 
 # A function that returns a reactive expression
-create_filtered_enrollments_reactive <- function(prefix, prev_yr = FALSE, filter_hh_type = TRUE) {
+create_filtered_enrollments_reactive <- function(prefix, prev_yr = FALSE, filter_hh_type = TRUE, session = session, input = input) {
   reactive({
+    if(prev_yr)
+      req(session$userData$passed_07_prev() == 1)
+    else
+      req(session$userData$passed_07_curr() == 1)
+
     enrollment_cats <- if (prev_yr) session$userData$enrollment_categories_prev else session$userData$enrollment_categories
-    
+
     get_enrollments_filtered(
       enrollment_cats      = enrollment_cats,
       client_cats          = session$userData$client_categories,

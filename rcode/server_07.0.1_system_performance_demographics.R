@@ -263,7 +263,8 @@ sys_comp_ppt_download <- function(file, type = 'syso') {
     startDate = session$userData$ReportStart, 
     endDate = session$userData$ReportEnd, 
     sourceID = session$userData$Export$SourceID,
-    in_demo_mode = input$in_demo_mode
+    in_demo_mode = input$in_demo_mode,
+    session = session
   )
 }
 

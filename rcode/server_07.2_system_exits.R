@@ -277,7 +277,7 @@ ignoreInit = TRUE)
 toggle_sys_components(prefix = 'syse', FALSE, init=TRUE) # initially hide them
 
 # Then, create your specific reactives:
-syse_enrollments_filtered <- create_filtered_enrollments_reactive("syse")
-syse_enrollments_filtered_prev <- create_filtered_enrollments_reactive("syse", prev_yr = TRUE, TRUE)
-syse_enrollments_filtered_no_hh <- create_filtered_enrollments_reactive("syse", filter_hh_type = FALSE)
+syse_enrollments_filtered <- create_filtered_enrollments_reactive("syse", session = session, input = input)
+syse_enrollments_filtered_prev <- create_filtered_enrollments_reactive("syse", prev_yr = TRUE, TRUE,session = session, input = input)
+syse_enrollments_filtered_no_hh <- create_filtered_enrollments_reactive("syse", filter_hh_type = FALSE,session = session, input = input)
 

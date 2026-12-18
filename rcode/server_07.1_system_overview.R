@@ -624,4 +624,4 @@ inflow_outflow_qc_checks <- function(inflows_and_outflows_clean) {
   
 }
 
-syso_enrollments_filtered <- create_filtered_enrollments_reactive("syso")
+syso_enrollments_filtered <- create_filtered_enrollments_reactive("syso", session = session, input = input)
