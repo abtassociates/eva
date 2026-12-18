@@ -487,6 +487,7 @@ mod_unsheltered_server <- function(id, global_vars) {
          pit_chart = gg_pit_chart,
          status_tabs = reactive(status_export_data()),
          status_chart = gg_status_chart,
+         demog_tabs = reactive(unsh_demog_out$demog_tabs()),
          demog_chart = unsh_demog_out$demog_chart,
          in_demo_mode = reactive(global_vars$in_demo_mode)
        )
@@ -621,7 +622,6 @@ unsh_ppt_download <- function(file, session = session, mod_outputs, suffix) {
   )
 }
 
-
 unsh_data_download <- function(file, session = session, mod_outputs, suffix) {
   # create a list of the 3 excel tabs and export
   tabs_to_use <- switch(
@@ -642,7 +642,8 @@ unsh_data_download <- function(file, session = session, mod_outputs, suffix) {
   "status" = list(
     "UnshelteredStatusMetadata" = mod_outputs$summary_items(),
     "UnshelteredStatusData" = tabs_to_use
-  )
+  ),
+  "demog" = tabs_to_use
   )
  
   write_xlsx(

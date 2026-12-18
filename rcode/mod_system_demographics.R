@@ -138,7 +138,8 @@ mod_system_demog_server <- function(id, type = 'overview', people_univ, display_
       }, ignoreNULL = FALSE)
     
       return(
-        list(demog_chart = gg_demog_chart)
+        list(demog_chart = gg_demog_chart,
+             demog_tabs = reactive(demog_export_df()))
       )
     }
   )

@@ -557,9 +557,9 @@ unsh_export_config <- list(
   list(suffix = "pit",    name = "Unsheltered PIT",                     gen = "unsh_ppt_download",          ext = ".pptx"),
   list(suffix = "pit",    name = "Unsheltered PIT",                     gen = "unsh_data_download",         ext = ".xlsx"),
   list(suffix = "status", name = "Unsheltered System Status",           gen = "unsh_ppt_download",       ext = ".pptx"),
-  list(suffix = "demog",    name = "Unsheltered Demographics",            gen = "unsh_ppt_download",        ext = ".pptx")#,
-  #list(suffix = "phd",    name = "Unsheltered Demographics",            gen = "unsh_demog_data_download",       ext = ".xlsx")
   list(suffix = "status", name = "Unsheltered System Status",           gen = "unsh_data_download",      ext = ".xlsx"),
+  list(suffix = "demog",    name = "Unsheltered Demographics",            gen = "unsh_ppt_download",        ext = ".pptx"),
+  list(suffix = "demog",    name = "Unsheltered Demographics",            gen = "unsh_data_download",       ext = ".xlsx")
 )
 
 SPECS_PREPPED_PATH <- here("public-resources", "eva_specs_prepped.rds")
