@@ -460,11 +460,11 @@ mod_unsheltered_server <- function(id, global_vars) {
       
      ## Demographics subtab outputs - using submodule -----
      unsh_demog_out <- mod_system_demog_server(id = 'demog', type = 'unsheltered',
-                                               people_univ = unsh_people_universe_demog,#reactive(unsh_people_universe_demog),
-                                               display_var = unsh_full_unit_of_analysis_display,#reactive(unsh_full_unit_of_analysis_display), 
+                                               people_univ = unsh_people_universe_demog,
+                                               display_var = unsh_full_unit_of_analysis_display,
                                                filter_vals, global_vars)
     
-    
+  
      # Toggle Age, Vet Status, and Race filters based on System OVerview subtab (i.e. hide for System Demographics/Composition)
      observeEvent(input$unsh_tabbox, {
         req(session$userData$valid_file() == 1)
@@ -590,7 +590,7 @@ build_dist_chart <- function(tree_unsh_data, filter_vals, level_of_detail, chart
 }
 
 unsh_ppt_download <- function(file, session = session, mod_outputs, suffix) {
-  logToConsole(session, "In unsh_dist_ppt_download")
+  logToConsole(session, "In unsh_ppt_download")
 
   slide_title <- switch(suffix,
                         "dist" = "Unsheltered Distribution",

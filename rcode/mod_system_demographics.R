@@ -77,15 +77,32 @@ mod_system_demog_server <- function(id, type = 'overview', people_univ, display_
         eval_chart_validity(counts = fnrow(people_univ()), min_count = 10, session = session)
       })
       
+      demog_plot_df <- reactive({
+        # 1. Run Data Preparation Pipeline
+        prep <- prepare_crosstab_data(people_univ(), input$demog_selections, filter_vals$methodology_type(), subtab = 'demog', prefix='unsh', session = session)
+        prep
+      })
+      
+      demog_total_count <- reactive({
+        sys_total_count_display(fnrow(demog_plot_df()$clean_df), display_var())
+      })
+      
+      demog_export_df <- reactive({
+        export_df <- get_sys_demog_exports(demog_plot_df()$plot_df, methodology_type = filter_vals$methodology_type(), selections = input$demog_selections)
+        
+        sys_heatmap_xl_prep(type = 'unsh', selections = input$demog_selections, export_df = export_df, selection_summary = demog_selection_info())
+      })
+      
       gg_demog_chart <- reactive({
         build_demog_plot(subtab='demog',
                          prefix='unsh',
+                         plot_df = demog_plot_df()$plot_df,
                          methodology_type = filter_vals$methodology_type(), 
                          selections = input$demog_selections, 
                          people_univ = people_univ(),
                          isExport = FALSE,
                          session = session, 
-                         display_var = display_var()
+                         total_count = demog_total_count()
         )
       })
       
@@ -127,15 +144,8 @@ mod_system_demog_server <- function(id, type = 'overview', people_univ, display_
   )
 }
 
-build_demog_plot <- function(subtab, prefix, methodology_type, selections, people_univ = NULL, 
-                           session = session, isExport = FALSE, display_var) {
-  # 1. Run Data Preparation Pipeline
-  prep <- prepare_crosstab_data(people_univ, selections, methodology_type, subtab = subtab, prefix=prefix, session = session)
-  
-  plot_df <- prep$plot_df
-  
-  # 2. Save unsuppressed df for downloads
-  #demog_comp_plot_df(plot_df)
+build_demog_plot <- function(subtab, prefix, plot_df, methodology_type, selections, people_univ = NULL, 
+                             session = session, isExport = FALSE, total_count = demog_total_count()) { 
   
   # 3. Calculate Method 1 Row/Col Totals (2D only)
   margin_totals <- NULL
@@ -163,7 +173,7 @@ build_demog_plot <- function(subtab, prefix, methodology_type, selections, peopl
     palette_type = "orange",
     methodology_type = methodology_type,
     margin_totals = margin_totals,
-    total_count_display = sys_total_count_display(nrow(prep$clean_df), display_var),
+    total_count_display = total_count,
     isExport = isExport
   )
 }
@@ -179,7 +189,7 @@ sys_demographics_selection_info <- function(type = 'overview', selection, people
   }
   
   if(type == 'overview'){
-    df <- data.frame(
+    df_out <- data.frame(
       Chart = c(
         Chart,
         "Total Served People"
@@ -187,11 +197,10 @@ sys_demographics_selection_info <- function(type = 'overview', selection, people
       Value = c(
         Value,
         fnrow(people_univ %>% remove_non_applicables(selection = selection))
-        #fnrow(syso_get_people_universe_filtered() %>% remove_non_applicables(selection = selection))
       )
     )
   } else if (type == 'exits'){
-    df <- data.frame(
+    df_out <- data.frame(
       Chart = c(
         Chart, 
         "Total People with System Exit",
@@ -199,13 +208,24 @@ sys_demographics_selection_info <- function(type = 'overview', selection, people
       ),
       Value = c(
         Value, 
-        fnrow(people_univ),#fnrow(all_filtered_syse_demog()),
+        fnrow(people_univ),
         fnrow(people_univ %>% fsubset(Destination %in% perm_livingsituation))
+      )
+    )
+  } else if(type == 'unsheltered'){
+    df_out <- data.frame(
+      Chart = c(
+        Chart,
+        "Total Unsheltered People"
+      ),
+      Value = c(
+        Value,
+        fnrow(people_univ %>% remove_non_applicables(selection = selection))
       )
     )
   }
   
-  return(df)
+  return(df_out)
 }
 
 ## clean
@@ -515,15 +535,91 @@ clean_comp_data <- function(data, methodology_type, selections) {
 }
 
 
-sys_heatmap_xl_export <- function(file, 
-                                  type = 'overview',
-                                  methodology_type,
-                                  selections,
-                                  plot_df,
-                                  in_demo_mode = input$in_demo_mode,
-                                  selection_summary = NULL
-){
+get_sys_demog_exports <- function(plot_df, selections, methodology_type){
+
+if(length(selections) > 1){
+    num_df <- plot_df %>%
+    pivot(
+      how = 'wider',
+      names = selections[1],
+      values = 'n',
+      fill = list(n = 0)
+    )
   
+  # Create x.y% version
+  pct_df <- num_df %>%
+    ftransformv(vars = num_vars(., return="names"),  FUN = function(x) {
+      (x / fsum(x) * 100) %>% 
+        replace_na(0) %>%
+        round(1) %>%
+        paste0("%")
+    })
+  
+  # create totals, but only for Method1
+  if(methodology_type == 1) { 
+    # create total row
+    total_num_row <- num_df %>%
+      summarise(!!selections[1] := "Total",
+                across(where(is.numeric), \(x) sum(x, na.rm = TRUE))) %>%
+      rename(!!selections[2] := !!selections[1])
+    
+    total_n <- sum(plot_df$n, na.rm = TRUE)
+    
+    total_pct_row <- total_num_row %>% 
+      mutate(
+        across(where(is.numeric), ~ (. / total_n * 100) %>%
+                 replace_na(0) %>%
+                 round(1) %>%
+                 paste0("%")))
+    
+    # Add Total Row and create a total column
+    num_df <- num_df %>%
+      rowbind(total_num_row) %>%
+      mutate(Total = rowSums(select(., where(is.numeric)), na.rm = TRUE))
+    
+    pct_df <- pct_df %>% 
+      rowbind(total_pct_row) %>%
+      fmutate(
+        Total =  paste0(
+          round(
+            replace_na(num_df$Total / total_n * 100, 0),
+            1
+          ),
+          "%"
+        )
+      )
+  }
+} 
+# single selection
+else {
+  num_df <- plot_df
+  
+  pct_df <- num_df %>%
+    fmutate(across(where(is.numeric), function(x) (x / sum(x, na.rm = TRUE) * 100) %>%
+                     round(1) %>%
+                     paste0("%")))  %>% 
+    frename("pct" = n)
+  
+  if(methodology_type == 1) { 
+    pct_df <- pct_df %>%
+      rowbind(
+        setNames(
+          data.frame("Total", "100%"), 
+          c(selections, "pct")
+        )
+      )
+    num_df <- num_df %>%
+      rowbind(summarise(., !!sym(selections) := "Total", n = sum(n, na.rm = TRUE)))
+  }
+}
+return(list(
+  num_df = num_df,
+  pct_df = pct_df
+))
+}
+
+sys_heatmap_xl_prep <- function(type='overview', selections, export_df, selection_summary){
+
   #selections <- input$syso_composition_selections
   v1 <- gsub("Races/Ethnicities", "Race", selections[1])
   v1 <- gsub("Veteran Status \\(Adult Only\\)", "Veteran Status", v1)
@@ -539,82 +635,10 @@ sys_heatmap_xl_export <- function(file,
     if (v1 %in% c("All Race", "Grouped Race")) {
       selections <- c(selections[2], selections[1])
     }
-    
-    num_df <- plot_df %>%
-      pivot(
-        how = 'wider',
-        names = selections[1],
-        values = 'n',
-        fill = list(n = 0)
-      )
-    
-    # Create x.y% version
-    pct_df <- num_df %>%
-      ftransformv(vars = num_vars(., return="names"),  FUN = function(x) {
-        (x / fsum(x) * 100) %>% 
-          replace_na(0) %>%
-          round(1) %>%
-          paste0("%")
-      })
-    
-    # create totals, but only for Method1
-    if(methodology_type == 1) { 
-      # create total row
-      total_num_row <- num_df %>%
-        summarise(!!selections[1] := "Total",
-                  across(where(is.numeric), \(x) sum(x, na.rm = TRUE))) %>%
-        rename(!!selections[2] := !!selections[1])
-      
-      total_n <- sum(plot_df$n, na.rm = TRUE)
-      
-      total_pct_row <- total_num_row %>% 
-        mutate(
-          across(where(is.numeric), ~ (. / total_n * 100) %>%
-                   replace_na(0) %>%
-                   round(1) %>%
-                   paste0("%")))
-      
-      # Add Total Row and create a total column
-      num_df <- num_df %>%
-        rowbind(total_num_row) %>%
-        mutate(Total = rowSums(select(., where(is.numeric)), na.rm = TRUE))
-      
-      pct_df <- pct_df %>% 
-        rowbind(total_pct_row) %>%
-        fmutate(
-          Total =  paste0(
-            round(
-              replace_na(num_df$Total / total_n * 100, 0),
-              1
-            ),
-            "%"
-          )
-        )
-    }
-  } 
-  # single selection
-  else {
-    num_df <- plot_df
-    
-    pct_df <- num_df %>%
-      fmutate(across(where(is.numeric), function(x) (x / sum(x, na.rm = TRUE) * 100) %>%
-                       round(1) %>%
-                       paste0("%")))  %>% 
-      frename("pct" = n)
-    
-    if(methodology_type == 1) { 
-      pct_df <- pct_df %>%
-        rowbind(
-          setNames(
-            data.frame("Total", "100%"), 
-            c(selections, "pct")
-          )
-        )
-      num_df <- num_df %>%
-        rowbind(summarise(., !!sym(selections) := "Total", n = sum(n, na.rm = TRUE)))
-    }
   }
-  
+  num_df <- export_df$num_df
+  pct_df <- export_df$pct_df
+
   if(type == 'overview'){
     if (length(selections) > 1) {
       num_tab_name <- glue("{v1} By {v2} #")
@@ -623,22 +647,14 @@ sys_heatmap_xl_export <- function(file,
       num_tab_name <- glue("{v1} #")
       pct_tab_name <- glue("{v1} %")
     }
-    
-    write_xlsx(
-      setNames(
-        list(syso_comp_selections_summary(), num_df, pct_df),
-        c("System Demographics Metadata", num_tab_name, pct_tab_name)
-      ),
-      path = file,
-      format_headers = FALSE,
-      col_names = TRUE
-    )
-    
+    sheet_dfs <- list(syso_comp_selections_summary(), num_df, pct_df)
+    sheet_names <- c("System Demographics Metadata", num_tab_name, pct_tab_name)
+
     exportTestValues(syso_comp_df = syso_get_people_universe_filtered(),
                      syso_comp_report_num_df = num_df,
                      syso_comp_report_pct_df = pct_df)
-    logMetadata(session, paste0("Downloaded System Overview Tabular Data: ", input$syso_tabbox,
-                                if_else(isTruthy(in_demo_mode), " - DEMO MODE", "")))
+    # logMetadata(session, paste0("Downloaded System Overview Tabular Data: ", input$syso_tabbox,
+    #                             if_else(isTruthy(in_demo_mode), " - DEMO MODE", "")))
   } else if(type == 'unsh'){
     if (length(selections) > 1) {
       num_tab_name <- glue("{v1} By {v2} #")
@@ -647,17 +663,8 @@ sys_heatmap_xl_export <- function(file,
       num_tab_name <- glue("{v1} #")
       pct_tab_name <- glue("{v1} %")
     }
-    browser()
-    write_xlsx(
-      setNames(
-        list(selection_summary(), num_df, pct_df),
-        c("Unsheltered Homelessness Metadata", num_tab_name, pct_tab_name)
-      ),
-      path = file,
-      format_headers = FALSE,
-      col_names = TRUE
-    )
-    
+    sheet_dfs <-  list(selection_summary, num_df, pct_df)
+    sheet_names <- c("Unsheltered Homelessness Metadata", num_tab_name, pct_tab_name)
     # exportTestValues(syso_comp_df = syso_get_people_universe_filtered(),
     #                  syso_comp_report_num_df = num_df,
     #                  syso_comp_report_pct_df = pct_df)
@@ -670,20 +677,15 @@ sys_heatmap_xl_export <- function(file,
     } else {
       tab_name <- glue(str_remove_all("{v1}CrossTab",' '))
     }
-    write_xlsx(
-      setNames(
-        list(sys_phd_selections_summary(), syse_phd_export()),
-        c("SystemExitDemographics Metadata", tab_name)
-      ),
-      path = file,
-      format_headers = FALSE,
-      col_names = TRUE
-    )
     
+    sheet_dfs <- list(sys_phd_selections_summary(), syse_phd_export())
+    sheet_names <- c("SystemExitDemographics Metadata", tab_name)
     exportTestValues(syse_phd_df = syse_phd_export())
     
     logMetadata(session, paste0("Downloaded System Exits Tabular Data: ", input$syse_tabbox,
                                 if_else(isTruthy(in_demo_mode), " - DEMO MODE", "")))
   }
-  
+
+  xl_data <- setNames(sheet_dfs, sheet_names)
+  return(xl_data)
 }
