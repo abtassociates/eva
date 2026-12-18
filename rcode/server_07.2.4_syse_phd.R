@@ -21,8 +21,8 @@ output$syse_phd_summary_selections <- renderUI({
 
 sys_phd_selections_summary <- function() {
   return(
-      rowbind(sys_demographics_selection_info(type = 'exits', selection = input$syse_phd_selections)) %>%
     sys_export_summary_initial_df(type = 'exits', session = session, input = input) %>%
+      rowbind(sys_demographics_selection_info(type = 'exits', selection = input$syse_phd_selections, people_univ = all_filtered_syse_demog())) %>%
       frename("System Exit Demographics" = Value)
   )
 }

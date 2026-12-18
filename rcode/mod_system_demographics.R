@@ -46,10 +46,9 @@ mod_system_demog_server <- function(id, type = 'overview', people_univ, display_
     id,
     function(input, output, session) {
 
-      demog_comp_plot_df <- reactiveVal()
-      
       demog_selection_info <- reactive({
-        sys_demographics_selection_info(type = type, selection = input$demog_selections)
+        req(type == 'unsheltered')
+        sys_demographics_selection_info(type = type, selection = input$demog_selections, people_univ = people_univ())
         
       })
       
@@ -58,14 +57,6 @@ mod_system_demog_server <- function(id, type = 'overview', people_univ, display_
           remove_non_applicables(selection = input$demog_selections) %>% 
           clean_comp_data(filter_vals$methodology_type(), input$demog_selections)
       })
-      
-      syso_comp_selections_summary <- function() {
-        return(
-          sys_export_summary_initial_df(type = 'overview') %>%
-            bind_rows(demog_selection_info()) %>%
-            rename("System Demographics" = Value)
-        )
-      }
       
       output$demog_filter_selections <-renderUI({ 
         req(session$userData$valid_file() == 1 )

@@ -1,7 +1,7 @@
 syso_comp_plot_df <- reactiveVal()
 
 syso_comp_selections_info <- reactive({
-  sys_demographics_selection_info(type ='overview',selection = input$syso_composition_selections)
+  sys_demographics_selection_info(type ='overview',selection = input$syso_composition_selections, people_univ = syso_get_people_universe_filtered()  )
   
 })
 
