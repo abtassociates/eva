@@ -458,7 +458,6 @@ remove_problematic_enrollments <- function(df) {
   )
 }
 
-
 get_all_lh_info <- function(enrollment_categories, startDate, endDate) {
   # This step does 2 things:
   #  1. Compute lh_date, first_lh_cls_date. and last_lh_date
@@ -626,6 +625,8 @@ session$userData$enrollment_categories <- process_enrollments(
   lh_info = session$userData$lh_info
 )
 
+# Force run/calculate period_specific_data reactive
+# Better to do it up-front than while charts are loading
 period_specific_data()
 
 
