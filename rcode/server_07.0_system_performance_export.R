@@ -357,15 +357,15 @@ register_sys_export_server <- function(id_prefix, input, output, session) {
       for (report in reports) {
         message(paste0("Running ", report$name, " where func = ", report$gen))
         local_path <- file.path(temp_dir, paste0(report$name, report$ext))
-        if(id_prefix == 'unsh')
+        if(id_prefix == 'unsh'){
           get(report$gen)(local_path, session = session, mod_outputs = unsh_mod_outputs, suffix=report$suffix)
-        else if(report$gen %in% c("populate_client_level_export", "sys_comp_ppt_download", "sys_comp_data_download"))
-          get(report$gen)(local_path, type = id_prefix) 
-        else
+        } else if(report$gen %in% c("populate_client_level_export", "sys_comp_ppt_download", "sys_comp_data_download")) {
+          get(report$gen)(local_path, type = id_prefix, session = session) 
+        } else {
           get(report$gen)(local_path) 
+        }
         file_paths <- c(file_paths, local_path)
       }
-      
       if (length(reports) == 1) {
         file.copy(file_paths[1], file)
       } else {
