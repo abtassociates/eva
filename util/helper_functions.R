@@ -1123,23 +1123,6 @@ get_active_spans <- function(all_filtered_by_period, all_filtered, lh_info_df = 
     ) %>%
     fmutate(active_start = pmax(ExitAdjust - 15, EntryDate, na.rm=TRUE))
   
-  lh_spans <- rbindlist(list(
-    lh_info_filtered,
-    entry_as_active,
-    exit_as_active
-  ), use.names=TRUE) %>%
-    funique() %>%
-    fsubset(active_start >= EntryDate) %>%
-    fmutate(
-      MoveInDateAdjust = fifelse(MoveInDateAdjust > ExitAdjust, NA, MoveInDateAdjust),
-      
-      active_end = fcase(
-        ProjectType %in% lh_project_types_nonbn, ExitAdjust,
-        ProjectType %in% ph_project_types, fcoalesce(MoveInDateAdjust, ExitAdjust),
-        default = pmin(active_start + days_lh_valid, ExitAdjust, na.rm=TRUE)
-      )
-    ) 
-  
   ph_housed_spans <- all_filtered %>%
     fsubset(
       ProjectType %in% ph_project_types & !is.na(MoveInDateAdjust),

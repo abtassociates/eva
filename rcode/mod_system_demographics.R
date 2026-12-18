@@ -261,6 +261,7 @@ get_selection_cats <- function(selection, methodology_type) {
 
 ## clean
 eval_chart_validity <- function(counts, min_count = 10, session = session) {
+  force(counts)
   # # 1. Check Master Data directly
   # AS 9/30/26: Is this needed or do we handle this in 07?
   master_df <- session$userData$enrollment_categories
