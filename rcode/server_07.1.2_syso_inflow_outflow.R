@@ -1199,7 +1199,7 @@ syso_inflow_outflow_data_download <- function(file) {
 
   write_xlsx(
     list(
-      "System Flow Metadata" = sys_export_summary_initial_df(type = 'overview') %>%
+      "System Flow Metadata" = sys_export_summary_initial_df(type = 'overview', session = session, input = input) %>%
         bind_rows(
           sys_export_filter_selections(type = 'overview'),
           syso_inflow_outflow_totals(),
@@ -1235,7 +1235,7 @@ syso_inflow_outflow_ppt_download  <- function(file) {
     file = file,
     type = 'overview',
     title_slide_title = "System Flow",
-    summary_items = sys_export_summary_initial_df(type = 'overview') %>%
+    summary_items = sys_export_summary_initial_df(type = 'overview', session = session, input = input) %>%
       filter(Chart != "Start Date" & Chart != "End Date") %>% 
       bind_rows(
         sys_export_filter_selections(type = 'overview'),

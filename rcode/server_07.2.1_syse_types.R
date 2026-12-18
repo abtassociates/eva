@@ -95,7 +95,7 @@ syse_types_data_download <- function(file) {
   logToConsole(session, "System Exits by Type data download")
   
   types_dl <- list(
-    "SystemExitsByType Metadata" = sys_export_summary_initial_df(type = 'exits') %>%
+    "SystemExitsByType Metadata" = sys_export_summary_initial_df(type = 'exits', session = session, input = input) %>%
       rowbind(
         sys_export_filter_selections(type = 'exits'),
         data.table(Chart = 'Total System Exits', Value = scales::label_comma()(fnrow(tree_exits_data())))              
@@ -123,7 +123,7 @@ syse_types_data_download <- function(file) {
 }
 
 summary_items <- reactive({
-  sys_export_summary_initial_df(type = 'exits') %>%
+  sys_export_summary_initial_df(type = 'exits', session = session, input = input) %>%
     fsubset(Chart != "Start Date" & Chart != "End Date") %>% 
     rowbind(
       sys_export_filter_selections(type = 'exits'),

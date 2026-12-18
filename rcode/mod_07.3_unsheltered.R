@@ -308,9 +308,8 @@ mod_unsheltered_server <- function(id, global_vars) {
       unsh_summary_items <- reactive({
         req(session$userData$valid_file() == 1 )
         #browser()
-        sys_export_summary_initial_df(type = 'unsh', tabbox = input$unsh_tabbox, filter_vals = filter_vals, 
-                                      global_vars = global_vars, session = session) %>% 
-          #fsubset(Chart != "Start Date" & Chart != "End Date")
+        sys_export_summary_initial_df(type = 'unsh', session = session, input = input,
+                                      filter_vals = filter_vals, global_vars = global_vars) %>% 
           rowbind(
             sys_export_filter_selections(type = 'unsheltered',filter_vals = filter_vals, session  =session),
             data.table(Chart="Total Unsheltered People",

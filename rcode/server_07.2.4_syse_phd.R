@@ -4,7 +4,7 @@ syse_phd_export <- reactiveVal()
 
 
 sys_phd_selections_info <- reactive({
-  sys_demographics_selection_info(type = 'exits', selection = input$syse_phd_selections)
+  sys_demographics_selection_info(type = 'exits', selection = input$syse_phd_selections, people_univ =  all_filtered_syse_demog() )
 })
 
 output$syse_phd_summary_selections <- renderUI({
@@ -21,8 +21,8 @@ output$syse_phd_summary_selections <- renderUI({
 
 sys_phd_selections_summary <- function() {
   return(
-    sys_export_summary_initial_df(type = 'exits') %>%
       rowbind(sys_demographics_selection_info(type = 'exits', selection = input$syse_phd_selections)) %>%
+    sys_export_summary_initial_df(type = 'exits', session = session, input = input) %>%
       frename("System Exit Demographics" = Value)
   )
 }

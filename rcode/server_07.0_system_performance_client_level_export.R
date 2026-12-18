@@ -189,7 +189,7 @@ populate_client_level_export <- function(type = 'syso', file){
   
   filter_selections <- rbind(
     export_date_info, # ExportStart, Exportend
-    sys_export_summary_initial_df(type = ifelse(type == "syso", "overview", "exits")), # ReportStart, ReportEnd, Methodology Type, Household Type, Level of Detail, Project Type Group
+    sys_export_summary_initial_df(type = ifelse(type == "syso", "overview", "exits"), session = session, input = input), # ReportStart, ReportEnd, Methodology Type, Household Type, Level of Detail, Project Type Group
     sys_export_filter_selections(type = ifelse(type == "syso", "overview", "exits")), # Age, Veteran Status, Race/Ethnicity
     tibble(
       Chart = ifelse(type == 'syso', "Total Served (Start + Inflow) People", "Total Exited People"),

@@ -41,7 +41,7 @@ apply_subpop_labels <- function(df, which_factors, labels) {
 }
 
 subpop_metadata_summary <- function() {
-  sys_export_summary_initial_df(type = 'exits') %>%
+  sys_export_summary_initial_df(type = 'exits', session = session, input = input) %>%
     rowbind(
       sys_export_filter_selections(type = 'exits_subpop'),
       data.table(

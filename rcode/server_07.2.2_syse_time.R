@@ -381,7 +381,7 @@ syse_time_data_download <- function(file) {
    logToConsole(session, "System Exits by Year data download")
    
    sheets <- list(
-     "SystemExitsByYear Metadata" = sys_export_summary_initial_df(type = 'exits_time') %>%
+     "SystemExitsByYear Metadata" = sys_export_summary_initial_df(type = 'exits_time', session = session, input = input) %>%
        rowbind(
          sys_export_filter_selections(type = 'exits')
        ) %>% 
@@ -417,7 +417,7 @@ syse_time_ppt_download <- function(file) {
     type = 'exits_comparison',
     title_slide_title = "System Exits by Year",
     summary_items = list(
-      "Summary" = sys_export_summary_initial_df(type = 'exits_time') %>%
+      "Summary" = sys_export_summary_initial_df(type = 'exits_time', session = session, input = input) %>%
         rowbind(
           sys_export_filter_selections(type = 'exits')
         ) %>% 

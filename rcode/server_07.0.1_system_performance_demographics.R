@@ -252,7 +252,7 @@ sys_comp_ppt_download <- function(file, type = 'syso') {
     file = file,
     type = type,
     title_slide_title = slide_title,
-    summary_items = sys_export_summary_initial_df(type = type) %>%
+    summary_items = sys_export_summary_initial_df(type = type, session = session, input = input) %>%
       fsubset(Chart != "Start Date" & Chart != "End Date") %>% 
       rowbind(selections_info),
     plots = setNames(

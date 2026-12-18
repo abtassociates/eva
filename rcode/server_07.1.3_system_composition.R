@@ -7,7 +7,7 @@ sys_comp_selections_info <- reactive({
 
 sys_comp_selections_summary <- function() {
   return(
-    sys_export_summary_initial_df(type = 'overview') %>%
+    sys_export_summary_initial_df(type = 'overview', session = session, input = input) %>%
       bind_rows(sys_comp_selections_info()) %>%
       rename("System Demographics" = Value)
   )
@@ -487,7 +487,7 @@ output$sys_comp_download_btn_ppt <- downloadHandler(
       file = file,
       type = 'overview',
       title_slide_title = "System Demographics",
-      summary_items = sys_export_summary_initial_df(type = 'overview') %>%
+      summary_items = sys_export_summary_initial_df(type = 'overview', session = session, input = input) %>%
         filter(Chart != "Start Date" & Chart != "End Date") %>% 
         bind_rows(sys_comp_selections_info()),
       plots = setNames(

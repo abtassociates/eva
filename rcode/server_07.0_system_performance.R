@@ -942,19 +942,17 @@ create_filtered_enrollments_reactive <- function(prefix, prev_yr = FALSE, filter
 }
 
 # Preparing exports --------------
-sys_export_summary_initial_df <- function(type = 'overview', tabbox,filter_vals=NULL, global_vars = NULL, session = session, input = input) {
+sys_export_summary_initial_df <- function(type = 'overview', session = session, input = input, filter_vals=NULL, global_vars = NULL) {
   
-  # tabbox <- switch(type,
-  #                  'overview' = input$syso_tabbox,
-  #                  'unsh' = input$unsh_tabbox,
-  #                   input$syse_tabbox
-  #                  )
+  tabbox <- switch(type,
+                   'overview' = input$syso_tabbox,
+                   'unsh' = input$unsh_tabbox,
+                   input$syse_tabbox
+                   )
   in_demo_mode <- ifelse(!is.null(global_vars), global_vars$in_demo_mode, input$in_demo_mode)
-  #browser()
   logMetadata(session, glue("Downloaded System {ttype} Tabular Data: {tabbox}{demotext}",
                             ttype=str_to_title(type),
                             demotext = if_else(isTruthy(in_demo_mode), " - DEMO MODE", "")))
-  #browser()
   if(type == 'exits_time'){
     
     df <- data.frame(
@@ -1005,7 +1003,7 @@ sys_export_summary_initial_df <- function(type = 'overview', tabbox,filter_vals=
     switch(type,
            'overview' = c(
              getNameByValue(sys_methodology_types, 
-                            ifelse(tabbox == '<h4>System Demographics',
+                            ifelse(tabbox == '<h4>System Demographics<h4>',
                                    ifelse('All Races/Ethnicities' %in% input$syso_composition_selections, '1',
                                           ifelse('Grouped Races/Ethnicities' %in% input$syso_composition_selections, '2', NA)),
                                    input$syso_methodology_type))

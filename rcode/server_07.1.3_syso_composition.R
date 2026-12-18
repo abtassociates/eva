@@ -72,7 +72,7 @@ syso_comp_plot <- function(methodology_type, selections, isExport = FALSE) {
 
 syso_comp_selections_summary <- function() {
   return(
-    sys_export_summary_initial_df(type = 'overview') %>%
+    sys_export_summary_initial_df(type = 'overview', session=session, input=input) %>%
       bind_rows(syso_comp_selections_info()) %>%
       rename("System Demographics" = Value)
   )
