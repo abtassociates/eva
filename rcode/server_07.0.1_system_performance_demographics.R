@@ -167,34 +167,51 @@ calc_margin_totals <- function(df, row_var, col_var, value_var = "n") {
   list(h_total = h_total, v_total = v_total)
 }
 
-sys_comp_data_download <- function(file, type = 'syso') {
+sys_comp_data_download <- function(file, type='syso', session = session) {
+  
+  subtab <- switch(type, 'syso'='comp', 'syse'='phd','unsh'='demog')
   logToConsole(session, paste0("In sys_comp_data_download, where type = ", type))
   
-  subtab <- ifelse(type == 'syso', 'comp', 'phd')
-  methodology_type <- ifelse(type == 'syso', input$syso_methodology_type, input$syse_methodology_type)
-  selections <- if(type == 'syso') input$syso_composition_selections else input$syse_phd_selections
+  plot_df <- switch(
+    type, 'syso' = syso_comp_plot_df(),
+    'syse' = syse_phd_plot_df(),
+    'unsh' = NULL)
   
-  plot_df <- if(type == "syso") syso_comp_plot_df() else syse_phd_plot_df()
   if(is.null(plot_df)) {
-    plot_df <- if(type == "syso")
-      syso_comp_plot(
-        methodology_type = methodology_type,
-        selections = selections,
-        isExport = FALSE
-      )
-    else
+    if(type == 'syso'){
+      plot_df <-
+        syso_comp_plot(
+          methodology_type = input$syso_methodology_type,
+          selections = input$syso_composition_selections,
+          isExport = FALSE
+        )
+    } else if (type == 'syse'){
       syse_phd_plot(
-        methodology_type = methodology_type,
-        selections = selections,
+        methodology_type = input$syse_methodology_type,
+        selections = input$syse_phd_selections,
         isExport = FALSE
       )
+      plot_df <- syse_phd_plot_df()
+    } else if (type == 'unsheltered'){
+      
+      plot_df <-  build_demog_plot(subtab='demog',
+                                   prefix='unsh',
+                                   methodology_type = filter_vals$methodology_type(), 
+                                   selections = input$demog_selections, 
+                                   people_univ = people_univ(),
+                                   isExport = FALSE,
+                                   session = session, 
+                                   display_var = display_var(),
+                                   demog_df_reactive = plot_df
+      )
+    }
   }
-  
+ 
   sys_heatmap_xl_export(
     file, 
-    type = ifelse(type == 'syso', "overview","exits"),
-    methodology_type = methodology_type,
-    selections = selections,
+    type = ifelse(type=='syso', 'overview','exits'),
+    methodology_type = if(type=='syso') {input$syso_methodology_type } else {input$syse_methodology_type},
+    selections =if(type=='syso'){input$syso_composition_selections} else { input$syse_phd_selections},
     plot_df = plot_df,
     in_demo_mode = input$in_demo_mode
   )
@@ -220,7 +237,8 @@ limit_checkbox_selections <- function(input_id, selected_values) {
   shinyjs::runjs(js_code)
 }
 
-sys_comp_ppt_download <- function(file, type = 'syso') {
+sys_comp_ppt_download <- function(file, type = 'syso', session = session) {
+  
   logToConsole(session, paste0("In sys_comp_ppt_download, where type = ", type))
   type <- ifelse(type == 'syso', 'overview', 'exits')
   

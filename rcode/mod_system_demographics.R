@@ -481,45 +481,6 @@ calc_margin_totals <- function(df, row_var, col_var, value_var = "n") {
   list(h_total = h_total, v_total = v_total)
 }
 
-sys_comp_data_download <- function(file, page='syso', plot_df, selections, methodology_type, global_vars) {
-  logToConsole(session, paste0("In sys_comp_data_download, where type = ", type))
-  
-  type <- switch(page, 'syso'='overview', 'syse'='exits','unsh'='unsheltered')
-  subtab <- switch(type, 'syso'='comp', 'syse'='phd','unsh'='demog')
- #methodology_type <- ifelse(type == 'syso', input$syso_methodology_type, input$syse_methodology_type)
-  #selections <- if(type == 'syso') input$syso_composition_selections else input$syse_phd_selections
-  
-  #plot_df <- if(type == "syso") syso_comp_plot_df() else syse_phd_plot_df()
-  if(is.null(plot_df)) {
-    if(type == 'syso'){
-      plot_df <-
-        syso_comp_plot(
-          methodology_type = methodology_type,
-          selections = selections,
-          isExport = FALSE
-        )
-    } else if (type == 'syse'){
-      syse_phd_plot(
-        methodology_type = methodology_type,
-        selections = selections,
-        isExport = FALSE
-      )
-    } else if (type == 'unsh'){
-      
-    }
-  }
-  
-  sys_heatmap_xl_export(
-    file, 
-    type = type,#ifelse(type == 'syso', "overview","exits"),
-    methodology_type = methodology_type,
-    selections = selections,
-    plot_df = plot_df,
-    summary_df = NULL,
-    export_df = NULL,
-    in_demo_mode = global_vars$in_demo_mode
-  )
-}
 
 ## clean
 limit_checkbox_selections <- function(input_id, selected_values) {
@@ -542,71 +503,6 @@ limit_checkbox_selections <- function(input_id, selected_values) {
   shinyjs::runjs(js_code)
 }
 
-sys_comp_ppt_download <- function(file, page = 'syso', selections, methodology_type, people_univ, selection_info, display_var, session = session) {
-  logToConsole(session, paste0("In sys_comp_ppt_download, where type = ", page))
-  type <- switch(page, 'syso'='overview', 'syse'='exits','unsh'='unsheltered')
-  
-  #selections <- if(type == 'overview') input$syso_composition_selections else input$syse_phd_selections
-  slide_title <- switch(type == 'overview', 
-                        "overview"="System Demographics", 
-                        "exits"="System Exits Permanent Housing (PH) Demographics",
-                        "unsheltered"="Unsheltered Homelessness Demographics")
-  plot_title <- paste0(
-    switch(type, 'overview' = "System Demographics: ", 
-           "exits"="System Exits PH Demographics: ", 
-           "unsheltered" = "Unsheltered Demographics: "),
-    selections[1],
-    ifelse(length(selections) == 1, "", paste0(" by ", selections[2]))
-  )
-  #selections_info <- if(type == 'overview') syso_comp_selections_info() else sys_phd_selections_info()
-  #methodology_type <- ifelse(type == 'overview', input$syso_methodology_type, input$syse_methodology_type)
-  
-  if (type == 'overview'){
-    active_plot <-  
-      syso_comp_plot(
-        subtab = 'syso',
-        methodology_type = methodology_type, 
-        selections = selections,
-        people_univ = people_univ,
-        isExport = TRUE,
-        session = session,
-        display_var = display_var
-      )
-  } else if(type == 'exits'){
-    active_plot <- syse_phd_plot(
-      methodology_type = methodology_type, 
-      selections = selections, 
-      isExport = TRUE
-    )
-  } else if (type == 'unsheltered'){
-    active_plot <- syso_comp_plot(subtab = 'unsh',
-      methodology_type = methodology_type, 
-      selections = selections, 
-      people_univ = people_univ,
-      isExport = TRUE,
-      session = session,
-      display_var = display_var
-    )
-  }
-  
-  sys_perf_ppt_export(
-    file = file,
-    type = type,
-    title_slide_title = slide_title,
-    summary_items = sys_export_summary_initial_df(type = type) %>%
-      fsubset(Chart != "Start Date" & Chart != "End Date") %>% 
-      rowbind(selection_info),
-    plots = setNames(
-      list(active_plot),
-      plot_title
-    ),
-    summary_font_size = 28,
-    startDate = session$userData$ReportStart, 
-    endDate = session$userData$ReportEnd, 
-    sourceID = session$userData$Export$SourceID,
-    in_demo_mode = input$in_demo_mode
-  )
-}
 
 ## clean
 clean_comp_data <- function(data, methodology_type, selections) {
