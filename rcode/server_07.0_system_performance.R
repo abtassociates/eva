@@ -659,11 +659,6 @@ sys_detailBox <- function(
   }
 }
 
-toggle_download_buttons <- function(prefix='sys', subtab = 'comp',plot_df) {
-  shinyjs::toggle(glue("{prefix}_{subtab}_download_btn"), condition = sum(plot_df$n > 10, na.rm = TRUE) > 0)
-  shinyjs::toggle(glue("{prefix}_{subtab}_download_btn_ppt"), condition = sum(plot_df$n > 10, na.rm = TRUE) > 0)
-}
-
 get_var_cols <- function(methodology_type, race_ethnicity_func = sys_race_ethnicity_cats) {
   return(
     list(

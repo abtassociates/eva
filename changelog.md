@@ -5,9 +5,8 @@
 ### Bug Fixes
  - Ensure System Performance is hidden in cases where it is not useful (e.g. only HP enrollments or no Continuum records) 
  - Fix display of try-catch popup title in some cases
-
-### Bug Fixes
  - Add missing inflow and outflow statuses in the Month-by-Month Export. (Issue <a href='https://github.com/abtassociates/eva/issues/1098' target ='_blank'>#1098</a>)
+ - Moving Services.RecordType subset later, so that the Dependent Field Data Collection checks can operate on *all* Services records.
 
 ### New Features
  - New comprehensive System Performance export interface.
