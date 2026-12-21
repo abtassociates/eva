@@ -1,43 +1,56 @@
 
 Sys.setenv(TZ = "America/New_York")
 
-library(tidyverse) # loads ggplot2, dplyr, tidyr, readr, purrr, tibble, stringr, forcats, lubridate
-library(shiny)
-library(bslib)
-library(bsicons)
-library(shinyWidgets)
-library(scales)
-library(DT)
-library(readxl)
-library(writexl)
-library(glue)
-library(shinyjs)
-library(shinydisconnect)
-library(here)
-library(shinycssloaders)
-library(dtplyr)
-library(data.table)
-library(ggalluvial)
-library(officer)
-library(mirai)
-library(plotly)
-library(collapse)
-library(flextable)
-library(promises)
-#library(fillpattern) # used for pattern fills in sys overview charts
-library(ggnewscale) # used for applying pattern fills to sankey charts
-library(brandr) # used for extracting style info from brand.yml file
+# Tidyverse packages
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(readr)
+library(purrr)
+library(tibble)
+library(stringr)
+library(forcats)
+library(lubridate)
+library(rlang)     # For sym(), syms(), parse_expr()
 
-options(shiny.maxRequestSize = 232783872) # was 190MB, is now 222 MB, aka 222*1024^2=210763776
+library(shiny)
+library(bslib) # bslib: bootstrap UI and theming
+library(bsicons) # bsicons: bootstrap icons for tabs
+library(shinyWidgets) # shinyWidgets: for System filters (i.e. pickerInputs)
+library(scales) # scales: rendering percent labels in ggplot2
+library(DT) # DT: interactive data tables
+library(writexl) # writexl: for XLSX downloads
+library(glue) # glue: string interpolation for cleaner dynamic strings
+library(shinyjs) # shinyjs: javascript functionality
+library(shinydisconnect)  # shinydisconnect: show message when session crashes
+library(here) # here: specify directories relatively
+library(shinycssloaders) # shinycssloaders: show loading animation while chart/table loads
+library(data.table) # data.table: performance
+library(ggalluvial) # ggalluvial: for System Status Sankey chart
+library(treemapify) # treemapify: for System Exit Types chart
+library(officer) # officer: construct PPTs for download
+library(mirai) # mirai: asynch/parallel processing for performance
+library(collapse) # collapse: performance
+library(flextable) # flextable: tables in PPT. (DT does not work well with PPT)
+library(promises) # promises: asynch/parallel processing for performance
+library(ggarchery) # ggarchery: arrows for System Exit Comparison dotplots
+library(ggnewscale) # used for applying pattern fills to sankey charts
+library(brand.yml) # used for extracting style info from brand.yml file
+
+options(shiny.maxRequestSize = 250 * 1024^2) # was 190MB, is now 222 MB, aka 222*1024^2=210763776
 options(shiny.fullstacktrace = TRUE)
 options(shiny.stacktraceon = TRUE)
-options(BRANDR_BRAND_YML = here::here("_brand.yml"))
-set_collapse(na.rm = TRUE, verbose = FALSE, sort = FALSE)
 
-source(here("hardcodes.R")) # hard-coded variables and data frames
-source(here("helper_functions.R")) # functions used throughout the app
-source(here('tab_instructions.R')) # static HTML text elements
-source(here("eva_chart_colors.R"))
+set_collapse(na.rm = TRUE, verbose = FALSE, sort = FALSE, mask = "%in%") #masking %in% replaces it with the faster `fmatch`
+
+# source files in /util that end with .R or .r
+# except for Construct FSA Specs, since that relies on an external xlsx file 
+utils_to_load <- dir("./util")[grepl(".R$|.r$", dir("./util"))]
+utils_to_load <- setdiff(utils_to_load, "construct_specs_data.R")
+load_first <- c("hardcodes.R", "helper_functions.R")
+utils_to_load <- c(load_first, utils_to_load[utils_to_load %!iin% load_first])
+
+for(f in utils_to_load) { source(here("util", f)) }
 
 if(dir.exists(METADATA_PATH)) {
   capture.output("All good", file = stderr())
@@ -48,10 +61,19 @@ if(dir.exists(METADATA_PATH)) {
 # Asynchronous processing, using mirai, of DQ and PDDE to save time------
 # for a single user and multiple users
 # Create DQ and PDDE script environment
-daemons(1, output = TRUE)
+mirai::daemons(1, output = TRUE)
 mirai::everywhere({
+  library(dplyr)
+  library(tidyr)
+  library(readr)
+  library(purrr)
+  library(tibble)
+  library(stringr)
+  library(forcats)
+  library(lubridate)
+  library(rlang)     # For sym(), syms(), parse_expr()
+  
   library(data.table)
-  library(tidyverse)
   library(collapse)
   library(here)
   
@@ -59,8 +81,13 @@ mirai::everywhere({
   options(shiny.fullstacktrace = TRUE)
   options(shiny.stacktraceon = TRUE)
   
-  source(here("hardcodes.R"))
-  source(here("helper_functions.R"))
+  # source non-ui R files in /util 
+  source(here("util","hardcodes.R"))
+  source(here("util","helper_functions.R"))
+  source(here("util","machine_readable_specs_helpers.R"))
+  
+  load_specs()
+  
   set_collapse(na.rm = TRUE, verbose = FALSE) # suppress join printouts
 })
 onStop(function() daemons(0))
@@ -80,3 +107,5 @@ bslib_eva_theme <- bs_theme(
   "modal-content-bg" = "white",
   font_scale = 0.875 # units are rem, 1rem = 16px
 )
+
+load_specs()

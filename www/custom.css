@@ -1,34 +1,4 @@
 
-/** DEMO MODE **/
-#demo_banner {
-  text-align:center;
-  background-color: var(--bs-warning); /* Orange background */
-  color: black;
-  margin-top:-1px;
-  /* may need to adjust for larger screens */
-  margin-left:-12px;
-  margin-right:-12px;
-}
-
-/*Shifting demo switch all the way to the right*/
-#demo_wrapper .shiny-input-container {
-  display: inline;
-}
-#demo_wrapper .bslib-input-switch{
-  display: flex;
-  align-items: center;
-  gap: 10px; /* Adjust spacing between switch and label */
-}
-
-#in_demo_mode {
-  border-color: white;
-  font-size: 1.8em;
-  margin: 0;
-}
-
-#in_demo_mode:checked {
-  background-color: var(--bs-warning);
-}
 
 .accordion .accordion-heading { 
   font-size: 24px;
@@ -102,7 +72,7 @@
 }
 
 /* move syso download buttons to the right*/
-.syso_download_tab {
+.sys_download_tab {
   margin-left: auto;
 }
 
@@ -113,8 +83,7 @@
 
 /* make sure download buttons don't span full width*/
 .download-btn-container {
-  display: block;
-}
+  display: block;}
 
 /* Make card headers look like Accordion headers*/
 .bslib-card .card-header {
@@ -122,129 +91,25 @@
   font-size: 1rem;
 }
 
-/*otherwise, we get a 2nd scrollbar on sys overview page*/
-#sys_comp_summary_ui_chart {
-  height:100% !important; 
-}
-
-/* vertical bar and spacing of sys demographic selections, 
-to group All + Grouped Race selections*/
-#system_composition_selections label.checkbox-inline {
-  padding-right: 10px;
-}
-
-#system_composition_selections label.checkbox-inline:nth-child(1),
-#system_composition_selections label.checkbox-inline:nth-child(3) {
-  border-right: 1px solid lightgray;
-}
-
-/*center Sys Comp/Demographics chart*/
-#sys_comp_summary_ui_chart {
-  display: flex;
-}
-
-#sys_comp_summary_ui_chart > img {
-  margin: 0 auto;
-}
-
-#dateRangeCount > div, #dateRangeCount > div > span > span {
-  height: 3rem;
-}
-
-#timeliness_metric {
-  height: 3rem;
-  max-width:220px;
-}
-
-#timeliness_metric-label {
-  min-width: 220px;
-}
-
-/* MbM*/
-/*reduce horizontal padding to better align datatable with chart*/
-#sys_inflow_outflow_monthly_table  table.dataTable tbody td {
-  padding: 8px 5px;
-}
-
-/* Inflow cell in MbM DT table */
-#sys_inflow_outflow_monthly_table > div > table > tbody > tr:nth-child(2) > td:nth-child(1) {
-    font-weight: bold;
-    background-color: #CCC7C4;
-    border: 2px solid black;
-    background-image: linear-gradient(black 1px, transparent 1px), linear-gradient(to right, black 1px, transparent 1px);
-    background-size: 10px 10px;
-}
-
-/* Outflow cell in MbM DT table */
-#sys_inflow_outflow_monthly_table > div > table > tbody > tr:nth-child(3) > td:nth-child(1) {
-  font-weight: bold;
-  background-color: #CCC7C4;
-  border: 2px solid black;
-  background-image: repeating-linear-gradient(45deg, black 0, black 1px, transparent 0, transparent 50%);
-  background-size: 10px 10px;
-}
-
-/* div within Inflow cell in MbM DT table */
-#sys_inflow_outflow_monthly_table > div > table > tbody > tr:nth-child(2) > td:nth-child(1) > div {
-  background-color: #CCC7C4;
-  color: black;
-  display: inline;
-  font-weight: bold;
-  border-color: black;
-}
-
-/* div within Outflow cell in MbM DT table */
-#sys_inflow_outflow_monthly_table > div > table > tbody > tr:nth-child(3) > td:nth-child(1) > div {
-  background-color: #CCC7C4;
-  color: black;
-  display: inline;
-  font-weight: bold;
-}
-
-/* || CHART INFORMATION TABLES */
-.sys_info_table {
-  border: 1px solid black;
-  border-collapse: collapse;
-  border-spacing: 0;
-}
-
-.sys_info_table th, 
-.sys_info_table td {
-  border: 1px solid black;
-  padding: 15px;
-}
-
-.sys_info_table th {
-  text-align: left;
-}
-
-.sys_info_table td {
-  vertical-align: top;
-}
-
-#modal_demo_tour .modal-body {
-  padding-bottom: 0.5rem;
-}
-
-#modal_demo_tour .modal-footer {
- padding: 0.5rem;
-}
-
-.treejs .treejs-node__checked > .treejs-checkbox:before {
-  background-color: #16697A !important;
-  border-color: #16697A !important;
-}
-
-.treejs .treejs-node__halfchecked > .treejs-checkbox:before {
-  background-color: #16697A !important;
-  border-color: #16697A !important;
-}
-
+/***********
+SESSION TIMEOUT
+************/
 /*Hide "Eva has crashed..." pop-up when timeout occurs*/
 body.idle-timeout-occurred #ss-connect-dialog {
   display: none !important;
 }
 
-#notice {
-  border: 3px solid #FCB248;
+#timeout-overlay {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.75);
+  color:white;
+  font-size:20px;
+  align-items:center;
+  justify-content:center;
+  z-index:99999;
+  text-align:center;
+  padding:20px;
 }
