@@ -48,6 +48,9 @@ set_collapse(na.rm = TRUE, verbose = FALSE, sort = FALSE, mask = "%in%") #maskin
 # except for Construct FSA Specs, since that relies on an external xlsx file 
 utils_to_load <- dir("./util")[grepl(".R$|.r$", dir("./util"))]
 utils_to_load <- setdiff(utils_to_load, "construct_specs_data.R")
+load_first <- c("hardcodes.R", "helper_functions.R")
+utils_to_load <- c(load_first, utils_to_load[utils_to_load %!iin% load_first])
+
 for(f in utils_to_load) { source(here("util", f)) }
 
 if(dir.exists(METADATA_PATH)) {
