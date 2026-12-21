@@ -28,14 +28,12 @@ mod_system_demog_ui <- function(id, title_prefix, instructions) {
           ),
           width = 12
         ),
-        # uiOutput(outputId = glue("demog_filter_selections")) %>%
-        #   withSpinner(),
         plotOutput(outputId = ns('demog_chart')) %>% withSpinner()
       ),
       nav_panel(
         title = headerSubTab("Information"),
         br(),
-        instructions#tab_unsh_demog_subtabs_information
+        instructions
       )
     )
   )
@@ -103,8 +101,6 @@ mod_system_demog_server <- function(id, type = 'overview', people_univ, display_
                          isExport = FALSE,
                          session = session, 
                          total_count = demog_total_count()
-                         #display_var = display_var(),
-                         #demog_df_reactive = demog_plot_df
         )
       })
       
@@ -147,8 +143,6 @@ mod_system_demog_server <- function(id, type = 'overview', people_univ, display_
   )
 }
 
-# build_demog_plot <- function(subtab, prefix, methodology_type, selections, people_univ = NULL, 
-#                            session = session, isExport = FALSE, display_var, demog_df_reactive) {
 build_demog_plot <- function(subtab, prefix, plot_df, methodology_type, selections, people_univ = NULL, 
                              session = session, isExport = FALSE, total_count = demog_total_count()) { 
   
@@ -475,60 +469,6 @@ calc_margin_totals <- function(df, row_var, col_var, value_var = "n") {
   list(h_total = h_total, v_total = v_total)
 }
 
-#sys_comp_data_download <- function(file, page='syso', session = session, plot_df, selections, methodology_type, global_vars, selection_summary = NULL) {
-# sys_comp_data_download <- function(file, type='syso', session = session) {
-#     
-#  # type <- switch(page, 'syso'='overview', 'syse'='exits','unsh'='unsheltered')
-#   subtab <- switch(type, 'syso'='comp', 'syse'='phd','unsh'='demog')
-#   logToConsole(session, paste0("In sys_comp_data_download, where type = ", type))
-#   browser()
-#   plot_df <- switch(
-#     type, 'syso' = syso_comp_plot_df(),
-#           'syse' = syse_phd_plot_df(),
-#           'unsh' = NULL)
-#   
-#   if(is.null(plot_df)) {
-#     if(type == 'syso'){
-#       plot_df <-
-#         syso_comp_plot(
-#           methodology_type = methodology_type,
-#           selections = selections,
-#           isExport = FALSE
-#         )
-#     } else if (type == 'syse'){
-#       plot_df <-syse_phd_plot(
-#         methodology_type = methodology_type,
-#         selections = selections,
-#         isExport = FALSE
-#       )
-#     } else if (type == 'unsheltered'){
-#       #browser()
-#       plot_df <-  build_demog_plot(subtab='demog',
-#                                    prefix='unsh',
-#                                    methodology_type = filter_vals$methodology_type(), 
-#                                    selections = input$demog_selections, 
-#                                    people_univ = people_univ(),
-#                                    isExport = FALSE,
-#                                    session = session, 
-#                                    display_var = display_var(),
-#                                    demog_df_reactive = plot_df
-#       )
-#     }
-#   }
-#   
-#   sys_heatmap_xl_export(
-#     file, 
-#     type = type,
-#     methodology_type = methodology_type,
-#     selections = selections,
-#     plot_df = plot_df,
-#     #summary_df = NULL,
-#     #export_df = NULL,
-#     in_demo_mode = global_vars$in_demo_mode#,
-#     #selection_summary = selection_summary
-#   )
-# }
-
 ## clean
 limit_checkbox_selections <- function(input_id, selected_values) {
   num_selected <- length(selected_values)
@@ -550,72 +490,6 @@ limit_checkbox_selections <- function(input_id, selected_values) {
   shinyjs::runjs(js_code)
 }
 
-# sys_comp_ppt_download <- function(file, page = 'syso', session = session, selections, methodology_type, people_univ, selection_info, display_var) {
-#   logToConsole(session, paste0("In sys_comp_ppt_download, where type = ", page))
-#   type <- switch(page, 'syso'='overview', 'syse'='exits','unsh'='unsheltered')
-#   
-#   #selections <- if(type == 'overview') input$syso_composition_selections else input$syse_phd_selections
-#   slide_title <- switch(type == 'overview', 
-#                         "overview"="System Demographics", 
-#                         "exits"="System Exits Permanent Housing (PH) Demographics",
-#                         "unsheltered"="Unsheltered Homelessness Demographics")
-#   plot_title <- paste0(
-#     switch(type, 'overview' = "System Demographics: ", 
-#            "exits"="System Exits PH Demographics: ", 
-#            "unsheltered" = "Unsheltered Demographics: "),
-#     selections[1],
-#     ifelse(length(selections) == 1, "", paste0(" by ", selections[2]))
-#   )
-#   #selections_info <- if(type == 'overview') syso_comp_selections_info() else sys_phd_selections_info()
-#   #methodology_type <- ifelse(type == 'overview', input$syso_methodology_type, input$syse_methodology_type)
-#   
-#   if (type == 'overview'){
-#     active_plot <-  
-#       syso_comp_plot(
-#         subtab = 'syso',
-#         methodology_type = methodology_type, 
-#         selections = selections,
-#         people_univ = people_univ,
-#         isExport = TRUE,
-#         session = session,
-#         display_var = display_var
-#       )
-#   } else if(type == 'exits'){
-#     active_plot <- syse_phd_plot(
-#       methodology_type = methodology_type, 
-#       selections = selections, 
-#       isExport = TRUE
-#     )
-#   } else if (type == 'unsheltered'){
-#     active_plot <- syso_comp_plot(subtab = 'unsh',
-#       methodology_type = methodology_type, 
-#       selections = selections, 
-#       people_univ = people_univ,
-#       isExport = TRUE,
-#       session = session,
-#       display_var = display_var
-#     )
-#   }
-#   
-#   sys_perf_ppt_export(
-#     file = file,
-#     type = type,
-#     title_slide_title = slide_title,
-#     summary_items = sys_export_summary_initial_df(type = type) %>%
-#       fsubset(Chart != "Start Date" & Chart != "End Date") %>% 
-#       rowbind(selection_info),
-#     plots = setNames(
-#       list(active_plot),
-#       plot_title
-#     ),
-#     summary_font_size = 28,
-#     startDate = session$userData$ReportStart, 
-#     endDate = session$userData$ReportEnd, 
-#     sourceID = session$userData$Export$SourceID,
-#     in_demo_mode = input$in_demo_mode
-#   )
-# }
-
 ## clean
 clean_comp_data <- function(data, methodology_type, selections) {
   var_cols <- get_var_cols(methodology_type)
@@ -629,7 +503,7 @@ clean_comp_data <- function(data, methodology_type, selections) {
 
 get_sys_demog_exports <- function(plot_df, selections, methodology_type){
 
-if(length(selections) > 1){
+  if(length(selections) > 1){
     num_df <- plot_df %>%
     pivot(
       how = 'wider',
@@ -683,45 +557,35 @@ if(length(selections) > 1){
   }
 } 
 # single selection
-else {
-  num_df <- plot_df
+  else {
+    num_df <- plot_df
   
-  pct_df <- num_df %>%
-    fmutate(across(where(is.numeric), function(x) (x / sum(x, na.rm = TRUE) * 100) %>%
-                     round(1) %>%
-                     paste0("%")))  %>% 
-    frename("pct" = n)
-  
-  if(methodology_type == 1) { 
-    pct_df <- pct_df %>%
-      rowbind(
-        setNames(
-          data.frame("Total", "100%"), 
-          c(selections, "pct")
+    pct_df <- num_df %>%
+      fmutate(across(where(is.numeric), function(x) (x / sum(x, na.rm = TRUE) * 100) %>%
+                       round(1) %>%
+                       paste0("%")))  %>% 
+      frename("pct" = n)
+    
+    if(methodology_type == 1) { 
+      pct_df <- pct_df %>%
+        rowbind(
+          setNames(
+            data.frame("Total", "100%"), 
+            c(selections, "pct")
+          )
         )
-      )
-    num_df <- num_df %>%
-      rowbind(summarise(., !!sym(selections) := "Total", n = sum(n, na.rm = TRUE)))
+      num_df <- num_df %>%
+        rowbind(summarise(., !!sym(selections) := "Total", n = sum(n, na.rm = TRUE)))
+    }
   }
-}
-return(list(
-  num_df = num_df,
-  pct_df = pct_df
-))
+  return(list(
+    num_df = num_df,
+    pct_df = pct_df
+  ))
 }
 
 sys_heatmap_xl_prep <- function(type='overview', selections, export_df, selection_summary){
 
-# sys_heatmap_xl_export <- function(file, 
-#                                   type = 'overview',
-#                                   methodology_type,
-#                                   selections,
-#                                   plot_df,
-#                                   in_demo_mode = input$in_demo_mode,
-#                                   selection_summary = NULL
-# ){
-
-  #selections <- input$syso_composition_selections
   v1 <- gsub("Races/Ethnicities", "Race", selections[1])
   v1 <- gsub("Veteran Status \\(Adult Only\\)", "Veteran Status", v1)
 
@@ -737,7 +601,7 @@ sys_heatmap_xl_prep <- function(type='overview', selections, export_df, selectio
       selections <- c(selections[2], selections[1])
     }
   }
-  #df_list <- get_sys_demog_exports(plot_df, selections, methodology_type)
+  
   num_df <- export_df$num_df
   pct_df <- export_df$pct_df
 
@@ -751,15 +615,6 @@ sys_heatmap_xl_prep <- function(type='overview', selections, export_df, selectio
     }
     sheet_dfs <- list(syso_comp_selections_summary(), num_df, pct_df)
     sheet_names <- c("System Demographics Metadata", num_tab_name, pct_tab_name)
-    # write_xlsx(
-    #   setNames(
-    #     list(syso_comp_selections_summary(), num_df, pct_df),
-    #     c("System Demographics Metadata", num_tab_name, pct_tab_name)
-    #   ),
-    #   path = file,
-    #   format_headers = FALSE,
-    #   col_names = TRUE
-    # )
 
     exportTestValues(syso_comp_df = syso_get_people_universe_filtered(),
                      syso_comp_report_num_df = num_df,
@@ -777,15 +632,6 @@ sys_heatmap_xl_prep <- function(type='overview', selections, export_df, selectio
     #browser()
     sheet_dfs <-  list(selection_summary, num_df, pct_df)
     sheet_names <- c("Unsheltered Homelessness Metadata", num_tab_name, pct_tab_name)
-    # write_xlsx(
-    #   setNames(
-    #     list(selection_summary(), num_df, pct_df),
-    #     c("Unsheltered Homelessness Metadata", num_tab_name, pct_tab_name)
-    #   ),
-    #   path = file,
-    #   format_headers = FALSE,
-    #   col_names = TRUE
-    # )
 
     # exportTestValues(syso_comp_df = syso_get_people_universe_filtered(),
     #                  syso_comp_report_num_df = num_df,
@@ -802,15 +648,6 @@ sys_heatmap_xl_prep <- function(type='overview', selections, export_df, selectio
     
     sheet_dfs <- list(sys_phd_selections_summary(), syse_phd_export())
     sheet_names <- c("SystemExitDemographics Metadata", tab_name)
-    # write_xlsx(
-    #   setNames(
-    #     list(sys_phd_selections_summary(), syse_phd_export()),
-    #     c("SystemExitDemographics Metadata", tab_name)
-    #   ),
-    #   path = file,
-    #   format_headers = FALSE,
-    #   col_names = TRUE
-    # )
 
     exportTestValues(syse_phd_df = syse_phd_export())
 

@@ -286,7 +286,6 @@ mod_unsheltered_server <- function(id, global_vars) {
       
       gg_dist_chart <- reactive({
         
-        #browser()
         build_dist_chart(unsh_dist_data(), filter_vals = filter_vals, level_of_detail = unsh_level_of_detail_text(),
                          chart_colors = unsh_colors)
       })
@@ -414,7 +413,7 @@ mod_unsheltered_server <- function(id, global_vars) {
         pit_dt_df <- unsh_pit_counts() %>% 
           pivot_wider(id_cols='homeless_type',names_from='period', values_from='n') %>% 
           setNames(c(' ',format(unname(unsh_pit_dates()), '%m/%d/%Y') ))
-       # browser()
+       
         datatable(pit_dt_df, 
                   options = list(dom='t', ordering = FALSE), style='default',
                   filter = 'none', selection='none', rownames = FALSE)
@@ -500,7 +499,6 @@ calc_homeless_type <- function(unsheltered, sheltered, permanent_housing, housed
   if(!is.null(cond)){
     fcase(
       fsum(housed) > 0, 'Housed',
-      #(fsum(cond & permanent_housing) > 0) & ((fsum(cond & sheltered) > 0) | (fsum(cond & unsheltered) > 0)), 'Housed',
       (fsum(cond & unsheltered) > 0) & (fsum(cond & sheltered) > 0), 'Both',
       fsum(cond & unsheltered) > 0, 'Unsheltered',
       fsum(cond & sheltered) > 0, 'Sheltered',
@@ -510,7 +508,6 @@ calc_homeless_type <- function(unsheltered, sheltered, permanent_housing, housed
   } else {
     fcase(
       fsum(housed) > 0, 'Housed',
-      #(fsum(permanent_housing) > 0) & ((fsum(sheltered) > 0) | (fsum(unsheltered) > 0)), 'Housed',
       (fsum(unsheltered) > 0) & (fsum(sheltered) > 0), 'Both',
       fsum(unsheltered) > 0, 'Unsheltered',
       fsum(sheltered) > 0, 'Sheltered',

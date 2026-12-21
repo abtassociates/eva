@@ -92,49 +92,19 @@ mod_filter_panel_server <- function(id, global_vars) {
           filter_pt            = FALSE 
         )
     
-        # hh_val <- input$hh_type
-        # lod_val <- input$level_of_detail
-        # pt_val <- input$project_type
-        # vet_val <- input$spec_pops
-        # 
-        # join(session$userData$enrollment_categories,
-        #      session$userData$client_categories |> fselect(PersonalID, VeteranStatus),
-        #      on='PersonalID', how='left'
-        # ) |> 
-        #   fsubset(
-        #     # Household type filter
-        #     (hh_val == "All" |
-        #        (hh_val == "YYA" & HouseholdType %in% c("PY", "UY")) |
-        #        (hh_val == "YYA" & HouseholdType == "CO" & VeteranStatus != 1) | 
-        #        (hh_val == "AO" & HouseholdType %in% c("AOminusUY","UY")) | 
-        #        (hh_val == "AC" & HouseholdType %in% c("ACminusPY","PY")) | 
-        #        hh_val == HouseholdType)
-        #     &
-        #       
-        #       # Level of detail filter
-        #       (lod_val == "All" |
-        #          (lod_val == "HoHsAndAdults" &
-        #             (MostRecentAgeAtEntry >= 18 | CorrectedHoH == 1)) |
-        #          (lod_val == "HoHsOnly" &
-        #             CorrectedHoH == 1)) #&
-        #     
-        #     # Project type filter (wrapped in parentheses to preserve logical order of operations)
-        #     # (pt_val == "All" |
-        #     #    (pt_val %in% c("LHRes", "AllRes") & ProjectType %in% lh_residential_project_types) |
-        #     #    (pt_val %in% c("PHRes", "AllRes") & ProjectType %in% ph_project_types) |
-        #     #    (pt_val == "SO" & ProjectType == sso_project_type) |
-        #     #    (pt_val == "AllNonRes" & ProjectType %in% non_res_project_types))
-        #   ) |>
-        #   fselect(-VeteranStatus)
       })
       
       return(
         list(
           client = filtered_clients, 
           enrl = filtered_enrollments,
-          filter_vals = list(age = reactive(input$age), hh_type = reactive(input$hh_type), level_of_detail = reactive(input$level_of_detail),
-                        project_type = reactive(input$project_type), spec_pops = reactive(input$spec_pops), 
-                        race_ethnicity = reactive(input$race_ethnicity), methodology_type = reactive(input$methodology_type)
+          filter_vals = list(age = reactive(input$age), 
+                             hh_type = reactive(input$hh_type), 
+                             level_of_detail = reactive(input$level_of_detail),
+                             project_type = reactive(input$project_type), 
+                             spec_pops = reactive(input$spec_pops),
+                             race_ethnicity = reactive(input$race_ethnicity), 
+                             methodology_type = reactive(input$methodology_type)
                         )
         )
       )
@@ -143,7 +113,7 @@ mod_filter_panel_server <- function(id, global_vars) {
 }
 
 ## function to initialize pickerInput to construct Sys Perf filters
-evaPickerInput <- function(id, label, choices, options= pickerOptions(container = "body"), multiple = FALSE, selected = choices[1]){
+evaPickerInput <- function(id, label, choices, options = pickerOptions(container = "body"), multiple = FALSE, selected = choices[1]){
   
   pickerInput(
     inputId = id,
