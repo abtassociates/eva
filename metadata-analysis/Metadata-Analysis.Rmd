@@ -191,7 +191,7 @@ all_week <- staging %>%
 
 all_month <- staging %>%
   fsubset(MonthEnding >= ceiling_date(fmax(as_datetime(as.POSIXct(staging$Date))),
-                                   unit = "month")- months(12))
+                                   unit = "month")- months(13))
 
 all_month_history <- staging %>%
   fsubset(MonthEnding < ceiling_date(fmax(as_datetime(as.POSIXct(staging$Date))),
