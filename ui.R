@@ -922,6 +922,7 @@ nav_menu(
             tab_syso_status_subtabs_information
           )
         )
+        
       ),
       
       ## System Demographics/Composition --------------
@@ -1080,6 +1081,7 @@ nav_panel(
         )
       )
     )
+    
   ),
   
   navset_card_underline(
