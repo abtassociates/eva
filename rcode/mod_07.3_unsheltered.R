@@ -150,10 +150,10 @@ mod_unsheltered_server <- function(id, global_vars) {
           ) %>% 
           fgroup_by(PersonalID) %>%
           fsummarize( 
-            homeless_at_pit1 = calc_homeless_type2(unsheltered, sheltered, permanent_housing, housed = housed_pit1, cond=active_at_pit1),
-            homeless_at_pit2 = calc_homeless_type2(unsheltered, sheltered, permanent_housing, housed = housed_pit2, cond=active_at_pit2),
-            homeless_at_pit3 = calc_homeless_type2(unsheltered, sheltered, permanent_housing, housed = housed_pit3, cond=active_at_pit3),
-            homeless_at_pit4 = calc_homeless_type2(unsheltered, sheltered, permanent_housing, housed = housed_pit4, cond=active_at_pit4)
+            homeless_at_pit1 = calc_homeless_type(unsheltered, sheltered, permanent_housing, housed = housed_pit1, cond=active_at_pit1),
+            homeless_at_pit2 = calc_homeless_type(unsheltered, sheltered, permanent_housing, housed = housed_pit2, cond=active_at_pit2),
+            homeless_at_pit3 = calc_homeless_type(unsheltered, sheltered, permanent_housing, housed = housed_pit3, cond=active_at_pit3),
+            homeless_at_pit4 = calc_homeless_type(unsheltered, sheltered, permanent_housing, housed = housed_pit4, cond=active_at_pit4)
           ) 
       })
       
@@ -496,7 +496,7 @@ mod_unsheltered_server <- function(id, global_vars) {
   )
 }
 
-calc_homeless_type2 <- function(unsheltered, sheltered, permanent_housing, housed, cond=NULL){
+calc_homeless_type <- function(unsheltered, sheltered, permanent_housing, housed, cond=NULL){
   if(!is.null(cond)){
     fcase(
       fsum(housed) > 0, 'Housed',
@@ -539,7 +539,7 @@ get_unsheltered_universe <- function(enrl, client, session){
     ) %>% 
     fgroup_by(PersonalID) %>%
     fsummarize(
-      homeless_type_full_period = calc_homeless_type2(unsheltered, sheltered, permanent_housing, housed = housed_full_period)
+      homeless_type_full_period = calc_homeless_type(unsheltered, sheltered, permanent_housing, housed = housed_full_period)
     ) %>% 
     fungroup()
     

@@ -1053,28 +1053,6 @@ get_pits <- function(session){
 } # get quarterly dates - copied from 08_inv_util.r
 
 
-calc_homeless_type <- function(enrl_df, lh_info_df, reportStart=session$userData$ReportStart, reportEnd=session$userData$ReportEnd){
- 
-  spans <- get_active_spans(enrl_df, enrl_df, lh_info_df, reportStart, reportEnd) 
-  
-  join(enrl_df, spans, how='left') %>% 
-    ## field from get_active_spans
-    fsubset(active_in_full_period) %>% 
-    fgroup_by(PersonalID) %>% 
-    fsummarize(
-     
-      HomelessnessType = fcase(
-        (fsum(unsheltered) > 0) & (fsum(sheltered) > 0), 'Sheltered',#'Both'
-        fsum(unsheltered) > 0, 'Unsheltered',
-        fsum(sheltered) > 0, 'Sheltered',
-        (fsum(permanent_housing) > 0) & (fsum(unsheltered) == 0) & (fsum(sheltered) == 0), 'PH Only',
-        default='Other'
-      )
-    )
-  
-}
-
-
 get_active_spans <- function(all_filtered_by_period, all_filtered, lh_info_df = session$userData$lh_info,
                              reportStart = session$userData$ReportStart, reportEnd = session$userData$ReportEnd){
   #logToConsole(session, "In get_active_spans")
