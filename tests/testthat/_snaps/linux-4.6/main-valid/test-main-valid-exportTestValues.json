@@ -1050,13 +1050,9 @@
         "Invalid Non-Null Value",
         "Invalid Non-Null Value",
         "Invalid Non-Null Value",
-        "Invalid Non-Null Value",
-        "Value Length Exceeds Column Character Limit",
-        "Value Length Exceeds Column Character Limit"
+        "Invalid Non-Null Value"
       ],
       "Priority": [
-        "Error",
-        "Error",
         "Error",
         "Error",
         "Error",
@@ -1294,9 +1290,7 @@
         "The value entered in HMIS for this field is invalid. All columns should contain only the allowable values listed in the HMIS CSV Format Specifications for that specific column. Please review the HMIS CSV Format Specifications for this column's associated value list.",
         "The value entered in HMIS for this field is invalid. All columns should contain only the allowable values listed in the HMIS CSV Format Specifications for that specific column. Please review the HMIS CSV Format Specifications for this column's associated value list.",
         "The value entered in HMIS for this field is invalid. All columns should contain only the allowable values listed in the HMIS CSV Format Specifications for that specific column. Please review the HMIS CSV Format Specifications for this column's associated value list.",
-        "The value entered in HMIS for this field is invalid. All columns should contain only the allowable values listed in the HMIS CSV Format Specifications for that specific column. Please review the HMIS CSV Format Specifications for this column's associated value list.",
-        "Exported values in a column with a String data type must not exceed the maximum character length defined for that column in the HMIS CSV Format Specifications.",
-        "Exported values in a column with a String data type must not exceed the maximum character length defined for that column in the HMIS CSV Format Specifications."
+        "The value entered in HMIS for this field is invalid. All columns should contain only the allowable values listed in the HMIS CSV Format Specifications for that specific column. Please review the HMIS CSV Format Specifications for this column's associated value list."
       ],
       "Detail": [
         "See Impermissible Character Detail export for the precise location of these characters.",
@@ -1416,9 +1410,7 @@
         "Invalid value of 238 not found in list 3.12.A. Key Info: ExitID 847306, ExitDate 2022-04-19",
         "Invalid value of 238 not found in list 3.12.A. Key Info: ExitID 760592, ExitDate 2020-01-29",
         "Invalid value of 99 not found in list 3.12.A. Key Info: ExitID 819378, ExitDate 2021-10-06",
-        "Invalid value of 99 not found in list 3.12.A. Key Info: ExitID 845390, ExitDate 2022-07-28",
-        "String length should not exceed 50. Key Info: IncomeBenefitsID 846642_1, InformationDate 2022-04-07",
-        "String length should not exceed 50. Key Info: IncomeBenefitsID 846642_3, InformationDate 2022-06-16"
+        "Invalid value of 99 not found in list 3.12.A. Key Info: ExitID 845390, ExitDate 2022-07-28"
       ],
       "CSV": [
         "Project",
@@ -1538,9 +1530,7 @@
         "Exit",
         "Exit",
         "Exit",
-        "Exit",
-        "IncomeBenefits",
-        "IncomeBenefits"
+        "Exit"
       ],
       "Column": [
         "ProjectName",
@@ -1660,9 +1650,7 @@
         "DestinationSubsidyType",
         "DestinationSubsidyType",
         "DestinationSubsidyType",
-        "DestinationSubsidyType",
-        "OtherIncomeSourceIdentify",
-        "OtherIncomeSourceIdentify"
+        "DestinationSubsidyType"
       ],
       "ID Type": [
         null,
@@ -1777,8 +1765,6 @@
         "PersonalID",
         "PersonalID",
         "PersonalID",
-        "EnrollmentID",
-        "EnrollmentID",
         "EnrollmentID",
         "EnrollmentID",
         "EnrollmentID",
@@ -1904,9 +1890,7 @@
         "847306",
         "760592",
         "819378",
-        "845390",
-        "846642",
-        "846642"
+        "845390"
       ]
     },
     "orgDQ_download": {

@@ -254,6 +254,15 @@ importFile <- function(upload_filepath = NULL, csvFile, guess_max = 1000) {
     return(x)
   }), .SDcols = names(data)]
   
+  # Unescape doubled quotation marks in character columns
+  for (col in char_cols) {
+    data |> set(
+      j = col, 
+      value = gsub('""', '"', data[[col]], fixed = TRUE)
+    )
+  }
+  
+  
   # handle dates - new data.table stores IDate as integer, but we want double for FSA
   settransformv(data, \(x) inherits(x, "IDate"), \(x) structure(as.double(x), class = "Date"))
   
