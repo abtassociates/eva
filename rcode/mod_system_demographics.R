@@ -234,36 +234,6 @@ sys_demographics_selection_info <- function(type = 'overview', selection, people
 }
 
 ## clean
-get_selection_cats <- function(selection, methodology_type) {
-  # this gets all the categories of the selected variable
-  # this is used to make sure even empty categories are included in the chart
-  # methodology_type <- switch(type,
-  #                            'overview' = input$syso_methodology_type,
-  #                            'exits' = input$syse_methodology_type)
-  return(
-    switch(
-      selection,
-      "Age" = sys_age_cats,
-      "All Races/Ethnicities" = get_race_ethnicity_vars("All", methodology_type = methodology_type, 
-                                                        race_ethnicity_func = sys_race_ethnicity_cats),
-      "Grouped Races/Ethnicities" = get_race_ethnicity_vars("Grouped", methodology_type = methodology_type, 
-                                                            race_ethnicity_func = sys_race_ethnicity_cats),
-      #"Domestic Violence" = sys_dv_pops, VL 9/20/24: Not including for launch
-      # Update Veteran status codes to 1/0, because that's how the underlying data are
-      # we don't do that in the original hardcodes.R list 
-      # because the character versions are needed for the waterfall chart
-      "Veteran Status (Adult Only)" = {
-        sys_veteran_pops$Veteran <- 1
-        sys_veteran_pops$`Non-Veteran/Unknown` <- 0
-        sys_veteran_pops
-      }
-      # "Homelessness Type" = c("Homelessness Type1", "Homelessness Type2") # Victoria, 8/15/24: Not including this for Launch
-    )
-    
-  )
-}
-
-## clean
 eval_chart_validity <- function(counts, min_count = 10, session = session) {
   force(counts)
   # # 1. Check Master Data directly
