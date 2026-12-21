@@ -34,7 +34,6 @@ library(collapse) # collapse: performance
 library(flextable) # flextable: tables in PPT. (DT does not work well with PPT)
 library(promises) # promises: asynch/parallel processing for performance
 library(ggarchery) # ggarchery: arrows for System Exit Comparison dotplots
-library(readxl)
 library(ggnewscale) # used for applying pattern fills to sankey charts
 library(brand.yml) # used for extracting style info from brand.yml file
 
