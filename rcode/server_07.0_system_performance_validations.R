@@ -13,38 +13,6 @@ sys_perf_validations <- list(
   )
 )
 
-eval_chart_validity <- function(counts, min_count = 10) {
-  force(counts)
-  
-  # # 1. Check Master Data directly
-  # AS 9/30/26: Is this needed or do we handle this in 07?
-  master_df <- session$userData$enrollment_categories
-  if (is.null(master_df) || fnrow(master_df) == 0) {
-    return(list(valid = FALSE, message = no_valid_data_msg))
-  }
-
-  # Flatten to a numeric vector (handles single number or c(n1, n2))
-  counts <- unlist(counts)
-  
-  # 2. Check if any count is zero or missing
-  if (length(counts) == 0 || any(is.na(counts)) || any(counts == 0)) {
-    return(list(valid = FALSE, message = no_data_msg))
-  }
-  
-  # 3. Check suppression threshold (> 10)
-  if (any(counts <= min_count)) {
-    return(list(valid = FALSE, message = suppression_msg))
-  }
-  
-  # Passed all validations
-  list(valid = TRUE, message = NULL)
-}
-
-# Shiny UI wrapper for renderPlot / renderDT
-validate_chart <- function(val) {
-  validate(need(val$valid, message = val$message))
-}
-
 # VALIDATIONS -------------
 syse_chart_validation_type <- reactive({
   eval_chart_validity(fnrow(all_filtered_syse()))
