@@ -530,7 +530,7 @@ get_all_lh_info <- function(enrollment_categories, startDate, endDate) {
 trim_entry_exit <- function(df, lh_info) {
   df <- df %>%
     join(
-      lh_info %>% fselect(EnrollmentID, first_lh_date, last_lh_date) %>% funique(),
+      lh_info %>% fselect(EnrollmentID, first_lh_cls_date, last_lh_date) %>% funique(),
       on = "EnrollmentID"
     ) %>%
     fmutate(
@@ -542,8 +542,8 @@ trim_entry_exit <- function(df, lh_info) {
       ExitAdjust_orig = ExitAdjust,
       
       EntryDate = fifelse(
-        ProjectType %in% non_res_nonlh_project_types & !lh_prior_living_situation & !is.na(first_lh_date),
-        first_lh_date,
+        ProjectType %in% non_res_nonlh_project_types & !lh_prior_livingsituation & !is.na(first_lh_cls_date),
+        first_lh_cls_date,
         EntryDate
       ),
       ExitAdjust = fifelse(
@@ -572,7 +572,7 @@ lh_cls <- CurrentLivingSituation %>%
 
 ## Prep data--------------
 
-process_enrollments <- function(data, start_date, end_date, lh_info, previous = FALSE) {
+process_enrollments <- function(data, start_date, end_date, previous = FALSE) {
   category <- if (previous) "enrollment_categories_prev" else "enrollment_categories"
   passed_07 <- if (previous) session$userData$passed_07_prev else session$userData$passed_07_curr
   
@@ -594,7 +594,7 @@ process_enrollments <- function(data, start_date, end_date, lh_info, previous = 
   }
   
   data <- data %>%
-    remove_hp_and_out_of_date(report_start, report_end)
+    remove_hp_and_out_of_date(start_date, end_date)
   
   check_empty(
     data,
@@ -609,21 +609,22 @@ process_enrollments <- function(data, start_date, end_date, lh_info, previous = 
   check_empty(data, "removing problematic enrollments")
   passed_07(1)
   
+  lh_info <- get_all_lh_info(data, start_date, end_date)
   data <- data %>%
-    get_all_lh_info(report_start, report_end) %>%
     trim_entry_exit(lh_info)
   
-  return(data)
+  return(list("data"= data, "lh_info" = lh_info))
 }
 
 # Current Year -----------------------------------------------------------
-
-session$userData$enrollment_categories <- process_enrollments(
+ec <- process_enrollments(
   enrollment_prep_hohs,
   session$userData$ReportStart,
-  session$userData$ReportEnd,
-  lh_info = session$userData$lh_info
+  session$userData$ReportEnd
 )
+
+session$userData$enrollment_categories <- ec$data
+session$userData$lh_info <- ec$lh_info
 
 # Force run/calculate period_specific_data reactive
 # Better to do it up-front than while charts are loading
@@ -636,10 +637,11 @@ startDatePrev <- session$userData$ReportStart %m-% years(1)
 endDatePrev   <- session$userData$ReportEnd %m-% years(1)
 session$userData$report_dates_prev <- get_report_dates(startDatePrev, endDatePrev)
 
-session$userData$enrollment_categories_prev <- process_enrollments(
+ec_prev <- process_enrollments(
   enrollment_prep_hohs,
   startDatePrev,
   endDatePrev,
-  lh_info = session$userData$lh_info_prev,
   previous = TRUE
 )
+session$userData$enrollment_categories_prev <- ec$data
+session$userData$lh_info_prev <- ec$lh_info
