@@ -484,11 +484,12 @@ enrollment_categories <- enrollment_categories %>%
 # first_lh_date and last_lh_date are also used to determine days_since_last_lh. And first_lh_date is used for the FTH Inflow status
 session$userData$lh_info <- rowbind(
   lh_cls %>% 
-    fselect(EnrollmentID, lh_date = InformationDate) |>
+    fselect(EnrollmentID, lh_date = InformationDate, CurrentLivingSituation) |>
     funique(),
   session$userData$Services %>% 
     fselect(EnrollmentID, lh_date = DateProvided) %>%
-    funique()
+    funique(),
+  fill = TRUE
 ) %>%
   join(
     enrollment_categories |> fselect(EnrollmentID, PersonalID, ProjectType, EntryDate, MoveInDateAdjust, ExitDate, ExitAdjust, days_lh_valid, lh_at_entry, lh_prior_livingsituation),
