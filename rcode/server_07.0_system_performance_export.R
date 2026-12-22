@@ -34,7 +34,7 @@ sys_heatmap_xl_export <- function(file,
       pct_tab_name <- glue("{v1} %")
     }
     
-    syso_comp_export_dfs <- get_syso_comp_num_pct_export_dfs(selections, plot_df, methodology_type)
+    syso_comp_export_dfs <- get_sys_demog_exports(plot_df, selections, methodology_type)
     
     write_xlsx(
       setNames(
