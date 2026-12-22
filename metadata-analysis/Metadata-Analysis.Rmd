@@ -11,7 +11,9 @@ knitr::opts_chunk$set(echo = FALSE)
 library(here)
 library(dplyr)
 library(readr)
+library(stringr)
 library(lubridate)
+library(ggplot2)
 library(patchwork)
 library(gt)
 library(scales)
@@ -25,6 +27,51 @@ library(data.table)
 visits <- read_lines(here("metadata-analysis/metadata/site_visits.txt"))
 
 uploads <- read_lines(here("metadata-analysis/metadata/upload_metadata.txt"))
+
+
+
+
+session_data_b4_mbm <- read_csv(here("metadata-analysis/metadata/last_before_mbm/sessiondata.csv")) %>%
+  group_by(SessionToken) %>%
+  count(CoC)
+
+
+new_way_b4_mbm <-
+  read_csv(here("metadata-analysis/metadata/last_before_mbm/metadata.csv")) %>% # <- don't change this
+  # ^ change where your file is in your project directory
+  fgroup_by(SessionToken) %>%
+  fmutate(sessionTime = difftime(fmax(Datestamp), fmin(Datestamp), units = "mins"),
+          is_timeout = sessionTime >= 10 & sessionTime < 11,
+          Details = fifelse(Details == "Session started" & is_timeout == TRUE , 
+                            "Session restarted after timeout", 
+                            Details
+          )
+  ) %>%
+  fungroup() %>%
+  fselect("SessionID" = SessionToken,
+          "Date" = Datestamp,
+          "Event" = Details) %>%
+  fmutate(WeekEnding = ceiling_date(Date, unit = "week", week_start = 1),
+          MonthEnding = floor_date(Date, unit = "month"),
+          EventCategory = fcase(
+            Event %in% c(
+              "Unsuccessful upload - not structurally valid",
+              "Unsuccessful upload - not hashed",
+              "Unsuccessful upload - empty files",
+              "Unsuccessful upload - wrong dataset",
+              "Unsuccessful upload - wrong/incomplete dataset",
+              "Unsuccessful upload - incomplete dataset",
+              "Unsuccessful upload - zip file not .zip",
+              "Unsuccessful upload - file was mistructured",
+              "Unsuccessful upload - zip file was misstructured",
+              "Unsuccessful upload - out of date HMIS CSV Export"
+            )
+            , "Unsuccessful upload",
+            Event %in% c("Successful upload") , "Successful upload",
+            grepl("Downloaded", Event, ignore.case = TRUE) , "Downloaded",
+            default = "Other"
+          )) %>%
+  fsubset(today() >= WeekEnding)
 
 
 session_data <- read_csv(here("metadata-analysis/metadata/sessiondata.csv")) %>%
@@ -52,11 +99,13 @@ new_way <-
            Event %in% c(
              "Unsuccessful upload - not structurally valid",
              "Unsuccessful upload - not hashed",
+             "Unsuccessful upload - empty files",
              "Unsuccessful upload - wrong dataset",
              "Unsuccessful upload - wrong/incomplete dataset",
              "Unsuccessful upload - incomplete dataset",
              "Unsuccessful upload - zip file not .zip",
-             "Unsuccessful upload - file was mistructured",
+             "Unsuccessful upload - Export.csv has no rows",
+             "Unsuccessful upload - Export.csv has more than 1 row",
              "Unsuccessful upload - zip file was misstructured",
              "Unsuccessful upload - out of date HMIS CSV Export"
            )
@@ -94,12 +143,15 @@ old_way <- rowbind(uploads_df, visits_df) %>%
       Event %in% c(
         "Unsuccessful upload - not structurally valid",
         "Unsuccessful upload - not hashed",
+        "Unsuccessful upload - empty files",
         "Unsuccessful upload - wrong dataset",
         "Unsuccessful upload - wrong/incomplete dataset",
         "Unsuccessful upload - incomplete dataset",
         "Unsuccessful upload - file was mistructured",
         "Unsuccessful upload - zip file was misstructured",
         "Unsuccessful upload - zip file not .zip",
+        "Unsuccessful upload - Export.csv has no rows",
+        "Unsuccessful upload - Export.csv has more than 1 row",
         "Unsuccessful upload - out of date HMIS CSV Export")
       , "Unsuccessful upload",
       Event %in% c("Successful upload") , "Successful Upload",
@@ -108,7 +160,7 @@ old_way <- rowbind(uploads_df, visits_df) %>%
     )
   )
 
-staging <- rowbind(new_way, old_way) %>%
+staging <- rowbind(new_way, new_way_b4_mbm, old_way) %>%
   fmutate(Event = fifelse(Event == "Session started", "Site hits", Event),
          WeekEnding = as.Date(WeekEnding),
          MonthEnding = as.Date(MonthEnding),
@@ -120,20 +172,17 @@ staging <- rowbind(new_way, old_way) %>%
 matching_columns <- c("SessionID", "DateTimeMinute", "EventCategory" ) # Columns to check for matching values
 
 # Identify rows to drop
-to_drop <- c()
-#if (staging$Date < as.Date('2025-03-06')) { ######## VERIFY THIS IS CORRECT BEFORE PUSH
-for (i in seq_len(nrow(staging) - 1)) {
-  if (all(staging[i, matching_columns] == staging[i + 1, matching_columns]) 
-      && grepl("Downloaded System Overview Powerpoint", staging[i, "Event"])
-      && grepl("Downloaded System Overview Tabular Data", staging[i + 1, "Event"])
-      ) {
-    to_drop <- c(to_drop, i + 1)
-  }
-}
-#}
-  
-# Drop the rows from staging
-staging <- staging[-to_drop, ]
+staging <- staging %>% 
+  ## dropping these rows - much faster than old loop
+  fsubset(
+    !(
+      (SessionID == flag(SessionID, n = -1)) &
+        (DateTimeMinute == flag(DateTimeMinute, n = -1)) &
+        (EventCategory == flag(EventCategory, n = -1)) &
+        grepl("Downloaded System Overview Powerpoint", Event) &
+        grepl("Downloaded System Overview Tabular Data", flag(Event, n = -1))
+      )
+)
 
 #all_week <- staging %>%
 #  filter(WeekEnding >= ceiling_date(max(ymd_hms(staging$Date)),
@@ -145,7 +194,7 @@ all_week <- staging %>%
 
 all_month <- staging %>%
   fsubset(MonthEnding >= ceiling_date(fmax(as_datetime(as.POSIXct(staging$Date))),
-                                   unit = "month")- months(12))
+                                   unit = "month")- months(13))
 
 all_month_history <- staging %>%
   fsubset(MonthEnding < ceiling_date(fmax(as_datetime(as.POSIXct(staging$Date))),
@@ -190,9 +239,9 @@ eva_colors <- c(# dark blue
                 # light purple
                  "#D5BFE6",
                 # light blue
-                "#C1DDD7"
+                "#C1DDD7",
                  #coral - not listed in this palette but could use
-                  #"#C2462E", 
+                  "#C2462E" 
                 )
 ```
 
@@ -245,22 +294,29 @@ counts_by_month_hits <- fcount(all_month_deduped, MonthEnding, Event, sort=TRUE,
   summarise(Hits = sum(n)) %>% 
   roworder(MonthEnding, -Hits)
 
-counts_by_month_hits %>%
-  ggplot(aes(x = MonthEnding, y = Hits, label = Hits)) +
-  geom_line() +
-  geom_point() +
-  geom_text(nudge_x = 9, color = "gray15", check_overlap = TRUE) +
-  scale_x_date(
-    date_breaks = "1 month",
-    date_labels = "%B") +
-  labs(
-    title = "Monthly Eva Adjusted Site Hits",
-    x = "Month Ending",
-    y = ""
-  ) +
-  theme_minimal() +
-  theme(legend.position = "bottom")
+projected_this_month <- counts_by_month_hits %>% 
+  fslice(n=2, how='last')
   
+projected_this_month$Hits[2] <- round(projected_this_month$Hits[2] / (lubridate::mday(today()) / lubridate::days_in_month(today())), 0)
+
+counts_by_month_hits %>%
+    ggplot(aes(x = MonthEnding, y = Hits, label = Hits)) +
+    geom_line() +
+    geom_point() +
+    geom_text(nudge_x = 9, color = "gray15", check_overlap = TRUE) +
+    geom_line(data = projected_this_month, aes(x = MonthEnding, y = Hits), color = eva_colors[1], linetype = 'dashed') +
+    geom_point(data = projected_this_month[2,],  aes(x = MonthEnding, y = Hits), color = eva_colors[1]) + 
+    geom_text(data=projected_this_month[2,], nudge_x = 9,  aes(x = MonthEnding, y = Hits), color = eva_colors[1], check_overlap = TRUE) +
+    scale_x_date(
+        date_breaks = "1 month",
+        date_labels = "%B") +
+    labs(
+        title = "Monthly Eva Adjusted Site Hits",
+        x = "Month Ending",
+        y = ""
+    ) +
+    theme_minimal() +
+    theme(legend.position = "bottom")
 ```
 
 ## Tabs Visited
@@ -275,15 +331,16 @@ staging_last6months %>%
   fmutate(Tab = fcase(
     str_detect(Event, "tabChangelog") , "Changelog",
     str_detect(Event, "tabDQExport"), "DQ Export Interface",
-    str_detect(Event, "tabClientCount") , "Project Dashboard",
+    str_detect(Event, "tabClientCount") |str_detect(Event, "tabProjectDashboard") , "Project Dashboard",
     str_detect(Event, "tabDQOrg") , "Organization DQ",
     str_detect(Event, "tabDQSystem") , "System DQ",
     str_detect(Event, "tabLocalSettings") , "Local Settings",
     str_detect(Event, "tabPDDE") , "PDDE DQ",
     str_detect(Event, "tabSystemOverview") , "System Overview",
+    str_detect(Event, "tabSystemExit") , "System Exits",
     str_detect(Event, "tabGlossary") , "Glossary",
     default = as.character(Event)), 
-    Tab = factor(Tab, levels = c("Local Settings", "Project Dashboard", "PDDE DQ", "System DQ", "Organization DQ", "System Overview", "Glossary", "Changelog"))) %>%
+    Tab = factor(Tab, levels = c("Local Settings", "Project Dashboard", "DQ Export Interface", "PDDE DQ", "System DQ", "Organization DQ", "System Overview","System Exits", "Glossary", "Changelog"))) %>%
   fcount(Tab, name='n') %>%
   ggplot(aes(x = Tab, y = n, fill = Tab)) +
   geom_bar(stat = "identity") +
@@ -303,7 +360,7 @@ staging_last6months %>%
        x = "Tab",
        y = "Count") +
   theme_minimal() +
-  theme(legend.position = "none") +
+  theme(legend.position = "none", axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1)) +
   guides(fill = guide_legend(ncol = 2))
 
 ```
@@ -411,6 +468,56 @@ Once an Eva user has uploaded their HMIS CSV Export successfully, they can use E
 
 Eva did not begin tracking downloads until December 29, 2022.
 
+```{r, echo=F, eval=F}
+potential_downloads <- staging %>%
+  # fsubset(WeekEnding >= ceiling_date(fmax(as_datetime(as.POSIXct(staging$Date))),
+  #                                  unit = "week")- weeks(8)) %>%
+  fsubset(between(WeekEnding, as.Date('2025-11-15'), as.Date('2025-12-22'))) %>% 
+  fsubset(str_detect(Event, "Download")) %>%
+  fsubset(!str_detect(Event, "Client Level Export")) %>% 
+  fsubset(!str_detect(Event, "DEMO MODE")) %>%
+  fsubset(!str_detect(Event, "System Overview")) %>%
+  fsubset(!str_detect(Event, "Sys Inflow Outflow")) %>%
+  fmutate(Event2 = fcase(
+        str_detect(Event, "Attempting to Download Org-Level Data Quality Reports"), "Attempted Org-Level DQ Download",
+        str_detect(Event, "Attempting to Download Org-Level PDDE Reports"), "Attempted Org-Level PDDE Download",
+        str_detect(Event, "Attempting to Download Org-Level Project Dashboard Reports"), "Attempted Org-Level Project Dashboard Download",
+        Event == "Downloaded Org-level DQ Report","Downloaded Org-Level DQ Report",                             
+        Event == "Downloaded System-level DQ Report","Downloaded System-level DQ Report",                        
+        Event == "Downloaded File Structure Analysis Report","Downloaded File Structure Analysis Report",           
+        Event == "Downloaded Client Counts Report", "Downloaded System-level Project Dashboard Report",
+        Event == "Downloaded Project Dashboard Report", "Downloaded System-level Project Dashboard Report",
+        Event == "Downloaded PDDE Report", "Downloaded System-level PDDE Report",
+        str_detect(Event, "Downloaded Org-Level Data Quality Reports"), "Downloaded Org-Level DQ Report",
+        str_detect(Event, "Downloaded Org-Level PDDE Reports"), "Downloaded Org-Level PDDE Report",
+        str_detect(Event, "Downloaded Org-Level Project Dashboard Reports"), "Downloaded Org-Level Project Dashboard Report",
+        Event == "Downloaded System-level PDDE Report","Downloaded System-level PDDE Report",
+        str_detect(Event, "Downloaded System-Level Project Dashboard Report"), "Downloaded System-level Project Dashboard Report",
+        str_detect(Event, "Downloaded Project Dashboard Report"), "Downloaded System-level Project Dashboard Report",
+        default = "Other"
+  )) %>% 
+  fsubset(str_detect(Event2, 'Downloaded'))
+
+
+potential_overcounts <- potential_downloads %>% 
+  fcount(Event2) 
+
+fsum(potential_overcounts$N)
+
+overcount_sessions <- potential_downloads %>% 
+  fselect(SessionID, Date, WeekEnding) %>% 
+  funique('SessionID')
+
+errorlog <- readLines(list.files('metadata/eva_logs_2025-Nov-Dec/')[1])
+errorlogs <- lapply(1:15, function(x) readLines(list.files('metadata/eva_logs_2025-Nov-Dec/', full.names=T)[x]))
+
+locate_logs <- sapply(1:nrow(overcount_sessions), function(y) sapply(1:15, function(x) fsum(str_detect(string = errorlogs[[x]], pattern = overcount_sessions$SessionID[y]))))
+rownames(locate_logs) <- list.files('metadata-analysis/metadata/eva_logs_2025-Nov-Dec/')
+locate_logs[,colSums(locate_logs)>0]
+
+session_log_match <- apply(locate_logs, 2, function(x) {a <- which(x > 0); if(length(a) ==0 ){return(0)} else {return(a)}},simplify = T)
+```
+
 ```{r fig.width=10, fig.height=5}
 
 counts_by_week %>%
@@ -418,8 +525,37 @@ counts_by_week %>%
   fsubset(!str_detect(Event, "Client Level Export")) %>% 
   fsubset(!str_detect(Event, "DEMO MODE")) %>%
   fsubset(!str_detect(Event, "System Overview")) %>%
+  fsubset(!str_detect(Event, "System Exits")) %>% 
   fsubset(!str_detect(Event, "Sys Inflow Outflow")) %>%
-  ggplot(aes(x = WeekEnding, y = n, group = Event, color = Event, label = n)) +
+  fmutate(Event2 = fcase(
+        str_detect(Event, "Attempting to Download Org-Level Data Quality Reports"), "Attempted Org-Level DQ Download",
+        str_detect(Event, "Attempting to Download Org-Level PDDE Reports"), "Attempted Org-Level PDDE Download",
+        str_detect(Event, "Attempting to Download Org-Level Project Dashboard Reports"), "Attempted Org-Level Project Dashboard Download",
+        Event == "Downloaded Org-level DQ Report","Downloaded Org-Level DQ Report",                             
+        Event == "Downloaded System-level DQ Report","Downloaded System-level DQ Report",                        
+        Event == "Downloaded File Structure Analysis Report","Downloaded File Structure Analysis Report",           
+        Event == "Downloaded Client Counts Report", "Downloaded System-level Project Dashboard Report",
+        Event == "Downloaded Project Dashboard Report", "Downloaded System-level Project Dashboard Report",
+        Event == "Downloaded PDDE Report", "Downloaded System-level PDDE Report",
+        str_detect(Event, "Downloaded Org-Level Data Quality Reports"), "Downloaded Org-Level DQ Report",
+        str_detect(Event, "Downloaded Org-Level PDDE Reports"), "Downloaded Org-Level PDDE Report",
+        str_detect(Event, "Downloaded Org-Level Project Dashboard Reports"), "Downloaded Org-Level Project Dashboard Report",
+        Event == "Downloaded System-level PDDE Report","Downloaded System-level PDDE Report",
+        str_detect(Event, "Downloaded System-Level Project Dashboard Report"), "Downloaded System-level Project Dashboard Report",
+        str_detect(Event, "Downloaded Project Dashboard Report"), "Downloaded System-level Project Dashboard Report",
+        default = "Other"
+  )) %>% 
+  fsubset(!str_detect(Event2, "Attempted")) %>% 
+  fmutate(
+    n_old = 1, 
+    n = ifelse(str_detect(Event, 'for \\d{1,5} organizations'), 
+                       n_old * parse_number(str_extract(Event, 'for \\d{1,5} organizations')),
+                       n_old)
+  ) %>% 
+  fgroup_by(WeekEnding, Event2) %>% 
+  fsummarize(n = sum(n, na.rm=T)) %>% 
+  fungroup() %>% 
+  ggplot(aes(x = WeekEnding, y = n, group = Event2, color = Event2, label = n)) +
   geom_line(linewidth=0.75) +
   geom_point(size=1) +
   geom_text(nudge_x = .5, color = "gray15", check_overlap = TRUE) +
@@ -442,17 +578,20 @@ counts_by_week %>%
 counts_by_week %>%
   fsubset(str_detect(Event, "Download")) %>%
   fsubset(!str_detect(Event, "DEMO MODE")) %>%
-  fsubset(str_detect(Event, "System Overview") | str_detect(Event, "Client Level Export")) %>%
+  fsubset(str_detect(Event, "System Overview") | str_detect(Event, "Client Level Export") | str_detect(Event, "System Exits")) %>%
+  fmutate(Event = str_replace_all(Event, c("<h4>" = "","</h4>" = "","<h5>" = "","</h5>" = "",
+                                           "Powerpoint" = "PPT", "Tabular Data" = "XLSX"))) %>% 
+  fmutate(Event = str_remove(Event, "Downloaded")) %>%
   ggplot(aes(x = WeekEnding, y = n, group = Event, color = Event, label = n)) +
   geom_line(linewidth=0.75) +
   geom_point(size=1) +
   geom_text(nudge_x = .5, color = "gray15", check_overlap = TRUE) +
-  scale_color_manual(values = eva_colors) +
+  #scale_color_manual(values = eva_colors) +
   scale_x_date(date_breaks = "1 week", date_labels = "%m-%d") +
-  labs(title = "Weekly Eva Downloads - System Overview",
+  labs(title = "Weekly Eva Downloads - System Performance",
        x = "Week Ending",
        y = "",
-       caption = "System Overview downloads not available until October, 2024.") +
+       caption = "System Overview downloads not available until October, 2024. System Exits downloads not available until June, 2026.") +
   theme_minimal() +
   theme(legend.position = "bottom") +
   guides(color = guide_legend(ncol = 2))
@@ -469,6 +608,10 @@ counts_by_week_download_types <- counts_by_week %>%
   fmutate(Event2 = fcase((!str_detect(Event, "System Overview")), "DQ download",
                               (str_detect(Event, "Powerpoint")) , "System Overview image/ppt download",
                               (str_detect(Event, "Tabular Data")) , "System Overview tabular data download")) %>% 
+   fmutate(n_old = n,
+            n = ifelse(str_detect(Event, 'for \\d{1,5} organizations'), 
+                       n * parse_number(str_extract(Event, 'for \\d{1,5} organizations')),
+                       n)) %>% 
   fgroup_by(WeekEnding, Event2) %>%
   fsummarise(n2 = sum(n)) %>%
   fungroup() %>% 
@@ -522,9 +665,33 @@ counts_by_month %>%
   fsubset(!str_detect(Event, "DEMO MODE")) %>%
   fsubset(!str_detect(Event, "Client Level Export")) %>% 
   fsubset(!str_detect(Event, "System Overview")) %>%
+  fsubset(!str_detect(Event, "System Exits")) %>% 
+  fsubset(!str_detect(Event, "Attempting to Download")) %>% 
   fsubset(!str_detect(Event, "Sys Inflow Outflow")) %>%
+  fmutate(Event2 = fcase(
+        Event == "Downloaded Org-level DQ Report","Downloaded Org-Level DQ Report",                             
+        Event == "Downloaded System-level DQ Report","Downloaded System-level DQ Report",                        
+        Event == "Downloaded File Structure Analysis Report","Downloaded File Structure Analysis Report",           
+        Event == "Downloaded Client Counts Report", "Downloaded System-level Project Dashboard Report",
+        Event == "Downloaded Project Dashboard Report", "Downloaded System-level Project Dashboard Report",
+        Event == "Downloaded PDDE Report", "Downloaded System-level PDDE Report",
+        str_detect(Event, "Downloaded Org-Level Data Quality Reports"), "Downloaded Org-Level DQ Report",
+        str_detect(Event, "Downloaded Org-Level PDDE Reports"), "Downloaded Org-Level PDDE Report",
+        str_detect(Event, "Downloaded Org-Level Project Dashboard Reports"), "Downloaded Org-Level Project Dashboard Report",
+        Event == "Downloaded System-level PDDE Report","Downloaded System-level PDDE Report",
+        str_detect(Event, "Downloaded System-Level Project Dashboard Report"), "Downloaded System-level Project Dashboard Report",
+        str_detect(Event, "Downloaded Project Dashboard Report"), "Downloaded System-level Project Dashboard Report",
+        default = "Other"
+  )) %>% 
+  fmutate(n_old = n,
+          n = ifelse(str_detect(Event, 'for \\d{1,5} organizations'), 
+                     n * parse_number(str_extract(Event, 'for \\d{1,5} organizations')),
+                     n)) %>% 
+  fgroup_by(MonthEnding, Event2) %>% 
+  fsummarize(n = fsum(n, na.rm=T)) %>% 
+  fungroup() %>% 
   #filter(MonthEnding >= as.Date("2023-06-01") & as.Date(MonthEnding) <=("2023-11-30")) %>%
-  ggplot(aes(x = MonthEnding, y = n, group = Event, color = Event, label = n)) +
+  ggplot(aes(x = MonthEnding, y = n, group = Event2, color = Event2, label = n)) +
   geom_line(linewidth=0.8) +
   geom_point(size=1) +
   geom_text(nudge_x = .5, color = "gray15", check_overlap = TRUE) +
@@ -539,13 +706,21 @@ counts_by_month %>%
 
 
 ```
+
 ```{r fig.width=10, fig.height=5}
 
 counts_by_month %>%
   fsubset(str_detect(Event, "Download")) %>%
   fsubset(!str_detect(Event, "DEMO MODE")) %>%
-  fsubset(str_detect(Event, "System Overview") | str_detect(Event, "Client Level Export")) %>%
+  fsubset(!str_detect(Event, "System Exits Client Level Export")) %>%
+  fsubset(str_detect(Event, "System Overview") | str_detect(Event, "System Overview Client Level Export")) %>%
   fsubset(!str_detect(Event, "Sys Inflow Outflow")) %>%
+  fmutate(Event = str_replace_all(Event, c("<h4>" = "","</h4>" = "","<h5>" = "","</h5>" = "", 
+                                           "Powerpoint" = "PPT", "Tabular Data" = "XLSX"))) %>%
+  fmutate(Event = str_remove(Event, "Downloaded ")) %>% 
+  fgroup_by(MonthEnding, Event) %>% 
+  fsummarize(n = sum(n, na.rm=T)) %>% 
+  fungroup() %>% 
   #filter(MonthEnding >= as.Date("2023-06-01") & as.Date(MonthEnding) <=("2023-11-30")) %>%
   ggplot(aes(x = MonthEnding, y = n, group = Event, color = Event, label = n)) +
   geom_line(linewidth=0.8) +
@@ -567,6 +742,13 @@ counts_by_month %>%
 
 ```{r fig.width=10, fig.height=5}
 
+projected_dl_this_month <- counts_category_month %>% 
+  fsubset(str_detect(EventCategory, "Download")) %>% 
+  fslice(n=2, how='last')
+  
+projected_dl_this_month$n[2] <- round(projected_dl_this_month$n[2] / (lubridate::mday(today()) / lubridate::days_in_month(today())), 0)
+
+
 counts_category_month %>%
   fsubset(str_detect(EventCategory, "Download")) %>%
   #filter(MonthEnding >= as.Date("2023-06-01") & as.Date(MonthEnding) <=("2023-11-30")) %>%
@@ -574,6 +756,9 @@ counts_category_month %>%
   geom_line(linewidth=0.8) +
   geom_point(size=1) +
   geom_text(nudge_x = .5, color = "gray15", check_overlap = TRUE) +
+   geom_line(data = projected_dl_this_month, aes(x = MonthEnding, y = n), color = eva_colors[1], linetype = 'dashed') +
+    geom_point(data = projected_dl_this_month[2,],  aes(x = MonthEnding, y = n), color = eva_colors[1]) + 
+    geom_text(data=projected_dl_this_month[2,], nudge_x = 9,  aes(x = MonthEnding, y = n), color = eva_colors[1], check_overlap = TRUE) +
   scale_color_manual(values = eva_colors) +
   scale_x_date(date_breaks = "1 month", date_labels = "%B") +
   labs(title = "Monthly Eva Downloads - Total Downloads",
@@ -594,24 +779,71 @@ staging_last6months_downloads <- staging_last6months %>%
   fsubset(!str_detect(Event, "DEMO MODE")) %>%
   fsubset(!str_detect(Event, "System Overview")) %>%
   fsubset(!str_detect(Event, "Sys Inflow Outflow")) %>%
-  group_by(Event) %>% 
-  count(Event)
+   fmutate(Event2 = fcase(
+        Event == "Downloaded Client Level Export","Downloaded Client Level Export",
+        Event == "Downloaded Org-level DQ Report","Downloaded Org-Level DQ Report",                             
+        Event == "Downloaded System-level DQ Report","Downloaded System-level DQ Report",                        
+        Event == "Downloaded File Structure Analysis Report","Downloaded File Structure Analysis Report",           
+        Event == "Downloaded Client Counts Report", "Downloaded System-level Project Dashboard Report",
+        Event == "Downloaded Project Dashboard Report", "Downloaded System-level Project Dashboard Report",
+        Event == "Downloaded PDDE Report", "Downloaded System-level PDDE Report",
+        str_detect(Event, "Downloaded Org-Level Data Quality Reports"), "Downloaded Org-Level DQ Report",
+        str_detect(Event, "Downloaded Org-Level PDDE Reports"), "Downloaded Org-Level PDDE Report",
+        str_detect(Event, "Downloaded Org-Level Project Dashboard Reports"), "Downloaded Org-Level Project Dashboard Report",
+        Event == "Downloaded System-level PDDE Report","Downloaded System-level PDDE Report",
+        str_detect(Event, "Downloaded System-Level Project Dashboard Report"), "Downloaded System-level Project Dashboard Report",
+        str_detect(Event, "Downloaded Project Dashboard Report"), "Downloaded System-level Project Dashboard Report",
+        default = "Other"
+  )) %>% 
+  # fgroup_by(Event2) %>% 
+  # fcount(Event2)
+  fmutate(n_old = 1,
+                    n = ifelse(str_detect(Event, 'for \\d{1,5} organizations'), 
+                               n_old * parse_number(str_extract(Event, 'for \\d{1,5} organizations')),
+                               n_old)) %>%  
+  fgroup_by(Event2) %>% 
+  fsummarize(n = sum(n))
   
 staging_last6months %>%
   fsubset(str_detect(Event, "Download")) %>%
   fsubset(!str_detect(Event, "DEMO MODE")) %>%
   fsubset(!str_detect(Event, "Client Level Export")) %>% 
   fsubset(!str_detect(Event, "System Overview")) %>%
+  fsubset(!str_detect(Event, "System Exits")) %>%
   fsubset(!str_detect(Event, "Sys Inflow Outflow")) %>% 
-  group_by(Event, EventCategory) %>% 
-  count(Event) %>%
-  ggplot(aes(fill=Event, y=n, x=EventCategory)) + 
+  fsubset(!str_detect(Event, "Attempting to Download")) %>% 
+  fmutate(Event2 = fcase(
+        Event == "Downloaded Client Level Export","Downloaded Client Level Export",
+        Event == "Downloaded Org-level DQ Report","Downloaded Org-Level DQ Report",                             
+        Event == "Downloaded System-level DQ Report","Downloaded System-level DQ Report",                        
+        Event == "Downloaded File Structure Analysis Report","Downloaded File Structure Analysis Report",           
+        Event == "Downloaded Client Counts Report", "Downloaded System-level Project Dashboard Report",
+        Event == "Downloaded Project Dashboard Report", "Downloaded System-level Project Dashboard Report",
+        Event == "Downloaded PDDE Report", "Downloaded System-level PDDE Report",
+        str_detect(Event, "Downloaded Org-Level Data Quality Reports"), "Downloaded Org-Level DQ Report",
+        str_detect(Event, "Downloaded Org-Level PDDE Reports"), "Downloaded Org-Level PDDE Report",
+        str_detect(Event, "Downloaded Org-Level Project Dashboard Reports"), "Downloaded Org-Level Project Dashboard Report",
+        Event == "Downloaded System-level PDDE Report","Downloaded System-level PDDE Report",
+        str_detect(Event, "Downloaded System-Level Project Dashboard Report"), "Downloaded System-level Project Dashboard Report",
+        str_detect(Event, "Downloaded Project Dashboard Report"), "Downloaded System-level Project Dashboard Report",
+        default = "Other"
+  )) %>% 
+  fmutate(n_old = 1,
+                  n = ifelse(str_detect(Event, 'for \\d{1,5} organizations'), 
+                             n_old * parse_number(str_extract(Event, 'for \\d{1,5} organizations')),
+                             n_old)) %>%  
+  fmutate(Event2 = str_remove(Event2, "Downloaded")) %>% 
+  fgroup_by(Event2, EventCategory) %>% 
+  fsummarize(n = sum(n, na.rm=T)) %>%
+  fungroup() %>% 
+  #count(Event2) %>%
+  ggplot(aes(fill=Event2, y=n, x=EventCategory)) + 
   geom_bar(position="fill", stat="identity") +
   #scale_color_brewer(palette = "Dark2") +
   scale_fill_manual(values = eva_colors) +
   labs(title = "Proportion of Downloads in Last 6 Months - Data Quality",
        x = "",
-       y = "") +
+       y = "", fill = 'Event Category') +
   theme_minimal()
 
 ```
@@ -678,15 +910,16 @@ staging_last6months %>%
   fmutate(Tab = fcase(
     str_detect(Event, "tabChangelog") , "Changelog",
     str_detect(Event, "tabDQExport"), "DQ Export Interface",
-    str_detect(Event, "tabClientCount") , "Project Dashboard",
+    str_detect(Event, "tabClientCount") | str_detect(Event, "tabProjectDashboard") , "Project Dashboard",
     str_detect(Event, "tabDQOrg") , "Organization DQ",
     str_detect(Event, "tabDQSystem") , "System DQ",
     str_detect(Event, "tabLocalSettings") , "Local Settings",
     str_detect(Event, "tabPDDE") , "PDDE DQ",
     str_detect(Event, "tabSystemOverview") , "System Overview",
+    str_detect(Event, "tabSystemExits") , "System Exits",
     str_detect(Event, "tabGlossary") , "Glossary",
     default = as.character(Event)), 
-    Tab = factor(Tab, levels = c("Local Settings", "Project Dashboard", "PDDE DQ", "System DQ", "Organization DQ", "System Overview", "Glossary", "Changelog"))) %>%
+    Tab = factor(Tab, levels = c("Local Settings", "Project Dashboard", "DQ Export Interface","PDDE DQ", "System DQ", "Organization DQ", "System Overview", "System Exits","Glossary", "Changelog"))) %>%
   fcount(Tab, name='n') %>%
   ggplot(aes(x = Tab, y = n, fill = Tab)) +
   geom_bar(stat = "identity") +
@@ -706,7 +939,7 @@ staging_last6months %>%
        x = "Tab",
        y = "Count") +
   theme_minimal() +
-  theme(legend.position = "none") +
+  theme(legend.position = "none",axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1)) +
   guides(fill = guide_legend(ncol = 2))
 
 ```
@@ -718,7 +951,30 @@ counts_by_week %>%
   fsubset(str_detect(Event, "DEMO MODE")) %>%
   fsubset(!str_detect(Event, "System Overview")) %>%
   fsubset(!str_detect(Event, "Sys Inflow Outflow")) %>%
-  ggplot(aes(x = WeekEnding, y = n, group = Event, color = Event, label = n)) +
+  fmutate(Event = str_replace_all(Event, c("<h4>" = "","</h4>" = "","<h5>" = "","</h5>" = ""))) %>% 
+  fmutate(Event2 = fcase(
+    Event == "Downloaded File Structure Analysis Report - DEMO MODE","Downloaded File Structure Analysis Report - DEMO MODE",
+    Event == "Downloaded System-level DQ Report - DEMO MODE", "Downloaded System-level DQ Report - DEMO MODE",
+    Event == "Downloaded Client Level Export - DEMO MODE","Downloaded Client Level Export - DEMO MODE",
+    Event == "Downloaded PDDE Report - DEMO MODE","Downloaded System-level PDDE Report - DEMO MODE",
+    Event == "Downloaded Org-level DQ Report - DEMO MODE","Downloaded Org-Level DQ Report - DEMO MODE",
+    Event == "Downloaded Client Counts Report - DEMO MODE","Downloaded System-level Project Dashboard Report - DEMO MODE",
+    Event == "Downloaded System-level PDDE Report - DEMO MODE", "Downloaded System-level PDDE Report - DEMO MODE",
+    str_detect(Event, "Downloaded Org-Level Data Quality Reports for \\d{1,5} organizations"), "Downloaded Org-Level DQ Report - DEMO MODE",
+    str_detect(Event, "Downloaded Org-Level PDDE Reports for \\d{1,5} organizations"), "Downloaded Org-Level PDDE Report - DEMO MODE",
+    str_detect(Event, "Downloaded Org-Level Project Dashboard Reports for \\d{1,5} Organizations"), "Downloaded Org-Level Project Dashboard Report - DEMO MODE",
+    str_detect(Event, "Downloaded Project Dashboard Report"), "Downloaded System-level Project Dashboard Report - DEMO MODE",
+    str_detect(Event, "Downloaded System-Level Project Dashboard Report"), "Downloaded System-level Project Dashboard Report - DEMO MODE",
+    default = "Other"
+  )) %>% 
+  fsubset(Event2 != 'Other') %>% 
+  fmutate(n_old = 1,
+                  n = ifelse(str_detect(Event, 'for \\d{1,5} organizations'), 
+                             n_old * parse_number(str_extract(Event, 'for \\d{1,5} organizations')),
+                             n_old)) %>%  
+  fgroup_by(WeekEnding, Event2) %>% 
+  fsummarize(n = sum(n, na.rm=T)) %>% 
+  ggplot(aes(x = WeekEnding, y = n, group = Event2, color = Event2, label = n)) +
   geom_line(linewidth=0.8) +
   geom_point(size=1) +
   geom_text(nudge_x = .5, color = "gray15", check_overlap = TRUE) +
@@ -741,6 +997,7 @@ counts_by_week %>%
 counts_by_week %>%
   fsubset(str_detect(Event, "Downloaded System Overview")) %>%
   fsubset(str_detect(Event, "DEMO MODE")) %>%
+  fmutate(Event = str_replace_all(Event, c("<h4>" = "","</h4>" = "","<h5>" = "","</h5>" = ""))) %>% 
   ggplot(aes(x = WeekEnding, y = n, group = Event, color = Event, label = n)) +
   geom_line(linewidth=0.8) +
   geom_point(size=1) +
