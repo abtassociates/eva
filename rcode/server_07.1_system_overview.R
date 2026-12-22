@@ -804,6 +804,7 @@ export_for_qc <- function(inflows_and_outflows_clean) {
 }
 
 store_enrollment_categories_all_for_qc <- function(all_filtered) {
+  logToConsole(session, "Storing enrollment_categories_all for QC")
   # Get an enrollment-level dataset with all enrollments and LH dates, for QC purposes
   # Get all InformationDates for a given enrollment in one cell
   lh_agg <- if(nrow(session$userData$lh_info) > 0) {
