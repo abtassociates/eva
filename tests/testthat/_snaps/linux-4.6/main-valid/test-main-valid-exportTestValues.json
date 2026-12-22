@@ -1413,10 +1413,10 @@
         "RaceNone (in Client.csv) should be NA. Key Info: PersonalID 708323",
         "No match in Enrollment.csv for EnrollmentID 696923. Key Info: EmploymentEducationID 696923_1, InformationDate 2018-05-01",
         "No match in Enrollment.csv for EnrollmentID 696923. Key Info: EmploymentEducationID 696923_3, InformationDate 2019-12-18",
-        "Invalid value of 238 not found in list 3.12.A. Key Info: ExitID 847306, ExitDate 2022-04-19",
-        "Invalid value of 238 not found in list 3.12.A. Key Info: ExitID 760592, ExitDate 2020-01-29",
-        "Invalid value of 99 not found in list 3.12.A. Key Info: ExitID 819378, ExitDate 2021-10-06",
-        "Invalid value of 99 not found in list 3.12.A. Key Info: ExitID 845390, ExitDate 2022-07-28",
+        "Invalid value of 238 not found in list 3.12.A. Key Info: ExitID 834979, ExitDate 2022-02-01",
+        "Invalid value of 99 not found in list 3.12.A. Key Info: ExitID 777130, ExitDate 2020-10-05",
+        "Invalid value of 99 not found in list 3.12.A. Key Info: ExitID 787765, ExitDate 2020-11-18",
+        "Invalid value of 238 not found in list 3.12.A. Key Info: ExitID 857456, ExitDate 2022-08-09",
         "String length should not exceed 50. Key Info: IncomeBenefitsID 846642_1, InformationDate 2022-04-07",
         "String length should not exceed 50. Key Info: IncomeBenefitsID 846642_3, InformationDate 2022-06-16"
       ],
@@ -1901,10 +1901,10 @@
         "708323",
         "696923",
         "696923",
-        "847306",
-        "760592",
-        "819378",
-        "845390",
+        "834979",
+        "777130",
+        "787765",
+        "857456",
         "846642",
         "846642"
       ]
@@ -1944,7 +1944,7 @@
         ],
         [
           "Error        :21  ",
-          "1st Qu.:  2.50  ",
+          "1st Qu.:  3.25  ",
           "Homelessness Start Date Later Than Entry                    : 1  "
         ],
         [
@@ -1953,29 +1953,29 @@
           "Homelessness Start Date conflicts with Living Situation data: 1  "
         ],
         [
-          "NAs          : 1  ",
-          "Mean   : 22.79  ",
+          null,
+          "Mean   : 23.24  ",
           "Conflicting Health Insurance yes/no at Entry                : 1  "
         ],
         [
           null,
-          "3rd Qu.: 21.50  ",
+          "3rd Qu.: 21.75  ",
           "Conflicting Health Insurance yes/no at Exit                 : 1  "
         ],
         [
           null,
           "Max.   :251.00  ",
-          "(Other)                                                     :40  "
+          "Conflicting Income yes/no at Entry                          : 1  "
         ],
         [
           null,
           null,
-          "NAs                                                         : 1  "
+          "(Other)                                                     :39  "
         ]
       ],
       "Project Summary": [
         [
-          "Length:123        ",
+          "Length:122        ",
           "High Priority: 9  ",
           "Invalid Homelessness Start Date/Number of Months Homeless: 7  ",
           "Min.   :  1.000  "
@@ -1994,9 +1994,9 @@
         ],
         [
           null,
-          "NAs          : 1  ",
+          null,
           "Conflicting Health Insurance yes/no at Entry             : 5  ",
-          "Mean   :  8.707  "
+          "Mean   :  8.762  "
         ],
         [
           null,
@@ -2007,13 +2007,13 @@
         [
           null,
           null,
-          "(Other)                                                  :93  ",
+          "Conflicting Health Insurance yes/no at Exit              : 4  ",
           "Max.   :181.000  "
         ],
         [
           null,
           null,
-          "NAs                                                      : 1  ",
+          "(Other)                                                  :89  ",
           null
         ]
       ],
@@ -2034,7 +2034,7 @@
           "There is a discrepancy between the data element indicating that the client is receiving income and the data elements regarding the income sources. Please verify this client's income to correct this error.                                                                                                                                                                                                                                                                                                                                                                                                                                                                         : 2  "
         ],
         [
-          "NAs          : 1  ",
+          null,
           "Conflicting Health Insurance yes/no at Entry                : 1  ",
           "Certain HMIS data elements are considered \"dependent fields,\" and data collection for these fields is based on specific responses to other related data elements known as \"parent fields.\" In some cases, a dependent field is expected to be blank in HMIS unless a specific response option is selected for a parent field. In other cases, a dependent field is flagged for being blank when it shouldn't be based on the selected response option in the parent field. The Detail column will identify the dependent and parent fields and the relevant dependency logic. Please refer to the HMIS Data Dictionary for more information on dependent fields and response options.: 2  "
         ],
@@ -2045,13 +2045,13 @@
         ],
         [
           null,
-          "(Other)                                                     :40  ",
-          "(Other)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              :22  "
+          "Conflicting Income yes/no at Entry                          : 1  ",
+          "According to this client's assessment at Project Start, their Approximate Date Homeless was over three years ago, which would mean their Number of Times Homeless would have to be 1 and their Number of Months Homeless would have to be \"More than 12 months\".                                                                                                                                                                                                                                                                                                                                                                                                                     : 1  "
         ],
         [
           null,
-          "NAs                                                         : 1  ",
-          "NAs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  : 1  "
+          "(Other)                                                     :39  ",
+          "(Other)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              :21  "
         ]
       ],
       "High Priority": [
@@ -2142,16 +2142,16 @@
       ],
       "Errors": [
         [
-          "Length:252        ",
-          "Length:252        ",
-          "Length:252        ",
-          "Length:252        ",
+          "Length:251        ",
+          "Length:251        ",
+          "Length:251        ",
+          "Length:251        ",
           "Incomplete Living Situation Data           : 41  ",
-          "Length:252        ",
-          "Length:252        ",
-          "Length:252        ",
+          "Length:251        ",
+          "Length:251        ",
+          "Length:251        ",
           "Min.   :2018-06-27  ",
-          "Length:252        "
+          "Length:251        "
         ],
         [
           "Class :character  ",
@@ -2162,7 +2162,7 @@
           "Class :character  ",
           "Class :character  ",
           "Class :character  ",
-          "1st Qu.:2021-01-06  ",
+          "1st Qu.:2021-01-01  ",
           "Class :character  "
         ],
         [
@@ -2186,7 +2186,7 @@
           null,
           null,
           null,
-          "Mean   :2021-06-12  ",
+          "Mean   :2021-06-11  ",
           null
         ],
         [
@@ -2218,7 +2218,7 @@
           null,
           null,
           null,
-          "(Other)                                    :110  ",
+          "(Other)                                    :109  ",
           null,
           null,
           null,
@@ -2657,7 +2657,7 @@
         2,
         137,
         1,
-        2,
+        1,
         3,
         2,
         4
@@ -2746,9 +2746,9 @@
       },
       "Count": {
         "Min.": 1,
-        "1st Qu.": 2,
+        "1st Qu.": 1,
         "Median": 3,
-        "Mean": 17.85714285714286,
+        "Mean": 17.80952380952381,
         "3rd Qu.": 12,
         "Max.": 137
       }
@@ -3071,8 +3071,8 @@
       "Earliest-ReportStatusDetail": {
         "Housed": 0,
         "Homeless": 594,
-        "First-Time Homeless": 3514,
-        "Returned from Permanent": 228,
+        "First-Time Homeless": 3513,
+        "Returned from Permanent": 229,
         "Re-engaged from Non-Permanent": 509,
         "Continuous at Start": 0,
         "Unknown": 0,
@@ -4435,13 +4435,13 @@
       "Organization Summary": [
         [
           "Length:1026       ",
-          "High Priority: 90  ",
+          "High Priority: 89  ",
           "Dependent Field Data Collection Issue: 33  ",
           "Min.   :   1.00  "
         ],
         [
           "Class :character  ",
-          "Error        :456  ",
+          "Error        :457  ",
           "Unknown Destination                  : 26  ",
           "1st Qu.:   3.00  "
         ],
@@ -4547,7 +4547,7 @@
           "Mode  :character  ",
           "Mode  :character  ",
           "Mode  :character  ",
-          "Median :2021-04-06  ",
+          "Median :2021-04-04  ",
           "Mode  :character  "
         ],
         [

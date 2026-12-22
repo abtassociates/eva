@@ -1,53 +1,7 @@
-# Factor levels for Inflow and Outflow types -----------------------------------
-active_at_levels <- c(
-  "Housed",
-  "Homeless"
-)
 
-# All possible levels
-inflow_detail_levels <- c(
-  "First-Time Homeless", 
-  "Returned from Permanent",
-  "Re-engaged from Non-Permanent",
-  "Continuous at Start",
-  "Unknown",
-  "First-of-Month Exit",
-  "something's wrong"
-)
-
-outflow_detail_levels <- c(
-  "Exited, Non-Permanent",
-  "Exited, Permanent",
-  "Continuous at End",
-  "Last-of-Month Entry",
-  "Inactive",
-  "something's wrong"
-)
-
-# Levels for detail chart
-inflow_chart_detail_levels <- c(
-  "First-Time Homeless", 
-  "Returned from Permanent",
-  "Re-engaged from Non-Permanent"
-)
-
-outflow_chart_detail_levels <- c(
-  "Exited, Non-Permanent",
-  "Exited, Permanent",
-  "Inactive"
-)
-
-inflow_outflow_levels <- c("Inflow","Outflow")
 
 mbm_inflow_levels <- c("Active at Start: Homeless", "Inflow")
 mbm_outflow_levels <- c("Outflow", "Active at End: Housed")
-
-# Levels for summary chart
-inflow_summary_chart_levels <- c(
-  "Active at Start",
-  "Inflow",
-  "something's wrong"
-)
 
 outflow_summary_chart_levels <- c(
   "Outflow",
@@ -525,7 +479,7 @@ get_syso_inflow_outflow_annual_plot <- function(id, isExport = FALSE) {
     
     ggtitle(
       paste0(
-        sys_total_count_display(total_clients),
+        sys_total_count_display(total_clients, full_unit_of_analysis_display()),
         "Total Change: ",
         if(total_change > 0) "+" else "", scales::comma(total_change),
         "\n",
@@ -534,7 +488,7 @@ get_syso_inflow_outflow_annual_plot <- function(id, isExport = FALSE) {
     ) +
     
     # pattern fills
-    scale_fill_pattern_eva(bg = bar_bg, fg = bar_fg, patterns = bar_patterns, min_size = unit(1, 'mm'), lwd = 2,
+    fillpattern::scale_fill_pattern(bg = bar_bg, fg = bar_fg, patterns = bar_patterns, min_size = unit(1, 'mm'), lwd = 2,
                         breaks = fill_breaks, labels = c("Housed","Homeless","Inflow","Outflow")) +
    
     # distance between bars and x axis line
@@ -694,7 +648,7 @@ get_syso_inflow_outflow_monthly_plot <- function(isExport = FALSE) {
       ) +
       scale_x_discrete(expand = expansion(mult = c(0.045, 0.045))) + # make plto take up more space horizontally
       # pattern fills
-      scale_fill_pattern_eva(bg = bar_bg, fg = bar_fg, patterns = bar_patterns, lwd = 1,
+      fillpattern::scale_fill_pattern(bg = bar_bg, fg = bar_fg, patterns = bar_patterns, lwd = 1,
                           breaks = c('Active at Start: Homeless','Inflow','Outflow','Active at End: Housed')) +
       # Update legend title
       ggtitle(
@@ -1245,7 +1199,7 @@ syso_inflow_outflow_data_download <- function(file) {
 
   write_xlsx(
     list(
-      "System Flow Metadata" = sys_export_summary_initial_df(type = 'overview') %>%
+      "System Flow Metadata" = sys_export_summary_initial_df(type = 'overview', session = session, input = input) %>%
         bind_rows(
           sys_export_filter_selections(type = 'overview'),
           syso_inflow_outflow_totals(),
@@ -1282,7 +1236,7 @@ syso_inflow_outflow_ppt_download  <- function(file) {
     file = file,
     type = 'overview',
     title_slide_title = "System Flow",
-    summary_items = sys_export_summary_initial_df(type = 'overview') %>%
+    summary_items = sys_export_summary_initial_df(type = 'overview', session = session, input = input) %>%
       filter(Chart != "Start Date" & Chart != "End Date") %>% 
       bind_rows(
         sys_export_filter_selections(type = 'overview'),
@@ -1307,6 +1261,7 @@ syso_inflow_outflow_ppt_download  <- function(file) {
     startDate = session$userData$ReportStart, 
     endDate = session$userData$ReportEnd, 
     sourceID = session$userData$Export$SourceID,
-    in_demo_mode = input$in_demo_mode
+    in_demo_mode = input$in_demo_mode,
+    session = session
   )
 }

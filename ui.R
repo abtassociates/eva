@@ -800,7 +800,6 @@ nav_menu(
           )
         )
       )
-
     ),
     
     navset_card_underline(
@@ -923,6 +922,7 @@ nav_menu(
             tab_syso_status_subtabs_information
           )
         )
+        
       ),
       
       ## System Demographics/Composition --------------
@@ -1327,7 +1327,11 @@ nav_panel(
       custom_sys_export_dropdown("syse")
     )
   ) # End syse_tabbox
-)
+),
+
+# Unsheltered Homelessness ------------------------------------------------
+  mod_unsheltered_ui(id = 'unsh'),
+ 
 ),
 # Resources menu -----------
 nav_menu(

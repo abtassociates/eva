@@ -950,6 +950,17 @@ tabDQSystem_instructions <-  HTML("
                your CoC leadership, a broader view of the state of your HMIS
                data quality.</p>")
 
+tabUnsheltered_instructions <- HTML("<h4>Placeholder Instructions</h4>")
+
+tab_unsh_dist_subtabs_information <- HTML("<h4>Placeholder Instructions</h4>")
+
+tab_unsh_demog_subtabs_information <- HTML("<h4>Placeholder Instructions</h4>")
+
+tab_unsh_pit_subtabs_information <- HTML("<h4>Placeholder Instructions</h4>")
+
+tab_unsh_status_subtabs_information <- HTML("<h4>Placeholder Instructions</h4>")
+
+
 tabSystemExits_instructions <- HTML("<h4>System Exits</h4>
                 <p>The System Exits page in Eva features four system performance panels: the Exits by Type Panel,
                 the Exits by Year Panel, the Exits by Subpopulation, and the Exits to PH Demographics Panel. 

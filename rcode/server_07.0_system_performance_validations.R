@@ -1,7 +1,3 @@
-suppression_msg <- "The chart cannot be displayed because there are fewer than 11 clients."
-no_data_msg <- "No data to show."
-no_valid_data_msg <- "No valid data to show."
-all_data_suppressed_msg <- "The chart will not display because all data has been suppressed."
 
 sys_perf_validations <- list(
   syso = list(
@@ -17,80 +13,48 @@ sys_perf_validations <- list(
   )
 )
 
-eval_chart_validity <- function(counts, min_count = 10) {
-  force(counts)
-  
-  # # 1. Check Master Data directly
-  # AS 9/30/26: Is this needed or do we handle this in 07?
-  master_df <- session$userData$enrollment_categories
-  if (is.null(master_df) || fnrow(master_df) == 0) {
-    return(list(valid = FALSE, message = no_valid_data_msg))
-  }
-
-  # Flatten to a numeric vector (handles single number or c(n1, n2))
-  counts <- unlist(counts)
-  
-  # 2. Check if any count is zero or missing
-  if (length(counts) == 0 || any(is.na(counts)) || any(counts == 0)) {
-    return(list(valid = FALSE, message = no_data_msg))
-  }
-  
-  # 3. Check suppression threshold (> 10)
-  if (any(counts <= min_count)) {
-    return(list(valid = FALSE, message = suppression_msg))
-  }
-  
-  # Passed all validations
-  list(valid = TRUE, message = NULL)
-}
-
-# Shiny UI wrapper for renderPlot / renderDT
-validate_chart <- function(val) {
-  validate(need(val$valid, message = val$message))
-}
-
 # VALIDATIONS -------------
 syse_chart_validation_type <- reactive({
-  eval_chart_validity(fnrow(all_filtered_syse()))
+  eval_chart_validity(fnrow(all_filtered_syse()), session = session)
 })
 syse_chart_validation_time <- reactive({
-  eval_chart_validity(fnrow(all_filtered_syse_time()))
+  eval_chart_validity(fnrow(all_filtered_syse_time()), session = session)
 })
 
 syse_chart_validation_subpop <- reactive({
-  eval_chart_validity(list(fnrow(subpop()), fnrow(everyone_else())))
+  eval_chart_validity(list(fnrow(subpop()), fnrow(everyone_else())), session = session)
 })
 
 syse_chart_validation_phd <- reactive({
-  eval_chart_validity(list(fnrow(syse_phd_raw_exits()), fnrow(syse_phd_ph_exits())))
+  eval_chart_validity(list(fnrow(syse_phd_raw_exits()), fnrow(syse_phd_ph_exits())), session = session)
 })
 
 
 # VALIDATIONS --------------
 
 syso_chart_validation_comp <- reactive({
-  eval_chart_validity(fnrow(syso_comp_clean_df()))
+  eval_chart_validity(fnrow(syso_comp_clean_df()), session = session)
 })
 syso_chart_validation_status <- reactive({
-  eval_chart_validity(fnrow(get_sankey_data_raw()))
+  eval_chart_validity(fnrow(get_sankey_data_raw()), session = session)
 })
 syso_chart_validation_flow <- reactive({
-  eval_chart_validity(fnrow(get_inflow_outflow_full()))
+  eval_chart_validity(fnrow(get_inflow_outflow_full()), session = session)
 })
 syso_chart_validation_mbm <- reactive({
   eval_chart_validity(fnunique(
     get_inflow_outflow_monthly()$PersonalID
-  ))
+  ), session = session)
 })
 
 syso_chart_validation_mbm_inactive <- reactive({
   eval_chart_validity(fnunique(
     get_inflow_outflow_monthly()[OutflowTypeDetail == "Inactive"]$PersonalID
-  ))
+  ), session = session)
 })
 
 syso_chart_validation_mbm_fth <- reactive({
   eval_chart_validity(fnunique(
     get_inflow_outflow_monthly()[InflowTypeDetail == "First-Time Homeless"]$PersonalID
-  ))
+  ), session = session)
 })

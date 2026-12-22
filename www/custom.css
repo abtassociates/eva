@@ -91,6 +91,12 @@
   font-size: 1rem;
 }
 
+/****FSA*****/
+#downloadFileStructureAnalysis, #downloadImpermissibleCharacterDetailBtn {
+  width: 359px;
+}
+
+
 /***********
 SESSION TIMEOUT
 ************/
@@ -113,3 +119,4 @@ body.idle-timeout-occurred #ss-connect-dialog {
   text-align:center;
   padding:20px;
 }
+

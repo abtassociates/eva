@@ -35,7 +35,12 @@ if (fnrow(enrollment_prep) == 0) {
 if (allv(enrollment_prep$ProjectType, 12)) {
   logToConsole(session, "Only HP enrollments found - skipping System Performance")
   intentional_stop(session, "Only HP enrollments found - skipping System Performance")
-}
+} #else if(){
+  #nav_show(id = 'pageid', target = "menuSysPerf", session = session)
+  #nav_hide(id = 'pageid', target = 'tabUnsheltered', session = session)
+#  setProgress(detail = "Preparing System Overview Data", value = .85)
+#}
+ 
 
 
 
@@ -435,9 +440,9 @@ enrollment_categories <- enrollment_categories %>%
 lh_cls <- CurrentLivingSituation %>%
   fsubset(
     CurrentLivingSituation %in% homeless_livingsituation_incl_TH, 
-    EnrollmentID, InformationDate
+    EnrollmentID, InformationDate, CurrentLivingSituation
   ) %>%
-  funique()
+  funique(cols = c('EnrollmentID','InformationDate'))
 
 # Remove "problematic" enrollments ----------------------------------
 # These are non-residential (other than SO) enrollments for which we have no LH evidence: 
@@ -479,11 +484,12 @@ enrollment_categories <- enrollment_categories %>%
 # first_lh_date and last_lh_date are also used to determine days_since_last_lh. And first_lh_date is used for the FTH Inflow status
 session$userData$lh_info <- rowbind(
   lh_cls %>% 
-    fselect(EnrollmentID, lh_date = InformationDate) |>
+    fselect(EnrollmentID, lh_date = InformationDate, CurrentLivingSituation) |>
     funique(),
   session$userData$Services %>% 
     fselect(EnrollmentID, lh_date = DateProvided) %>%
-    funique()
+    funique(),
+  fill = TRUE
 ) %>%
   join(
     enrollment_categories |> fselect(EnrollmentID, PersonalID, ProjectType, EntryDate, MoveInDateAdjust, ExitDate, ExitAdjust, days_lh_valid, lh_at_entry, lh_prior_livingsituation),
@@ -541,6 +547,7 @@ session$userData$lh_info <- rowbind(
     ProjectType, 
     MoveInDateAdjust,
     lh_prior_livingsituation, 
+    CurrentLivingSituation,
     days_lh_valid,
     lh_date,
     first_lh_date,
@@ -549,10 +556,11 @@ session$userData$lh_info <- rowbind(
   )
 
 
-session$userData$enrollment_categories <- enrollment_categories %>%
+enrollment_categories <- enrollment_categories %>%
   join(
-    session$userData$lh_info %>% fselect(EnrollmentID, first_lh_date, last_lh_date) %>% funique(),
-    on = "EnrollmentID"
+    session$userData$lh_info %>% fselect(EnrollmentID, first_lh_date, last_lh_date, CurrentLivingSituation) %>% 
+      funique(),
+    on = "EnrollmentID", multiple = TRUE
   ) %>%
   fmutate(
     # "Trimming" EntryDate and ExitAdjust for non-res and NbN projects
@@ -573,8 +581,28 @@ session$userData$enrollment_categories <- enrollment_categories %>%
       ExitAdjust
     ),
     adjusted_dates = EntryDate != EntryDate_orig | ExitAdjust != ExitAdjust_orig
-  ) %>%
+   ) %>%
   fsubset(EntryDate < ExitAdjust) # After trimming, want to ensure that the new EntryDate < new ExitAdjust
+
+## define homelessness_type statuses by enrollment, aggregating across (potentially) multiple CLS records
+hl_types <- enrollment_categories %>% 
+  fgroup_by(EnrollmentID) %>% 
+  fsummarize(unsheltered = all(ProjectType == out_project_type) |
+            all(ProjectType %in% non_res_nonlh_project_types) &
+               (any(!is.na(CurrentLivingSituation) & CurrentLivingSituation == 116)) |
+                  (any(!is.na(LivingSituation) & LivingSituation == 116)),
+          sheltered = all(ProjectType %in% lh_residential_project_types) |
+            all(ProjectType %in% non_res_nonlh_project_types) &
+            ((any(!is.na(CurrentLivingSituation) & CurrentLivingSituation %in% setdiff(homeless_livingsituation_incl_TH, 116))) |
+               (any(!is.na(LivingSituation) & (lh_prior_livingsituation == TRUE) & LivingSituation != 116))),
+          permanent_housing = all(ProjectType %in% ph_project_types)
+  ) %>%
+  fungroup()
+
+enrollment_categories <- enrollment_categories %>% 
+  join(hl_types, on = 'EnrollmentID')
+  
+session$userData$enrollment_categories <- enrollment_categories
 
 # Force run/calculate period_specific_data reactive
 # Better to do it up-front than while charts are loading

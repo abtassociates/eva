@@ -1005,3 +1005,49 @@ format_traceback <- function(err) {
     sep = "\n"
   )
 }
+
+last_wednesday <- function(year, month) {
+  # Get the last day of the month
+  last_day <- ceiling_date(ymd(paste(year, month, "01", sep = "-")), "month") - days(1)
+  # Find the weekday of the last day (1 = Sunday, 7 = Saturday)
+  weekday <- wday(last_day)
+  # Calculate the difference to the last Wednesday (4 = Wednesday)
+  diff <- ifelse(weekday >= 4, weekday - 4, weekday + 3)
+  # Subtract the difference to get the last Wednesday
+  last_day - days(diff)
+}
+
+get_pits <- function(session){
+  # get the last date in activeInventory
+  lastday <- as.Date(session$userData$ReportEnd)
+  y_last <- year(lastday)
+  # the quarters end on the last wednedsay of january, april, july & october
+  # create a function to get the exact date given a month and year
+  last_wednesday <- function(year, month) {
+    # Get the last day of the month
+    last_day <- ceiling_date(ymd(paste(year, month, "01", sep = "-")), "month") - days(1)
+    # Find the weekday of the last day (1 = Sunday, 7 = Saturday)
+    weekday <- wday(last_day)
+    # Calculate the difference to the last Wednesday (4 = Wednesday)
+    diff <- ifelse(weekday >= 4, weekday - 4, weekday + 3)
+    # Subtract the difference to get the last Wednesday
+    last_day - days(diff)
+  }
+  
+  q1_PIT <- as.Date(fifelse( last_wednesday(y_last, 1) <= lastday, # if lastday is after the current year's 1st quarter,
+                             last_wednesday(y_last,1), # use last wedensday of this january
+                             last_wednesday(y_last-1,1))) # else use last wednesday of last january
+  q2_PIT <- as.Date(fifelse( last_wednesday(y_last, 4) <= lastday, # if lastday is after the current year's 2nd quarter,
+                             last_wednesday(y_last,4), # use last wedensday of this april
+                             last_wednesday(y_last-1,4))) # else use last wednesday of last april
+  q3_PIT <- as.Date(fifelse( last_wednesday(y_last, 7) <= lastday, # if lastday is after the current year's 3rd quarter,
+                             last_wednesday(y_last,7), # use last wedensday of this july
+                             last_wednesday(y_last-1,7))) # else use last wednesday of last july
+  q4_PIT <- as.Date(fifelse( last_wednesday(y_last, 10) <= lastday, # if lastday is after the current year's 4th quarter,
+                             last_wednesday(y_last,10), # use last wedensday of this october
+                             last_wednesday(y_last-1,10))) # else use last wednesday of last october
+  
+  quarters <- c(q1_PIT, q2_PIT, q3_PIT, q4_PIT) # create vector of quarterly dates
+  names(quarters) <- c("Q1", "Q2", "Q3", "Q4")
+  return(quarters[quarters >= as.Date(session$userData$ReportStart)])
+} # get quarterly dates - copied from 08_inv_util.r

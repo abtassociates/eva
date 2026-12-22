@@ -171,13 +171,22 @@ process_upload <- function(upload_filename, upload_filepath) {
     
     # 07 -------------------
     ## if only project type is HP (12), skip System Overview script and hide Sys Perf tab
-    err <- source_trycatch(here("rcode", "07_system_performance.R"))
-    if(!is.null(err)) {
-      nav_hide(id = 'pageid', target = "menuSysPerf", session = session)
-    } else {
-      nav_show(id = 'pageid', target = "menuSysPerf", session = session)
-      setProgress(detail = "Preparing System Overview Data", value = .85)
-    }
+    # if(all(EnrollmentAdjust$ProjectType == hp_project_type)){
+    #   logToConsole(session, "Only HP enrollments found - skipping System Performance")
+    #   nav_hide(id = 'pageid', target = 'menuSysPerf', session = session)
+    # } else {
+      err <- source_trycatch(here("rcode", "07_system_performance.R"))
+      if(!is.null(err)) {
+        nav_hide(id = 'pageid', target = "menuSysPerf", session = session)
+      # } else if(!any(EnrollmentAdjust$ProjectType == out_project_type)) {
+      #   nav_show(id = 'pageid', target = "menuSysPerf", session = session)
+      #   nav_hide(id = 'pageid', target = 'tabUnsheltered', session = session)
+      #   setProgress(detail = "Preparing System Overview Data", value = .85)
+      } else {
+        nav_show(id = 'pageid', target = "menuSysPerf", session = session)
+        setProgress(detail = "Preparing System Overview Data", value = .85)
+      }
+    #}
     
     setProgress(detail = "Done!", value = 1)
     
@@ -287,8 +296,10 @@ process_upload <- function(upload_filename, upload_filepath) {
     
     toggle_sys_components(prefix = 'syso', session$userData$valid_file() == 1)
     toggle_sys_components(prefix = 'syse', session$userData$valid_file() == 1)
+    toggle_sys_components(prefix = 'unsh', session$userData$valid_file() == 1)
     shinyjs::toggle("syse_export_btn", session$userData$valid_file() == 1)
     shinyjs::toggle("syso_export_btn", session$userData$valid_file() == 1)
+    shinyjs::toggle("unsh_export_btn", session$userData$valid_file() == 1)
     
     log_memory(paste0("Upload processing complete. Mirai still processing? ", mirai::unresolved(dq_pdde_mirai)))
   })
