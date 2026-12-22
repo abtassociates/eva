@@ -171,7 +171,11 @@ register_sys_export_server <- function(id_prefix, input, output, session) {
         message(paste0("Running ", report$name, " where func = ", report$gen))
         local_path <- file.path(temp_dir, paste0(report$name, report$ext))
         if(id_prefix == 'unsh'){
-          get(report$gen)(local_path, session = session, mod_outputs = unsh_mod_outputs, suffix=report$suffix)
+          if(report$gen == 'populate_client_level_export'){
+            get(report$gen)(local_path, type = id_prefix, session = session, mod_outputs = unsh_mod_outputs)
+          } else {
+            get(report$gen)(local_path, session = session, mod_outputs = unsh_mod_outputs, suffix=report$suffix)
+          }
         } else if(report$gen %in% c("populate_client_level_export", "sys_comp_ppt_download", "sys_comp_data_download")) {
           get(report$gen)(local_path, type = id_prefix, session = session) 
         } else {

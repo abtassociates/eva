@@ -488,7 +488,8 @@ mod_unsheltered_server <- function(id, global_vars) {
          status_chart = gg_status_chart,
          demog_tabs = reactive(unsh_demog_out$demog_tabs()),
          demog_chart = unsh_demog_out$demog_chart,
-         in_demo_mode = reactive(global_vars$in_demo_mode)
+         in_demo_mode = reactive(global_vars$in_demo_mode),
+         period_data = reactive(unsh_period_specific_data())
        )
      )
     }

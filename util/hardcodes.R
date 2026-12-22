@@ -551,7 +551,7 @@ syse_export_config <- list(
 )
 
 unsh_export_config <- list(
-  #list(suffix = "client", name = "Unsheltered Client Level Export",     gen = "populate_client_level_export",   ext = ".xlsx"),
+  list(suffix = "client", name = "Unsheltered Client Level Export",     gen = "populate_client_level_export",   ext = ".xlsx"),
   list(suffix = "dist",   name = "Unsheltered Distribution",            gen = "unsh_ppt_download",         ext = ".pptx"),
   list(suffix = "dist",   name = "Unsheltered Distribution",            gen = "unsh_data_download",        ext = ".xlsx"),
   list(suffix = "pit",    name = "Unsheltered PIT",                     gen = "unsh_ppt_download",          ext = ".pptx"),
