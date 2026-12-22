@@ -556,11 +556,11 @@ session$userData$lh_info <- rowbind(
   )
 
 
-session$userData$enrollment_categories <- enrollment_categories %>%
+enrollment_categories <- enrollment_categories %>%
   join(
     session$userData$lh_info %>% fselect(EnrollmentID, first_lh_date, last_lh_date, CurrentLivingSituation) %>% 
-      funique(cols=c('EnrollmentID', 'first_lh_date', 'last_lh_date')),
-    on = "EnrollmentID"
+      funique(),
+    on = "EnrollmentID", multiple = TRUE
   ) %>%
   fmutate(
     # "Trimming" EntryDate and ExitAdjust for non-res and NbN projects
@@ -582,22 +582,27 @@ session$userData$enrollment_categories <- enrollment_categories %>%
     ),
     adjusted_dates = EntryDate != EntryDate_orig | ExitAdjust != ExitAdjust_orig
    ) %>%
-  fmutate(unsheltered = (ProjectType == out_project_type) | 
-                        (ProjectType %in% non_res_nonlh_project_types &
-                          ((!is.na(CurrentLivingSituation) & CurrentLivingSituation == 116) |
-                          (!is.na(LivingSituation) & LivingSituation == 116))),
-          sheltered = (ProjectType %in% lh_residential_project_types) |
-                      ProjectType %in% non_res_nonlh_project_types &
-                        ((!is.na(CurrentLivingSituation) & CurrentLivingSituation %in% setdiff(homeless_livingsituation_incl_TH, 116)) |
-                        (!is.na(LivingSituation) & (lh_prior_livingsituation == TRUE) & LivingSituation != 116)),
-          permanent_housing = ProjectType %in% ph_project_types
-  ) %>%
   fsubset(EntryDate < ExitAdjust) # After trimming, want to ensure that the new EntryDate < new ExitAdjust
 
+## define homelessness_type statuses by enrollment, aggregating across (potentially) multiple CLS records
+hl_types <- enrollment_categories %>% 
+  fgroup_by(EnrollmentID) %>% 
+  fsummarize(unsheltered = all(ProjectType == out_project_type) |
+            all(ProjectType %in% non_res_nonlh_project_types) &
+               (any(!is.na(CurrentLivingSituation) & CurrentLivingSituation == 116)) |
+                  (any(!is.na(LivingSituation) & LivingSituation == 116)),
+          sheltered = all(ProjectType %in% lh_residential_project_types) |
+            all(ProjectType %in% non_res_nonlh_project_types) &
+            ((any(!is.na(CurrentLivingSituation) & CurrentLivingSituation %in% setdiff(homeless_livingsituation_incl_TH, 116))) |
+               (any(!is.na(LivingSituation) & (lh_prior_livingsituation == TRUE) & LivingSituation != 116))),
+          permanent_housing = all(ProjectType %in% ph_project_types)
+  ) %>%
+  fungroup()
 
-## calculate client-level homelessness type column, based on whether they have 
-# (a) unsheltered, (b) sheltered, or (c) both types of enrollments within a specific period
-
+enrollment_categories <- enrollment_categories %>% 
+  join(hl_types, on = 'EnrollmentID')
+  
+session$userData$enrollment_categories <- enrollment_categories
 
 # Force run/calculate period_specific_data reactive
 # Better to do it up-front than while charts are loading
