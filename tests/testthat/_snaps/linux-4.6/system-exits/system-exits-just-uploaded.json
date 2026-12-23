@@ -78,15 +78,13 @@
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "fileStructureAnalysis_rows_current": [
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "fileStructureAnalysis_rows_selected": null,
     "fileStructureAnalysis_search": "",
@@ -142,7 +140,7 @@
         "FY26-test-main-valid.zip"
       ],
       "size": [
-        23810030
+        23810089
       ],
       "type": [
         "application/zip"
