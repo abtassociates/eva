@@ -10,6 +10,7 @@
  - Filter Timeliness DFs in Org-level DQ Downloads so they only show the selected Org's data.
  - Ensure all bytes are encoded as UTF-8. (Issue <a href='https://github.com/abtassociates/eva/issues/1127' target ='_blank'>#1127</a>)
  - Fix trimming/adjustment of Entry and Exit Dates for Non-Residential Projects.
+ - Unescaping double quotation marks within a quoted cell. (Issue <a href='https://github.com/abtassociates/eva/issues/1144' target ='_blank'>#1144</a>)
  
 ### New Features
  - Comprehensive System Performance export interface
