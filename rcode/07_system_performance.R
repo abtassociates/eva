@@ -548,7 +548,7 @@ trim_entry_exit <- function(df, lh_info) {
       ),
       ExitAdjust = fifelse(
         ProjectType %in% nbn_non_res & ExitAdjust == no_end_date,
-        last_lh_date,
+        fcoalesce(last_lh_date, EntryDate + days_lh_valid),
         ExitAdjust
       ),
       adjusted_dates = EntryDate != EntryDate_orig | ExitAdjust != ExitAdjust_orig
