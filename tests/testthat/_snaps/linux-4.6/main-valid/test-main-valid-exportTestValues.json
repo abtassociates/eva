@@ -1928,76 +1928,76 @@
         ],
         [
           "Error        :21  ",
-          "1st Qu.:  2.50  ",
+          "1st Qu.:  3.25  ",
           "Homelessness Start Date Later Than Entry                    : 1  "
         ],
         [
           "Warning      :20  ",
-          "Median :  9.00  ",
+          "Median :  9.50  ",
           "Homelessness Start Date conflicts with Living Situation data: 1  "
         ],
         [
-          "NAs          : 1  ",
-          "Mean   : 22.79  ",
+          null,
+          "Mean   : 23.26  ",
           "Conflicting Health Insurance yes/no at Entry                : 1  "
         ],
         [
           null,
-          "3rd Qu.: 21.50  ",
+          "3rd Qu.: 21.75  ",
           "Conflicting Health Insurance yes/no at Exit                 : 1  "
         ],
         [
           null,
           "Max.   :251.00  ",
-          "(Other)                                                     :40  "
+          "Conflicting Income yes/no at Entry                          : 1  "
         ],
         [
           null,
           null,
-          "NAs                                                         : 1  "
+          "(Other)                                                     :39  "
         ]
       ],
       "Project Summary": [
         [
-          "Length:123        ",
+          "Length:122        ",
           "High Priority: 9  ",
           "Invalid Homelessness Start Date/Number of Months Homeless: 7  ",
-          "Min.   :  1.000  "
+          "Min.   :  1.00  "
         ],
         [
           "Class :character  ",
           "Error        :54  ",
           "Unknown Destination                                      : 6  ",
-          "1st Qu.:  1.000  "
+          "1st Qu.:  1.00  "
         ],
         [
           "Mode  :character  ",
           "Warning      :59  ",
           "Unknown SSN                                              : 6  ",
-          "Median :  3.000  "
+          "Median :  3.00  "
         ],
         [
           null,
-          "NAs          : 1  ",
+          null,
           "Conflicting Health Insurance yes/no at Entry             : 5  ",
-          "Mean   :  8.707  "
+          "Mean   :  8.77  "
         ],
         [
           null,
           null,
           "Missing Length of Stay                                   : 5  ",
-          "3rd Qu.:  7.000  "
+          "3rd Qu.:  7.00  "
         ],
         [
           null,
           null,
-          "(Other)                                                  :93  ",
-          "Max.   :181.000  "
+          "Conflicting Health Insurance yes/no at Exit              : 4  ",
+          "Max.   :181.00  "
         ],
         [
           null,
           null,
-          "NAs                                                      : 1  ",
+          "(Other)                                                  :89  ",
           null
         ]
       ],
@@ -2018,7 +2018,7 @@
           "There is a discrepancy between the data element indicating that the client is receiving income and the data elements regarding the income sources. Please verify this client's income to correct this error.                                                                                                                                                                                                                                                                                                                                                                                                                                                                         : 2  "
         ],
         [
-          "NAs          : 1  ",
+          null,
           "Conflicting Health Insurance yes/no at Entry                : 1  ",
           "Certain HMIS data elements are considered \"dependent fields,\" and data collection for these fields is based on specific responses to other related data elements known as \"parent fields.\" In some cases, a dependent field is expected to be blank in HMIS unless a specific response option is selected for a parent field. In other cases, a dependent field is flagged for being blank when it shouldn't be based on the selected response option in the parent field. The Detail column will identify the dependent and parent fields and the relevant dependency logic. Please refer to the HMIS Data Dictionary for more information on dependent fields and response options.: 2  "
         ],
@@ -2029,13 +2029,13 @@
         ],
         [
           null,
-          "(Other)                                                     :40  ",
-          "(Other)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              :22  "
+          "Conflicting Income yes/no at Entry                          : 1  ",
+          "According to this client's assessment at Project Start, their Approximate Date Homeless was over three years ago, which would mean their Number of Times Homeless would have to be 1 and their Number of Months Homeless would have to be \"More than 12 months\".                                                                                                                                                                                                                                                                                                                                                                                                                     : 1  "
         ],
         [
           null,
-          "NAs                                                         : 1  ",
-          "NAs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  : 1  "
+          "(Other)                                                     :39  ",
+          "(Other)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              :21  "
         ]
       ],
       "High Priority": [
@@ -4387,7 +4387,7 @@
         ],
         [
           "Error        :37  ",
-          "1st Qu.:   29.0  ",
+          "1st Qu.:   29.5  ",
           "Homelessness Start Date Later Than Entry                    : 1  "
         ],
         [
@@ -4396,67 +4396,67 @@
           "Homelessness Start Date conflicts with Living Situation data: 1  "
         ],
         [
-          "NAs          : 1  ",
-          "Mean   :  772.2  ",
+          null,
+          "Mean   :  783.0  ",
           "Conflicting Health Insurance yes/no at Entry                : 1  "
         ],
         [
           null,
-          "3rd Qu.:  574.0  ",
+          "3rd Qu.:  595.0  ",
           "Conflicting Health Insurance yes/no at Exit                 : 1  "
         ],
         [
           null,
           "Max.   :11744.0  ",
-          "(Other)                                                     :64  "
+          "Conflicting Income yes/no at Entry                          : 1  "
         ],
         [
           null,
           null,
-          "NAs                                                         : 1  "
+          "(Other)                                                     :63  "
         ]
       ],
       "Organization Summary": [
         [
-          "Length:1026       ",
+          "Length:1019       ",
           "High Priority: 90  ",
-          "Dependent Field Data Collection Issue: 33  ",
+          "Dependent Field Data Collection Issue                    : 33  ",
           "Min.   :   1.00  "
         ],
         [
           "Class :character  ",
           "Error        :456  ",
-          "Unknown Destination                  : 26  ",
+          "Unknown Destination                                      : 26  ",
           "1st Qu.:   3.00  "
         ],
         [
           "Mode  :character  ",
           "Warning      :473  ",
-          "Incomplete or Unknown Name           : 26  ",
+          "Incomplete or Unknown Name                               : 26  ",
           "Median :   8.00  "
         ],
         [
           null,
-          "NAs          :  7  ",
-          "Unknown SSN                          : 26  ",
-          "Mean   :  53.43  "
+          null,
+          "Unknown SSN                                              : 26  ",
+          "Mean   :  53.79  "
         ],
         [
           null,
           null,
-          "Incomplete Living Situation Data     : 26  ",
-          "3rd Qu.:  24.00  "
+          "Incomplete Living Situation Data                         : 26  ",
+          "3rd Qu.:  24.50  "
         ],
         [
           null,
           null,
-          "(Other)                              :882  ",
+          "Invalid Homelessness Start Date/Number of Months Homeless: 26  ",
           "Max.   :5367.00  "
         ],
         [
           null,
           null,
-          "NAs                                  :  7  ",
+          "(Other)                                                  :856  ",
           null
         ]
       ],
@@ -4464,37 +4464,37 @@
         [
           "High Priority: 5  ",
           "Dependent Field Data Collection Issue                       : 2  ",
-          "This data element is required to be collected at Project Start. Please go to the client's assessment at Project Start to enter this data into HMIS.                                                                                                                                                                                                                                                                                   :16  "
+          "This data element is required to be collected at Project Start. Please go to the client's assessment at Project Start to enter this data into HMIS.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  :16  "
         ],
         [
           "Error        :37  ",
           "Homelessness Start Date Later Than Entry                    : 1  ",
-          "This record is being flagged because it is incomplete. Some clients may decline or be unable to provide the answer to one or more questions during an assessment. Please review the HMIS Data Manual, pages 12-13, for further guidance on data completeness. If possible to complete this data, please update the record. Note that high levels of incomplete data for a given element may indicate the need for additional training.:10  "
+          "This record is being flagged because it is incomplete. Some clients may decline or be unable to provide the answer to one or more questions during an assessment. Please review the HMIS Data Manual, pages 12-13, for further guidance on data completeness. If possible to complete this data, please update the record. Note that high levels of incomplete data for a given element may indicate the need for additional training.                                                                                                                                                                                                                                               :10  "
         ],
         [
           "Warning      :28  ",
           "Homelessness Start Date conflicts with Living Situation data: 1  ",
-          "This enrollment overlaps with another enrollment that would indicate a household spent the same night in multiple inventory beds. Please review the HMIS Dual Enrollments and HIC Duplicate Inventory Training Resource for more information.                                                                                                                                                                                         : 7  "
+          "This enrollment overlaps with another enrollment that would indicate a household spent the same night in multiple inventory beds. Please review the HMIS Dual Enrollments and HIC Duplicate Inventory Training Resource for more information.                                                                                                                                                                                                                                                                                                                                                                                                                                        : 7  "
         ],
         [
-          "NAs          : 1  ",
+          null,
           "Conflicting Health Insurance yes/no at Entry                : 1  ",
-          "There is a discrepancy between the data element indicating that the client is receiving income and the data elements regarding the income sources. Please verify this client's income to correct this error.                                                                                                                                                                                                                          : 2  "
+          "There is a discrepancy between the data element indicating that the client is receiving income and the data elements regarding the income sources. Please verify this client's income to correct this error.                                                                                                                                                                                                                                                                                                                                                                                                                                                                         : 2  "
         ],
         [
           null,
           "Conflicting Health Insurance yes/no at Exit                 : 1  ",
-          "This data element is required to be collected at Project Exit. Please go to the client's assessment at Project Exit to enter this data into HMIS.                                                                                                                                                                                                                                                                                     : 2  "
+          "This data element is required to be collected at Project Exit. Please go to the client's assessment at Project Exit to enter this data into HMIS.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    : 2  "
         ],
         [
           null,
-          "(Other)                                                     :64  ",
-          "(Other)                                                                                                                                                                                                                                                                                                                                                                                                                               :33  "
+          "Conflicting Income yes/no at Entry                          : 1  ",
+          "Certain HMIS data elements are considered \"dependent fields,\" and data collection for these fields is based on specific responses to other related data elements known as \"parent fields.\" In some cases, a dependent field is expected to be blank in HMIS unless a specific response option is selected for a parent field. In other cases, a dependent field is flagged for being blank when it shouldn't be based on the selected response option in the parent field. The Detail column will identify the dependent and parent fields and the relevant dependency logic. Please refer to the HMIS Data Dictionary for more information on dependent fields and response options.: 2  "
         ],
         [
           null,
-          "NAs                                                         : 1  ",
-          "NAs                                                                                                                                                                                                                                                                                                                                                                                                                                   : 1  "
+          "(Other)                                                     :63  ",
+          "(Other)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              :31  "
         ]
       ],
       "High Priority": [
