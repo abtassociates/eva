@@ -470,8 +470,8 @@ get_all_lh_info <- function(enrollment_categories, startDate, endDate) {
       fsubset(RecordType == 200) %>%
       fselect(EnrollmentID, lh_date = DateProvided) %>%
       funique()
-  ),
-  idcol = "lh_source"
+    ),
+    idcol = "lh_source"
   ) %>%
     join(
       enrollment_categories |> fselect(EnrollmentID, PersonalID, ProjectType, EntryDate, MoveInDateAdjust, ExitDate, ExitAdjust, days_lh_valid, lh_at_entry, lh_prior_livingsituation),
@@ -588,27 +588,28 @@ process_enrollments <- function(data, start_date, end_date, previous = FALSE) {
     )
   }
   
-  data <- data %>%
+  df <- data %>%
     remove_hp_and_out_of_date(start_date, end_date)
   
   check_empty(
-    data,
+    df,
     "removing HP and enrollments outside Report window and 2 years prior"
   )
   
-  data <- data %>%
+  df <- df %>%
     subset_to_enrollments_in_range(start_date, end_date) %>%
     get_key_vars() %>%
     remove_problematic_enrollments()
   
-  check_empty(data, "removing problematic enrollments")
+  check_empty(df, "removing problematic enrollments")
   passed_07(1)
   
-  lh_info <- get_all_lh_info(data, start_date, end_date)
-  data <- data %>%
+  lh_info <- get_all_lh_info(df, start_date, end_date)
+  
+  df <- df %>%
     trim_entry_exit(lh_info)
   
-  return(list("data"= data, "lh_info" = lh_info))
+  return(list("data"= df, "lh_info" = lh_info))
 }
 
 # Current Year -----------------------------------------------------------
@@ -617,7 +618,6 @@ ec <- process_enrollments(
   session$userData$ReportStart,
   session$userData$ReportEnd
 )
-
 session$userData$enrollment_categories <- ec$data
 session$userData$lh_info <- ec$lh_info
 
