@@ -402,11 +402,6 @@ get_key_vars <- function(df) {
         default = 0
       ),
       
-      # Set MoveInDateAdjust to no_end_date if NA. 
-      # This will allow us to just use MoveInDateAdjust without also checking for NA
-      # MoveInDateAdjust is used to determine if/when a person was Housed.
-      MoveInDateAdjust = fcoalesce(MoveInDateAdjust, no_end_date),
-        
       lh_at_entry = ProjectType %in% c(lh_project_types, ph_project_types) | 
         (ProjectType %in% non_res_project_types & lh_prior_livingsituation)
     ) %>% 
