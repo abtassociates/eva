@@ -456,10 +456,10 @@ remove_problematic_enrollments <- function(df) {
 get_all_lh_info <- function(enrollment_categories, startDate, endDate) {
   # This step does 2 things:
   #  1. Compute lh_date, first_lh_cls_date. and last_lh_date
-  #  2. Modify EntryDate and ExitAdjust to be these first and last LH CLS dates. 
-  # This is because such projects SHOULD have an LH CLS when they enter, but don't always do this.
+  #  2. Modify EntryDate and ExitAdjust of non-res and NbN projects to be these first and last LH CLS dates 
+  # This is because such projects SHOULD have an LH CLS when they enter/Exit, but don't always do this.
   # So we set Entry and Exit to the first/last LH CLS dates in these cases.
-  #     Entry trimming is only applicable to non-res non-lh projects with no LH PLS
+  #     Entry trimming is only applicable to non-res non-lh projects with no LH PLS, and thus only uses CLS records
   #     Exit trimming is same but also includes NbNs with no ExitDate
   # lh_date is the InformationDate (Non-Res) or DateProvided (ES-NbN)
   lh_info <- rowbind(list(

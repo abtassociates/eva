@@ -7,7 +7,8 @@
  - Fix display of try-catch popup title in some cases
  - Add missing inflow and outflow statuses in the Month-by-Month Export. (Issue <a href='https://github.com/abtassociates/eva/issues/1098' target ='_blank'>#1098</a>)
  - Moving Services.RecordType subset later, so that the Dependent Field Data Collection checks can operate on *all* Services records.
-
+ - Fixing Entry and ExitDate trimming for non-residential projects, especially with the later Services.RecordType == 200 subset.
+ 
 ### New Features
  - New comprehensive System Performance export interface.
 
