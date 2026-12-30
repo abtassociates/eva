@@ -7,7 +7,8 @@
  - Fix display of try-catch popup title in some cases
  - Add missing inflow and outflow statuses in the Month-by-Month Export. (Issue <a href='https://github.com/abtassociates/eva/issues/1098' target ='_blank'>#1098</a>)
  - Moving Services.RecordType subset later, so that the Dependent Field Data Collection checks can operate on *all* Services records.
-
+ - Fix small display issue of the list name for Invalid Non-Null flags on DisabilityResponse
+ 
 ### New Features
  - New comprehensive System Performance export interface.
 
