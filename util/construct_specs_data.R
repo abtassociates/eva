@@ -131,7 +131,6 @@ cols_and_data_types <- cols_and_data_types %>%
     List = str_trim(ifelse(List == "1.1000000000000001", "1.1", List)),
     Name = gsub("\u00A0", "", Name),
     Name = ifelse(Name == "SSN[1]", "SSN", ifelse(Name == "Geocode[1]", "Geocode", Name)),
-    valid_values = valid_values[List],
     is_str = substr(Type, 1, 1) == "S" & Type != "S",
     str_len_limit = fifelse(is_str, as.numeric(sub("S", "",Type)), NA),
     nulls_allowed = Null == "Y" & !is.na(Null),
@@ -268,7 +267,7 @@ special_validation_rules <- list(
 
 invalid_non_null_dynamic_lists <- list(
   Disabilities_DisabilityResponse = quote(
-    fifelse(DisabilityType == 10, "4.10.2", "1,8")
+    fifelse(DisabilityType == 10, "4.10.2", "1.8")
   ),
   Services_TypeProvided = quote(
     unname(record_type_list_lookup[as.character(RecordType)])
@@ -481,8 +480,7 @@ specs_rules[
 print("saving specs_prepped.rds file")
 saveRDS(
   list(
-    specs_rules = specs_rules, 
-    reporting_info = reporting_info, 
+    specs_rules = specs_rules,
     valid_values_df = valid_values_df,
     valid_values = valid_values,
     cols_and_data_types = cols_and_data_types,
