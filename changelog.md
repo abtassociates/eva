@@ -12,6 +12,8 @@
  - Fix trimming/adjustment of Entry and Exit Dates for Non-Residential Projects.
  - Unescaping double quotation marks within a quoted cell. (Issue <a href='https://github.com/abtassociates/eva/issues/1144' target ='_blank'>#1144</a>)
  - Allow 99 as a valid value for list 3.12.A, used by Subsidy Type columns.
+ - Remove old missing subsidy DQ checks from 05 script. They had been removed from EvaChecks.csv, causing the issue to be NA in the exports.
+ - Fix small display issue of the list name for Invalid Non-Null flags on DisabilityResponse.
  
 ### New Features
  - Comprehensive System Performance export interface

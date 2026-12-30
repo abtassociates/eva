@@ -51,8 +51,7 @@
       41,
       42,
       43,
-      44,
-      45
+      44
     ],
     "dq_org_guidance_summary_rows_current": [
       1,
@@ -240,8 +239,7 @@
       115,
       116,
       117,
-      118,
-      119
+      118
     ],
     "dq_organization_summary_table_rows_current": [
       1,
@@ -1055,8 +1053,7 @@
       "Priority": {
         "High Priority": 5,
         "Error": 21,
-        "Warning": 18,
-        "NAs": 1
+        "Warning": 18
       },
       "Issue": {
         "Homelessness Start Date Later Than Entry": 1,
@@ -1124,8 +1121,7 @@
         "Missing War(s)": 1,
         "Missing Year Entered Service": 0,
         "Missing Year Separated": 0,
-        "Dependent Field Data Collection Issue": 2,
-        "NAs": 1
+        "Dependent Field Data Collection Issue": 2
       },
       "Guidance": {
         "This client has an Approximate Date Homelessness Started in their enrollment that is after their Project Start Date. The information at Project Start should reflect the client's situation at the point of Project Start, so this date may have been incorrectly entered.": 1,
@@ -1161,21 +1157,19 @@
         "According to this client's assessment at Project Start, they experienced a single episode of homelessness in the three years prior to their enrollment and the approximate date homelessness started known, but the total number of months they experienced homelessness prior to this enrollment is inconsistent with the given dates. Please double-check this information for consistency and accuracy.": 1,
         "This enrollment may be missing a Move-In Date. It is being flagged because the length of time since the enrollment date is in the top 1-2% for this project type. Please be sure this household is still awaiting housing in this project and if not, record the date they either moved into housing or exited your project. If they are still awaiting housing, do not change the data.": 0,
         "This household has been housed in your project for a relatively long time compared to enrollments into the same project type in the rest of your system. If they have exited, please enter an Exit Date, otherwise consider using Move On Assistance funds. If they need to remain in the project, leave everything as is.": 1,
-        "Certain HMIS data elements are considered \"dependent fields,\" and data collection for these fields is based on specific responses to other related data elements known as \"parent fields.\" In some cases, a dependent field is expected to be blank in HMIS unless a specific response option is selected for a parent field. In other cases, a dependent field is flagged for being blank when it shouldn't be based on the selected response option in the parent field. The Detail column will identify the dependent and parent fields and the relevant dependency logic. Please refer to the HMIS Data Dictionary for more information on dependent fields and response options.": 2,
-        "NAs": 1
+        "Certain HMIS data elements are considered \"dependent fields,\" and data collection for these fields is based on specific responses to other related data elements known as \"parent fields.\" In some cases, a dependent field is expected to be blank in HMIS unless a specific response option is selected for a parent field. In other cases, a dependent field is flagged for being blank when it shouldn't be based on the selected response option in the parent field. The Detail column will identify the dependent and parent fields and the relevant dependency logic. Please refer to the HMIS Data Dictionary for more information on dependent fields and response options.": 2
       }
     },
     "dq_organization_summary_table": {
       "Project Name": {
-        "Length": "119",
+        "Length": "118",
         "Class": "character",
         "Mode": "character"
       },
       "Priority": {
         "High Priority": 9,
         "Error": 54,
-        "Warning": 55,
-        "NAs": 1
+        "Warning": 55
       },
       "Issue": {
         "Homelessness Start Date Later Than Entry": 3,
@@ -1243,14 +1237,13 @@
         "Missing War(s)": 1,
         "Missing Year Entered Service": 0,
         "Missing Year Separated": 0,
-        "Dependent Field Data Collection Issue": 3,
-        "NAs": 1
+        "Dependent Field Data Collection Issue": 3
       },
       "Clients": {
         "Min.": 1,
         "1st Qu.": 1,
         "Median": 3,
-        "Mean": 8.53781512605042,
+        "Mean": 8.601694915254237,
         "3rd Qu.": 7,
         "Max.": 181
       }
