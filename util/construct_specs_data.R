@@ -267,7 +267,7 @@ special_validation_rules <- list(
 
 invalid_non_null_dynamic_lists <- list(
   Disabilities_DisabilityResponse = quote(
-    fifelse(DisabilityType == 10, "4.10.2", "1,8")
+    fifelse(DisabilityType == 10, "4.10.2", "1.8")
   ),
   Services_TypeProvided = quote(
     unname(record_type_list_lookup[as.character(RecordType)])
