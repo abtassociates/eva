@@ -24,9 +24,6 @@ for(csv_name in unique(cols_and_data_types$CSV)) {
   csv_validation_info <- cols_and_data_types %>%
     fsubset(CSV == csv_name)
   
-  unique_id_colname <- funique(reporting_info[CSV == csv_name]$UniqueID)
-  
-  
   # Check 1: Incorrect or Misordered Columns ------------------------------
   # Reports on missing/extra (misspelled column names will count as both) and otherwise misordered
   imported_cols <- colnames(dt)
@@ -240,7 +237,9 @@ specs_validation_issues <- rbindlist(
 if(fnrow(specs_validation_issues) > 0) {
   specs_validation_issues <- specs_validation_issues %>%
     join(
-      reporting_info %>% fselect(CSV, List, Issue, Priority, Guidance, `Detail Text`, `Key Fields`, AnchorID),
+      specs_rules %>% 
+        fselect(CSV, List, Issue, Priority, Guidance, `Detail Text`, `Key Fields`, AnchorID) %>%
+        funique(),
       on = c("CSV","Issue"),
       drop.dup.cols = "x"
     ) %>%

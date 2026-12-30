@@ -8,6 +8,8 @@
  - Add missing inflow and outflow statuses in the Month-by-Month Export. (Issue <a href='https://github.com/abtassociates/eva/issues/1098' target ='_blank'>#1098</a>)
  - Moving Services.RecordType subset later, so that the Dependent Field Data Collection checks can operate on *all* Services records.
  - Remove old missing subsidy DQ checks from 05 script. They had been removed from EvaChecks.csv, causing the issue to be NA. 
+ - Fixing Entry and ExitDate trimming for non-residential projects, especially with the later Services.RecordType == 200 subset.
+ - Fix small display issue of the list name for Invalid Non-Null flags on DisabilityResponse.
  
 ### New Features
  - New comprehensive System Performance export interface.
