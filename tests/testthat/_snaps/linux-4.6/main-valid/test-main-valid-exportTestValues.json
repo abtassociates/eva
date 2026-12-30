@@ -1048,17 +1048,9 @@
         "Identifier Does Not Match Across CSV Files",
         "Identifier Does Not Match Across CSV Files",
         "Invalid Non-Null Value",
-        "Invalid Non-Null Value",
-        "Invalid Non-Null Value",
-        "Invalid Non-Null Value",
-        "Value Length Exceeds Column Character Limit",
-        "Value Length Exceeds Column Character Limit"
+        "Invalid Non-Null Value"
       ],
       "Priority": [
-        "Error",
-        "Error",
-        "Error",
-        "Error",
         "Error",
         "Error",
         "Error",
@@ -1292,11 +1284,7 @@
         "Per the HMIS CSV Format Specifications, certain identifiers must match across some or across all files in the HMIS CSV Export. For example, a UserID in the Client.csv file must match a UserID in the User.csv file. As another example, all instances of ExportID must match the ExportID in the Export.csv file. In the HMIS CSV Format Specifications, refer to the Notes column of each file table to see the match conditions for identifiers.",
         "Per the HMIS CSV Format Specifications, certain identifiers must match across some or across all files in the HMIS CSV Export. For example, a UserID in the Client.csv file must match a UserID in the User.csv file. As another example, all instances of ExportID must match the ExportID in the Export.csv file. In the HMIS CSV Format Specifications, refer to the Notes column of each file table to see the match conditions for identifiers.",
         "The value entered in HMIS for this field is invalid. All columns should contain only the allowable values listed in the HMIS CSV Format Specifications for that specific column. Please review the HMIS CSV Format Specifications for this column's associated value list.",
-        "The value entered in HMIS for this field is invalid. All columns should contain only the allowable values listed in the HMIS CSV Format Specifications for that specific column. Please review the HMIS CSV Format Specifications for this column's associated value list.",
-        "The value entered in HMIS for this field is invalid. All columns should contain only the allowable values listed in the HMIS CSV Format Specifications for that specific column. Please review the HMIS CSV Format Specifications for this column's associated value list.",
-        "The value entered in HMIS for this field is invalid. All columns should contain only the allowable values listed in the HMIS CSV Format Specifications for that specific column. Please review the HMIS CSV Format Specifications for this column's associated value list.",
-        "Exported values in a column with a String data type must not exceed the maximum character length defined for that column in the HMIS CSV Format Specifications.",
-        "Exported values in a column with a String data type must not exceed the maximum character length defined for that column in the HMIS CSV Format Specifications."
+        "The value entered in HMIS for this field is invalid. All columns should contain only the allowable values listed in the HMIS CSV Format Specifications for that specific column. Please review the HMIS CSV Format Specifications for this column's associated value list."
       ],
       "Detail": [
         "See Impermissible Character Detail export for the precise location of these characters.",
@@ -1414,11 +1402,7 @@
         "No match in Enrollment.csv for EnrollmentID 696923. Key Info: EmploymentEducationID 696923_1, InformationDate 2018-05-01",
         "No match in Enrollment.csv for EnrollmentID 696923. Key Info: EmploymentEducationID 696923_3, InformationDate 2019-12-18",
         "Invalid value of 238 not found in list 3.12.A. Key Info: ExitID 847306, ExitDate 2022-04-19",
-        "Invalid value of 238 not found in list 3.12.A. Key Info: ExitID 760592, ExitDate 2020-01-29",
-        "Invalid value of 99 not found in list 3.12.A. Key Info: ExitID 819378, ExitDate 2021-10-06",
-        "Invalid value of 99 not found in list 3.12.A. Key Info: ExitID 845390, ExitDate 2022-07-28",
-        "String length should not exceed 50. Key Info: IncomeBenefitsID 846642_1, InformationDate 2022-04-07",
-        "String length should not exceed 50. Key Info: IncomeBenefitsID 846642_3, InformationDate 2022-06-16"
+        "Invalid value of 238 not found in list 3.12.A. Key Info: ExitID 760592, ExitDate 2020-01-29"
       ],
       "CSV": [
         "Project",
@@ -1536,11 +1520,7 @@
         "EmploymentEducation",
         "EmploymentEducation",
         "Exit",
-        "Exit",
-        "Exit",
-        "Exit",
-        "IncomeBenefits",
-        "IncomeBenefits"
+        "Exit"
       ],
       "Column": [
         "ProjectName",
@@ -1658,11 +1638,7 @@
         "EnrollmentID",
         "EnrollmentID",
         "DestinationSubsidyType",
-        "DestinationSubsidyType",
-        "DestinationSubsidyType",
-        "DestinationSubsidyType",
-        "OtherIncomeSourceIdentify",
-        "OtherIncomeSourceIdentify"
+        "DestinationSubsidyType"
       ],
       "ID Type": [
         null,
@@ -1777,10 +1753,6 @@
         "PersonalID",
         "PersonalID",
         "PersonalID",
-        "EnrollmentID",
-        "EnrollmentID",
-        "EnrollmentID",
-        "EnrollmentID",
         "EnrollmentID",
         "EnrollmentID",
         "EnrollmentID",
@@ -1902,11 +1874,7 @@
         "696923",
         "696923",
         "847306",
-        "760592",
-        "819378",
-        "845390",
-        "846642",
-        "846642"
+        "760592"
       ]
     },
     "orgDQ_download": {
