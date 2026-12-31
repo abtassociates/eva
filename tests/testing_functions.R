@@ -164,7 +164,7 @@ inputs_no_bindings <- function(DTs=NULL, plotlys=NULL, htmlWidgets=NULL) {
 
 
 main_test_script <- function(test_script_name = "main-valid", test_dataset = "tests/temp/FY26-test-main-valid.zip",
-                             run_system_exits = FALSE) {
+                             run_system_exits = FALSE, run_unsheltered = FALSE) {
   non_download_exports <- c()
   
   helper_datasets <- c(
@@ -177,6 +177,10 @@ main_test_script <- function(test_script_name = "main-valid", test_dataset = "te
     "syso_comp_df",
     "dq_overlaps"
   )
+  
+  if(run_unsheltered)
+    helper_datasets <- c(helper_datasets, "unsh-unsh_period_data")
+  
   # if(Sys.info()["sysname"] != "ubuntu")
   #   helper_datasets <- c(helper_datasets, "client_level_export_details")
   # 
@@ -589,6 +593,10 @@ main_test_script <- function(test_script_name = "main-valid", test_dataset = "te
                                       test_dataset = test_dataset)  
     }
     
+    if(run_unsheltered){
+      app <- unsheltered_tests(app, test_script_name = test_script_name,
+                                test_dataset = test_dataset)  
+    }
     
     customDownload(app, "downloadFileStructureAnalysis", "File-Structure-Analysis-Download.xlsx")
     customDownload(app, "downloadProjectDashboardReport", "Project-Dashboard-Download.xlsx")
@@ -612,6 +620,14 @@ main_test_script <- function(test_script_name = "main-valid", test_dataset = "te
       customDownload(app, "syse_export_act", "System-Exit-Full-Export.zip")
     }
    
+    if(run_unsheltered){
+      app$set_inputs(pageid = "tabUnsheltered")
+      app$wait_for_idle(timeout = 2e+06)
+      app$click(selector = "#unsh_export_btn button")
+      app$set_inputs(unsh_export_client_xlsx = !is_gha, wait_ = FALSE)
+      app$wait_for_idle(timeout = 2e+06)
+      customDownload(app, "unsh_export_act", "Unsheltered-Full-Export.zip")
+    }
     # export non-large/helper datasets
     all_export_names <- names(app$get_values(export=TRUE)$export)
     exports_to_keep <- setdiff(all_export_names, c(helper_datasets, non_download_exports))
@@ -928,5 +944,203 @@ system_exits_test_script <- function(test_script_name = "system-exits", test_dat
     
     # print("saving shiny log")
     # view(app$get_logs())
+  })
+}
+
+
+unsheltered_tests <- function(app, test_script_name = "unsheltered", test_dataset = "tests/temp/FY26-test-main-valid.zip"){
+  # System Exits by Type
+  unsh_universe_filters <- c(
+    "unsh-filt-age",
+    "unsh-filt-spec_pops",
+    "unsh-filt-race_ethnicity"
+  )
+  
+  unsh_project_filters <- c(
+    "unsh-filt-hh_type",
+    "unsh-filt-level_of_detail",
+    "unsh-filt-methodology_type",
+    "unsh-filt-project_type"
+  )
+  
+  unsh_other_inputs <- c(
+    "unsh-unsh_tabbox"
+  )
+  
+  unsh_dist_inputs <- c(
+    "pageid",
+    "unsh-dist_subtabs",
+    unsh_universe_filters,
+    unsh_project_filters,
+    unsh_other_inputs
+  )
+  unsh_dist_outputs <- c(
+    "headerUnsheltered",
+    "unsh-dist_filter_selections",
+    "unsh-dist_chart"
+  )
+  
+  app$set_inputs(pageid = "tabUnsheltered")
+  app$wait_for_idle(timeout = 2e+06)
+  
+  app$expect_values(
+    name = "unsh-dist-chart-default",
+    input = unsh_dist_inputs,
+    output = unsh_dist_outputs
+  )
+  
+  # change universe filters
+  app$set_inputs("unsh-filt-hh_type" = "AO", "unsh-filt-project_type" = "AllNonRes")
+  app$wait_for_idle(timeout = 2e+06)
+  app$expect_values(
+    name = "unsh-dist-w-AO-NonRes",
+    input = unsh_dist_inputs,
+    output = unsh_dist_outputs
+  )
+  
+  # change universe filters
+  app$set_inputs("unsh-filt-project_type" = "SO")
+  app$wait_for_idle(timeout = 2e+06)
+  app$expect_values(
+    name = "unsh-dist-w-AO-Residential-NonResSO",
+    input = unsh_dist_inputs,
+    output = unsh_dist_outputs
+  )
+  
+  # change client filter to Hispanic/Latino. This should lead to < 11 people to check validation/redacting
+  # AS TODO: Add Demographic output?
+  app$set_inputs("unsh-filt-race_ethnicity" = "LatinoAloneMethod1Detailed")
+  app$wait_for_idle(timeout = 2e+06)
+  app$expect_values(
+    name = "unsh-dist-w-AO-NonResSO-hisp",
+    input = unsh_dist_inputs,
+    output = unsh_dist_outputs
+  )
+  
+  ## reset enrollment filters
+  app$set_inputs("unsh-filt-hh_type" = "All", "unsh-filt-project_type" = "AllNonRes", "unsh-filt-race_ethnicity" = "All")
+  app$wait_for_idle(timeout = 2e+06)
+  
+  ## Unsheltered PIT
+  unsh_pit_inputs <- c(
+    "pageid",
+    "unsh-pit_subtabs",
+    unsh_universe_filters,
+    unsh_project_filters,
+    unsh_other_inputs
+  )
+  unsh_pit_outputs <- c(
+    "headerUnsheltered",
+    "unsh-pit_filter_selections",
+    "unsh-pit_chart"
+  )
+  app$set_inputs("unsh-unsh_tabbox" = as.character(headerTab('Unsheltered PIT')))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "unsh-pit-chart-default",
+    input = unsh_pit_inputs,
+    output = unsh_pit_outputs
+  )
+  
+  unsh_status_inputs <- c(
+    "pageid",
+    "unsh-status_subtabs",
+    unsh_universe_filters,
+    unsh_project_filters,
+    unsh_other_inputs
+  )
+  unsh_status_outputs <- c(
+    "headerUnsheltered",
+    "unsh-status_filter_selections",
+    "unsh-status_chart"
+  )
+  
+  app$set_inputs("unsh-unsh_tabbox" = as.character(headerTab('Unsheltered System Status')))
+  app$wait_for_idle(timeout = 1e+06)
+  app$set_inputs("unsh-filt-hh_type" = "AO")
+  app$expect_values(
+    name = "unsh-status-chart-AO",
+    input = unsh_status_inputs,
+    output = unsh_status_outputs
+  )
+  
+  app$set_inputs("unsh-filt-spec_pops" = "Veteran")
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "unsh-status-AO-veteran",
+    input = unsh_status_inputs,
+    output = unsh_status_outputs
+  )
+  
+  ## reset enrollment filters
+  app$set_inputs("unsh-filt-hh_type" = "All", "unsh-filt-spec_pops" = "None")
+  app$wait_for_idle(timeout = 2e+06)
+  
+  ## System Exit PH Demographics
+  unsh_demog_inputs <- c(
+    "pageid",
+    "unsh-demog-demog_subtabs",
+    # even though unsh_universe_filters are hidden for System Demographics, 
+    # include to make sure they aren't changing
+    unsh_universe_filters,
+    unsh_project_filters,
+    unsh_other_inputs
+  )
+  unsh_demog_outputs <- c(
+    "headerUnsheltered",
+    "unsh-demog-demog_selections",
+    "unsh-demog-demog_chart"
+  )
+  app$set_inputs("unsh-unsh_tabbox" = as.character(headerTab('Unsheltered Demographics')))
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "unsh-demog-chart-default",
+    input = unsh_demog_inputs,
+    output = unsh_demog_outputs
+  )
+  app$set_inputs("unsh-demog-demog_selections" = "Age")
+  app$wait_for_idle(timeout = 1e+06)
+  app$expect_values(
+    name = "unsh-demog-age",
+    input = unsh_demog_inputs,
+    output = unsh_demog_outputs
+  )
+  return(app)
+  
+}
+
+unsheltered_test_script <- function(test_script_name = "unsheltered", test_dataset = "tests/temp/FY26-test-main-valid.zip"){
+  non_download_exports <- c()
+  
+  test_that(paste0("{shinytest2} recording: ",test_script_name), {
+    print(paste0("Running ",test_script_name))
+    testthat::local_edition(3)
+    is_gha <- Sys.info()["user"] == "runner"
+    
+    app <- generate_shinytest2_app(test_script_name)
+    on.exit(teardown_shinytest2_app(app), add = TRUE)
+    
+    print(paste0("About to click in ",test_script_name))
+    
+    app$set_inputs(Go_to_upload = "click")
+    app$wait_for_idle(timeout = 2e+05)
+    app$upload_file(imported = here(test_dataset))
+    
+    print(paste0("Just uploaded in ", test_script_name))
+    app$wait_for_idle(timeout = 1e+06)
+    app$click(selector="#shiny-modal .btn-default")
+    app$expect_values(name="just-uploaded", input=TRUE, output=TRUE)
+    
+    app <- unsheltered_tests(app, test_script_name = test_script_name,
+                              test_dataset = test_dataset) 
+    
+    app$set_inputs(pageid = "tabUnsheltered")
+    app$wait_for_idle(timeout = 2e+06)
+    app$click(selector = "#unsh_export_btn button")
+    
+    app$set_inputs(unsh_export_client_xlsx = !is_gha, wait_ = FALSE)
+    app$wait_for_idle(timeout = 2e+06)
+    customDownload(app, "unsh_export_act", "Unsheltered-Full-Export.zip")
+    
   })
 }

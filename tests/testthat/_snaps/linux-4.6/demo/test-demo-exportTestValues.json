@@ -4001,6 +4001,476 @@
         0,
         0
       ]
+    },
+    "unsh_client_level_export_details": {
+      "PersonalID": {
+        "Length": "1048",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "AgeCategory": {
+        "0 to 12": 222,
+        "13 to 17": 60,
+        "18 to 21": 42,
+        "22 to 24": 39,
+        "25 to 34": 183,
+        "35 to 44": 201,
+        "45 to 54": 153,
+        "55 to 64": 116,
+        "65 to 74": 23,
+        "75 and older": 4,
+        "Unknown": 5
+      },
+      "VeteranStatus": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.04484732824427481,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "AmIndAKNative": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.0267175572519084,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "Asian": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.01049618320610687,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "BlackAfAmerican": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.2299618320610687,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "HispanicLatino": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.1183206106870229,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "MidEastNAf": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0,
+        "3rd Qu.": 0,
+        "Max.": 0
+      },
+      "NativeHIPacific": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.01431297709923664,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "White": {
+        "Min.": 0,
+        "1st Qu.": 1,
+        "Median": 1,
+        "Mean": 0.767175572519084,
+        "3rd Qu.": 1,
+        "Max.": 1
+      },
+      "RaceEthnicityUnknown": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.005725190839694656,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "AmIndAKNativeAloneMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.009541984732824428,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "AmIndAKNativeLatinoMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.001908396946564885,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "AsianAloneMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.004770992366412214,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "AsianLatinoMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.0009541984732824427,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "BlackAfAmericanAloneMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.1860687022900763,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "BlackAfAmericanLatinoMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.002862595419847328,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "LatinoAloneMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.0009541984732824427,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "MidEastNAfricanAloneMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0,
+        "3rd Qu.": 0,
+        "Max.": 0
+      },
+      "MidEastNAfricanLatinoMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0,
+        "3rd Qu.": 0,
+        "Max.": 0
+      },
+      "NativeHIPacificAloneMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.01240458015267176,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "NativeHIPacificLatinoMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.0009541984732824427,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "WhiteAloneMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 1,
+        "Mean": 0.6154580152671756,
+        "3rd Qu.": 1,
+        "Max.": 1
+      },
+      "WhiteLatinoMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.1030534351145038,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "MultipleNotLatinoMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.04770992366412214,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "MultipleLatinoMethod1Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.007633587786259542,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "BILPOCMethod1Summarized": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.3788167938931298,
+        "3rd Qu.": 1,
+        "Max.": 1
+      },
+      "WhiteMethod1Summarized": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 1,
+        "Mean": 0.6154580152671756,
+        "3rd Qu.": 1,
+        "Max.": 1
+      },
+      "AmIndAKNativeMethod2Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.0267175572519084,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "AsianMethod2Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.01049618320610687,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "BlackAfAmericanMethod2Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.2299618320610687,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "LatinoMethod2Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.1183206106870229,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "MidEastNAfricanMethod2Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0,
+        "3rd Qu.": 0,
+        "Max.": 0
+      },
+      "NativeHIPacificMethod2Detailed": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.01431297709923664,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "WhiteMethod2Detailed": {
+        "Min.": 0,
+        "1st Qu.": 1,
+        "Median": 1,
+        "Mean": 0.767175572519084,
+        "3rd Qu.": 1,
+        "Max.": 1
+      },
+      "BlackAfAmericanLatinoMethod2Summarized": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.008587786259541985,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "LatinoMethod2Summarized": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.1183206106870229,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "LatinoAloneMethod2Summarized": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 0,
+        "Mean": 0.0009541984732824427,
+        "3rd Qu.": 0,
+        "Max.": 1
+      },
+      "Earliest-ReportStatus": {
+        "Active at Start": 234,
+        "Inflow": 814,
+        "Continuous at Start": 0,
+        "Unknown": 0,
+        "First-of-Month Exit": 0,
+        "something's wrong": 0
+      },
+      "Earliest-ReportStatusDetail": {
+        "Housed": 73,
+        "Homeless": 161,
+        "First-Time Homeless": 759,
+        "Returned from Permanent": 32,
+        "Re-engaged from Non-Permanent": 23,
+        "Continuous at Start": 0,
+        "Unknown": 0,
+        "First-of-Month Exit": 0,
+        "something's wrong": 0
+      },
+      "Latest-ReportStatus": {
+        "Active at End": 311,
+        "Outflow": 737,
+        "Continuous at End": 0,
+        "Last-of-Month Entry": 0,
+        "something's wrong": 0
+      },
+      "Latest-ReportStatusDetail": {
+        "Housed": 50,
+        "Homeless": 261,
+        "Exited, Non-Permanent": 360,
+        "Exited, Permanent": 377,
+        "Continuous at End": 0,
+        "Last-of-Month Entry": 0,
+        "Inactive": 0,
+        "something's wrong": 0
+      },
+      "Earliest-EnrollmentID": {
+        "Length": "1048",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Earliest-HouseholdType": {
+        "AO": 572,
+        "AC": 340,
+        "CO": 39,
+        "UN": 0,
+        "AC-PY": 45,
+        "AO-UY": 52
+      },
+      "Earliest-CorrectedHoH": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 1,
+        "Mean": 0.6965648854961832,
+        "3rd Qu.": 1,
+        "Max.": 1
+      },
+      "Earliest-ProjectType": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 4,
+        "Mean": 5.104961832061068,
+        "3rd Qu.": 13,
+        "Max.": 13
+      },
+      "Earliest-EntryDate": {
+        "Min.": "2007-05-05",
+        "1st Qu.": "2021-10-07",
+        "Median": "2022-02-17",
+        "Mean": "2022-01-15",
+        "3rd Qu.": "2022-07-06",
+        "Max.": "2022-09-22"
+      },
+      "Earliest-LivingSituation": {
+        "Length": "1048",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Earliest-MoveInDateAdjust": {
+        "Min.": "2007-05-05",
+        "1st Qu.": "2021-07-20",
+        "Median": "2021-12-01",
+        "Mean": "2021-08-11",
+        "3rd Qu.": "2022-05-01",
+        "Max.": "2022-10-01"
+      },
+      "Earliest-ExitAdjust": {
+        "Min.": "2021-10-01",
+        "1st Qu.": "2022-01-24",
+        "Median": "2022-06-16",
+        "Mean": "2038-04-01",
+        "3rd Qu.": "2022-10-23",
+        "Max.": "2099-09-09"
+      },
+      "Earliest-Destination": {
+        "Length": "1048",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Latest-EnrollmentID": {
+        "Length": "1048",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Latest-HouseholdType": {
+        "AO": 572,
+        "AC": 341,
+        "CO": 39,
+        "UN": 0,
+        "AC-PY": 44,
+        "AO-UY": 52
+      },
+      "Latest-CorrectedHoH": {
+        "Min.": 0,
+        "1st Qu.": 0,
+        "Median": 1,
+        "Mean": 0.6975190839694656,
+        "3rd Qu.": 1,
+        "Max.": 1
+      },
+      "Latest-ProjectType": {
+        "Min.": 0,
+        "1st Qu.": 2,
+        "Median": 4,
+        "Mean": 5.773854961832061,
+        "3rd Qu.": 13,
+        "Max.": 13
+      },
+      "Latest-EntryDate": {
+        "Min.": "2007-05-05",
+        "1st Qu.": "2021-10-26",
+        "Median": "2022-03-13",
+        "Mean": "2022-01-29",
+        "3rd Qu.": "2022-07-21",
+        "Max.": "2022-09-22"
+      },
+      "Latest-LivingSituation": {
+        "Length": "1048",
+        "Class": "character",
+        "Mode": "character"
+      },
+      "Latest-MoveInDateAdjust": {
+        "Min.": "2007-05-05",
+        "1st Qu.": "2021-09-04",
+        "Median": "2021-12-02",
+        "Mean": "2021-09-26",
+        "3rd Qu.": "2022-05-09",
+        "Max.": "2022-10-01"
+      },
+      "Latest-ExitAdjust": {
+        "Min.": "2021-10-01",
+        "1st Qu.": "2022-02-24",
+        "Median": "2022-07-01",
+        "Mean": "2039-08-12",
+        "3rd Qu.": "2022-11-06",
+        "Max.": "2099-09-09"
+      },
+      "Latest-Destination": {
+        "Length": "1048",
+        "Class": "character",
+        "Mode": "character"
+      }
     }
   }
 }

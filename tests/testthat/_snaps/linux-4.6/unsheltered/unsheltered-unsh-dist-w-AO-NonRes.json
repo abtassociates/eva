@@ -1,0 +1,86 @@
+{
+  "input": {
+    "pageid": "tabUnsheltered",
+    "unsh-dist_subtabs": "<h5>Chart<\/h5>",
+    "unsh-filt-age": [
+      "0 to 12",
+      "13 to 17",
+      "18 to 21",
+      "22 to 24",
+      "25 to 34",
+      "35 to 44",
+      "45 to 54",
+      "55 to 64",
+      "65 to 74",
+      "75 and older",
+      "Unknown"
+    ],
+    "unsh-filt-hh_type": "AO",
+    "unsh-filt-level_of_detail": "All",
+    "unsh-filt-methodology_type": "1",
+    "unsh-filt-project_type": "AllNonRes",
+    "unsh-filt-race_ethnicity": "All",
+    "unsh-filt-spec_pops": "None",
+    "unsh-unsh_tabbox": "<h4>Unsheltered Distribution<\/h4>"
+  },
+  "output": {
+    "headerUnsheltered": {
+      "html": "<h2>Unsheltered Homelessness<\/h2>\n<h4>\n  <strong>Date Range of Current File: <\/strong>\n  10-01-2019 to 09-30-2022\n<\/h4>",
+      "deps": [
+
+      ]
+    },
+    "unsh-dist_chart": {
+      "src": "[image data hash: c1404bc8b9cb7f4a734483e6decb43f8]",
+      "width": 1847,
+      "height": 400,
+      "alt": "Plot object",
+      "coordmap": {
+        "panels": [
+          {
+            "panel": 1,
+            "row": 1,
+            "col": 1,
+            "panel_vars": {
+
+            },
+            "log": {
+              "x": null,
+              "y": null
+            },
+            "domain": {
+              "left": -0.05,
+              "right": 1.05,
+              "bottom": -0.05,
+              "top": 1.05
+            },
+            "mapping": {
+              "x": null,
+              "y": null,
+              "area": "Count",
+              "fill": "homeless_type_full_period",
+              "label": "label",
+              "subgroup": "border_color"
+            },
+            "range": {
+              "left": 702.6489726027397,
+              "right": 1144.35102739726,
+              "bottom": 394.5205479452055,
+              "top": 41.15890410958907
+            }
+          }
+        ],
+        "dims": {
+          "width": 1847,
+          "height": 400
+        }
+      }
+    },
+    "unsh-dist_filter_selections": {
+      "html": "<strong>Date Range: <\/strong>\n10-01-2021\n to \n09-30-2022\n<br/>\n<strong>Project Type Group:<\/strong> All Non-Residential <br>",
+      "deps": [
+
+      ]
+    }
+  }
+}

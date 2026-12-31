@@ -1,0 +1,112 @@
+{
+  "input": {
+    "pageid": "tabUnsheltered",
+    "unsh-demog-demog_subtabs": "<h5>Chart<\/h5>",
+    "unsh-filt-age": [
+      "0 to 12",
+      "13 to 17",
+      "18 to 21",
+      "22 to 24",
+      "25 to 34",
+      "35 to 44",
+      "45 to 54",
+      "55 to 64",
+      "65 to 74",
+      "75 and older",
+      "Unknown"
+    ],
+    "unsh-filt-hh_type": "All",
+    "unsh-filt-level_of_detail": "All",
+    "unsh-filt-methodology_type": "1",
+    "unsh-filt-project_type": "AllNonRes",
+    "unsh-filt-race_ethnicity": "All",
+    "unsh-filt-spec_pops": "None",
+    "unsh-unsh_tabbox": "<h4>Unsheltered Demographics<\/h4>"
+  },
+  "output": {
+    "headerUnsheltered": {
+      "html": "<h2>Unsheltered Homelessness<\/h2>\n<h4>\n  <strong>Date Range of Current File: <\/strong>\n  10-01-2019 to 09-30-2022\n<\/h4>",
+      "deps": [
+
+      ]
+    },
+    "unsh-demog-demog_chart": {
+      "src": "[image data hash: 229c897f1cad3f29e2ee870d1d81cbf1]",
+      "width": 500,
+      "height": 700,
+      "alt": "A crosstab data table of the demographic make-up of the homeless system.",
+      "coordmap": {
+        "panels": [
+          {
+            "panel": 1,
+            "row": 1,
+            "col": 1,
+            "panel_vars": {
+
+            },
+            "log": {
+              "x": null,
+              "y": null
+            },
+            "domain": {
+              "left": 0.4,
+              "right": 12.6,
+              "bottom": 0.4,
+              "top": 17.6,
+              "discrete_limits": {
+                "x": [
+                  "0 to 12",
+                  "13 to 17",
+                  "18 to 21",
+                  "22 to 24",
+                  "25 to 34",
+                  "35 to 44",
+                  "45 to 54",
+                  "55 to 64",
+                  "65 to 74",
+                  "75 and older",
+                  "Unknown",
+                  "Total"
+                ],
+                "y": [
+                  "Total",
+                  "Unknown",
+                  "White & Hispanic/Latina/o",
+                  "White alone",
+                  "Native Hawaiian or Pacific Islander & Hispanic/Latina/o",
+                  "Native Hawaiian or Pacific Islander alone",
+                  "Multi-Racial & Hispanic/Latina/o",
+                  "Multi-Racial (not Hispanic/Latina/o)",
+                  "Middle Eastern or North African & Hispanic/Latina/o",
+                  "Middle Eastern or North African alone",
+                  "Hispanic/Latina/o alone",
+                  "Black, African American, or African & Hispanic/Latina/o",
+                  "Black, African American, or African alone",
+                  "Asian or Asian American & Hispanic/Latina/o",
+                  "Asian or Asian American alone",
+                  "American Indian, Alaska Native, or Indigenous & Hispanic/Latina/o",
+                  "American Indian, Alaska Native, or Indigenous alone"
+                ]
+              }
+            },
+            "mapping": {
+              "fill_ggnewscale_1": "fill_val",
+              "x": "if (is_2d) .data[[\"Age\"]] else \"\"",
+              "y": ".data[[\"All Races/Ethnicities\"]]"
+            },
+            "range": {
+              "left": 236.6087328767124,
+              "right": 494.5205479452055,
+              "bottom": 679.0299227060534,
+              "top": 57.35068493150688
+            }
+          }
+        ],
+        "dims": {
+          "width": 500,
+          "height": 700
+        }
+      }
+    }
+  }
+}

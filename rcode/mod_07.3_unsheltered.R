@@ -362,7 +362,7 @@ mod_unsheltered_server <- function(id, global_vars) {
                           reportEnd = session$userData$ReportEnd) %>%
           get_inflows_and_outflows(chart_type='unsh_status', session=session)
         
-        exportTestValues(period_data = period_data)
+        exportTestValues(unsh_period_data = period_data)
         
         # Split into months and full-period datasets
         return(list(
