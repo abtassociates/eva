@@ -1,0 +1,92 @@
+{
+  "input": {
+    "pageid": "tabUnsheltered",
+    "unsh-filt-age": [
+      "0 to 12",
+      "13 to 17",
+      "18 to 21",
+      "22 to 24",
+      "25 to 34",
+      "35 to 44",
+      "45 to 54",
+      "55 to 64",
+      "65 to 74",
+      "75 and older",
+      "Unknown"
+    ],
+    "unsh-filt-hh_type": "AO",
+    "unsh-filt-level_of_detail": "All",
+    "unsh-filt-methodology_type": "1",
+    "unsh-filt-project_type": "AllNonRes",
+    "unsh-filt-race_ethnicity": "All",
+    "unsh-filt-spec_pops": "None",
+    "unsh-status_subtabs": "<h5>Chart<\/h5>",
+    "unsh-unsh_tabbox": "<h4>Unsheltered System Status<\/h4>"
+  },
+  "output": {
+    "headerUnsheltered": {
+      "html": "<h2>Unsheltered Homelessness<\/h2>\n<h4>\n  <strong>Date Range of Current File: <\/strong>\n  10-01-2019 to 09-30-2022\n<\/h4>",
+      "deps": [
+
+      ]
+    },
+    "unsh-status_chart": {
+      "src": "[image data hash: c0e76726d787cc9cb8ce288e7913ff57]",
+      "width": 1113,
+      "height": 400,
+      "alt": "A Sankey diagram of the end-of-year housing status of clients that had unsheltered enrollments in the homeless system at the start of the report period.",
+      "coordmap": {
+        "panels": [
+          {
+            "panel": 1,
+            "row": 1,
+            "col": 1,
+            "panel_vars": {
+
+            },
+            "log": {
+              "x": null,
+              "y": null
+            },
+            "domain": {
+              "left": -0.5,
+              "right": 4.5,
+              "bottom": -27,
+              "top": 567,
+              "discrete_limits": {
+                "x": [
+                  "Begin",
+                  "Middle",
+                  "End"
+                ]
+              }
+            },
+            "mapping": {
+              "fill_ggnewscale_1": "stratum",
+              "x": "x",
+              "y": "freq",
+              "stratum": "stratum",
+              "alluvium": "alluvium"
+            },
+            "range": {
+              "left": 1.602053178125185e-306,
+              "right": 1113,
+              "bottom": 385.9999999999999,
+              "top": 51.87945205479453
+            }
+          }
+        ],
+        "dims": {
+          "width": 1113,
+          "height": 400
+        }
+      }
+    },
+    "unsh-status_filter_selections": {
+      "html": "<strong>Date Range: <\/strong>\n10-01-2021\n to \n09-30-2022\n<br/>\n<strong>Project Type Group:<\/strong> All Non-Residential <br>",
+      "deps": [
+
+      ]
+    }
+  }
+}

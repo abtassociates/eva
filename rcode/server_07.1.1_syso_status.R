@@ -117,7 +117,7 @@ render_sankey_plot <- function(plot_data, isExport = FALSE) {
     #   label = sys_total_count_display(sum(plot_data$freq))
     # ) +
     
-    ggtitle(sys_total_count_display(sum(plot_data$freq))) +
+    ggtitle(sys_total_count_display(sum(plot_data$freq), full_unit_of_analysis_display())) +
     
     # remove legend, axis sizing
     theme_void() +
@@ -171,7 +171,7 @@ syso_status_data_download <- function(file) {
     select("Status at Period End", everything())
   
   tab_names <- list(
-    "System Status Metadata" = sys_export_summary_initial_df(type = 'overview') %>%
+    "System Status Metadata" = sys_export_summary_initial_df(type = 'overview', session = session, input = input) %>%
       bind_rows(sys_export_filter_selections(type = 'overview')) %>%
       bind_rows(syso_status_export_info(get_sankey_data())) %>%
       rename("System Status" = Value),
@@ -196,7 +196,7 @@ syso_status_ppt_download <- function(file) {
     file = file,
     type = 'overview',
     title_slide_title = "Client System Status",
-    summary_items = sys_export_summary_initial_df(type = 'overview') %>%
+    summary_items = sys_export_summary_initial_df(type = 'overview', session = session, input = input) %>%
       filter(Chart != "Start Date" & Chart != "End Date") %>% 
       bind_rows(sys_export_filter_selections(type = 'overview')) %>%
       bind_rows(syso_status_export_info(get_sankey_data())),
@@ -207,7 +207,8 @@ syso_status_ppt_download <- function(file) {
     startDate = session$userData$ReportStart, 
     endDate = session$userData$ReportEnd, 
     sourceID = session$userData$Export$SourceID,
-    in_demo_mode = input$in_demo_mode
+    in_demo_mode = input$in_demo_mode,
+    session=session
   )
 }
 

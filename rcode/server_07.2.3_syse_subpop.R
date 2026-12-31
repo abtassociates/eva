@@ -41,7 +41,7 @@ apply_subpop_labels <- function(df, which_factors, labels) {
 }
 
 subpop_metadata_summary <- function() {
-  sys_export_summary_initial_df(type = 'exits') %>%
+  sys_export_summary_initial_df(type = 'exits', session = session, input = input) %>%
     rowbind(
       sys_export_filter_selections(type = 'exits_subpop'),
       data.table(
@@ -382,6 +382,7 @@ syse_subpop_ppt_download <- function(file) {
     startDate = session$userData$ReportStart,
     endDate = session$userData$ReportEnd,
     sourceID = session$userData$Export$SourceID,
-    in_demo_mode = input$in_demo_mode
+    in_demo_mode = input$in_demo_mode,
+    session = session
   )
 }

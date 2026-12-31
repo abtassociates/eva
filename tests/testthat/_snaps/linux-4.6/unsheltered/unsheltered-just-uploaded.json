@@ -17,6 +17,7 @@
     "accordion_project_dashboard": null,
     "accordion_systemexits": null,
     "accordion_systemoverview": null,
+    "accordion_unsheltered": null,
     "accordion_upload": null,
     "currentProviderList": "486",
     "dateRangeCount": [
@@ -78,15 +79,13 @@
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "fileStructureAnalysis_rows_current": [
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "fileStructureAnalysis_rows_selected": null,
     "fileStructureAnalysis_search": "",
@@ -142,7 +141,7 @@
         "FY26-test-main-valid.zip"
       ],
       "size": [
-        23810414
+        23809914
       ],
       "type": [
         "application/zip"
@@ -262,12 +261,53 @@
     "tabDQOrg_subtabs": "<h4>High Priority Errors<\/h4>",
     "tabDQSystem_subtabs": "<h4>High Priority Errors<\/h4>",
     "timeliness_metric": 3,
+    "unsh-demog-demog_selections": [
+      "Age",
+      "All Races/Ethnicities"
+    ],
+    "unsh-demog-demog_subtabs": "<h5>Chart<\/h5>",
+    "unsh-dist_subtabs": "<h5>Chart<\/h5>",
+    "unsh-filt-age": [
+      "0 to 12",
+      "13 to 17",
+      "18 to 21",
+      "22 to 24",
+      "25 to 34",
+      "35 to 44",
+      "45 to 54",
+      "55 to 64",
+      "65 to 74",
+      "75 and older",
+      "Unknown"
+    ],
+    "unsh-filt-filters_left_full_screen": false,
+    "unsh-filt-filters_right_full_screen": false,
+    "unsh-filt-hh_type": "All",
+    "unsh-filt-level_of_detail": "All",
+    "unsh-filt-methodology_type": "1",
+    "unsh-filt-project_type": "AllNonRes",
+    "unsh-filt-race_ethnicity": "All",
+    "unsh-filt-spec_pops": "None",
+    "unsh-pit_subtabs": "<h5>Chart<\/h5>",
+    "unsh-status_subtabs": "<h5>Chart<\/h5>",
+    "unsh-unsh_tabbox": "<h4>Unsheltered Distribution<\/h4>",
+    "unsh_export_all_pptx": true,
+    "unsh_export_all_xlsx": true,
+    "unsh_export_client_xlsx": true,
+    "unsh_export_demog_pptx": true,
+    "unsh_export_demog_xlsx": true,
+    "unsh_export_dist_pptx": true,
+    "unsh_export_dist_xlsx": true,
+    "unsh_export_pit_pptx": true,
+    "unsh_export_pit_xlsx": true,
+    "unsh_export_status_pptx": true,
+    "unsh_export_status_xlsx": true,
     "warnings_dqorg_subtabs": "<h5>Top Issues<\/h5>",
     "warnings_dqsystem_subtabs": "<h5>Top Issues<\/h5>"
   },
   "output": {
     "downloadFileStructureAnalysisBtn": {
-      "html": "<a id=\"downloadFileStructureAnalysis\" class=\"btn btn-default shiny-download-link disabled\" href=\"\" target=\"_blank\" download aria-disabled=\"true\" tabindex=\"-1\">\n  <i class=\"fas fa-download\" role=\"presentation\" aria-label=\"download icon\"><\/i>\n  Download Structure Analysis Detail\n<\/a>",
+      "html": "<a aria-disabled=\"true\" class=\"btn btn-default shiny-download-link disabled\" download href=\"\" id=\"downloadFileStructureAnalysis\" tabindex=\"-1\" target=\"_blank\">\n  <i class=\"fas fa-download\" role=\"presentation\" aria-label=\"download icon\"><\/i>\n  Download Structure Analysis Detail\n<\/a>",
       "deps": [
         {
           "name": "font-awesome",
@@ -288,7 +328,7 @@
       ]
     },
     "downloadImpermissibleCharacterDetailBtn": {
-      "html": "<button id=\"showDownloadImpermissibleButton\" type=\"button\" class=\"btn btn-default action-button\">\n  <i class=\"fas fa-download\" role=\"presentation\" aria-label=\"download icon\"><\/i>\n  Download Impermissible Character Detail\n<\/button>\n<a id=\"downloadImpermissibleCharacterDetail\" class=\"btn btn-default shiny-download-link disabled\" href=\"\" target=\"_blank\" download aria-disabled=\"true\" tabindex=\"-1\" style=\"visibility:hidden;\">\n  <i class=\"fas fa-download\" role=\"presentation\" aria-label=\"download icon\"><\/i>\n  Download Impermissible Character Detail\n<\/a>",
+      "html": "<button id=\"showDownloadImpermissibleButton\" type=\"button\" class=\"btn btn-default action-button\"><span class=\"action-icon\"><i class=\"fas fa-download\" role=\"presentation\" aria-label=\"download icon\"><\/i><\/span><span class=\"action-label\">Download Impermissible Character Detail<\/span><\/button>\n<a aria-disabled=\"true\" class=\"btn btn-default shiny-download-link disabled\" download href=\"\" id=\"downloadImpermissibleCharacterDetail\" style=\"visibility:hidden;\" tabindex=\"-1\" target=\"_blank\">\n  <i class=\"fas fa-download\" role=\"presentation\" aria-label=\"download icon\"><\/i>\n  Download Impermissible Character Detail\n<\/a>",
       "deps": [
         {
           "name": "font-awesome",

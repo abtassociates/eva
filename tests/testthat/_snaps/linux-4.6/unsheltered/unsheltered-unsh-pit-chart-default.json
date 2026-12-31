@@ -1,0 +1,91 @@
+{
+  "input": {
+    "pageid": "tabUnsheltered",
+    "unsh-filt-age": [
+      "0 to 12",
+      "13 to 17",
+      "18 to 21",
+      "22 to 24",
+      "25 to 34",
+      "35 to 44",
+      "45 to 54",
+      "55 to 64",
+      "65 to 74",
+      "75 and older",
+      "Unknown"
+    ],
+    "unsh-filt-hh_type": "All",
+    "unsh-filt-level_of_detail": "All",
+    "unsh-filt-methodology_type": "1",
+    "unsh-filt-project_type": "AllNonRes",
+    "unsh-filt-race_ethnicity": "All",
+    "unsh-filt-spec_pops": "None",
+    "unsh-pit_subtabs": "<h5>Chart<\/h5>",
+    "unsh-unsh_tabbox": "<h4>Unsheltered PIT<\/h4>"
+  },
+  "output": {
+    "headerUnsheltered": {
+      "html": "<h2>Unsheltered Homelessness<\/h2>\n<h4>\n  <strong>Date Range of Current File: <\/strong>\n  10-01-2019 to 09-30-2022\n<\/h4>",
+      "deps": [
+
+      ]
+    },
+    "unsh-pit_chart": {
+      "src": "[image data hash: 0faf5a4d57fdcdad39406ef0d8cdb4a3]",
+      "width": 1477.59375,
+      "height": 400,
+      "alt": "Plot object",
+      "coordmap": {
+        "panels": [
+          {
+            "panel": 1,
+            "row": 1,
+            "col": 1,
+            "panel_vars": {
+
+            },
+            "log": {
+              "x": null,
+              "y": null
+            },
+            "domain": {
+              "left": 0.4,
+              "right": 4.6,
+              "bottom": 0,
+              "top": 1175.9,
+              "discrete_limits": {
+                "x": [
+                  "homeless_at_pit1",
+                  "homeless_at_pit2",
+                  "homeless_at_pit3",
+                  "homeless_at_pit4"
+                ]
+              }
+            },
+            "mapping": {
+              "x": "period",
+              "y": "n",
+              "fill": "factor(homeless_type)"
+            },
+            "range": {
+              "left": 51.79130993150676,
+              "right": 1471.520547945205,
+              "bottom": 394.5205479452055,
+              "top": 24.95890410958904
+            }
+          }
+        ],
+        "dims": {
+          "width": 1477.59375,
+          "height": 400
+        }
+      }
+    },
+    "unsh-pit_filter_selections": {
+      "html": "<strong>Date Range: <\/strong>\n10-01-2021\n to \n09-30-2022\n<br/>\n<strong>Project Type Group:<\/strong> All Non-Residential <br>",
+      "deps": [
+
+      ]
+    }
+  }
+}

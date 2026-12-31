@@ -18,6 +18,25 @@ function(input, output, session) {
   windowSize <- reactiveVal(NULL)
   triggerPlot <- reactiveVal(NULL)
   
+  global_mod_vars <- reactiveValues(
+    windowSize = NULL,   # updated by windowSize(),
+    triggerPlot = NULL,  # updated by triggerPlot(),
+    in_demo_mode = NULL, # updated by input$in_demo_mode,
+    imported_name = NULL # updated by input$imported$name
+  )
+  observeEvent(windowSize(),{
+    global_mod_vars$windowSize <- windowSize()
+  })
+  
+  observeEvent(input$in_demo_mode, {
+    global_mod_vars$in_demo_mode <- input$in_demo_mode
+  })
+  
+  observeEvent(input$imported, {
+    if(!is.null(input$imported$name))
+      global_mod_vars$imported_name <- input$imported$name
+  })
+  
   reset_app(session)
   
   # Handle if user arrives from external site
@@ -98,7 +117,9 @@ function(input, output, session) {
   output$headerSystemOverview <- headerGeneric(session, "System Overview")
 
   output$headerSystemExit <- headerGeneric(session, "System Exits")
-
+  
+  output$headerUnsheltered <- headerGeneric(session, "Unsheltered Homelessness")
+  
   # output$headerUtilization <- renderUI({
   #   list(h2("Bed and Unit Utilization"),
   #        h4(input$providerListUtilization),
@@ -155,6 +176,9 @@ function(input, output, session) {
   source(here("rcode", "server_07.2.2_syse_time.R"), local = TRUE)
   source(here("rcode", "server_07.2.3_syse_subpop.R"), local = TRUE)
   source(here("rcode", "server_07.2.4_syse_phd.R"), local = TRUE)
+  
+  
+  unsh_mod_outputs <- mod_unsheltered_server(id='unsh', global_mod_vars)
   
   # Handle session end --------------------------------------------------------
   session$onSessionEnded(function(){

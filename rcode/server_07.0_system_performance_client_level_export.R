@@ -1,11 +1,5 @@
 # Client-level download
-get_client_level_export <- function(type = 'syso'){
-
-  if(type == 'syso'){
-    period_data <- period_specific_data()[["Full"]]
-  } else if (type == 'syse'){
-    period_data <- all_filtered_syse()
-  }
+get_client_level_export <- function(type = 'syso', period_data = NULL, session = session){
   
   period_data %>%
     join(
@@ -22,7 +16,15 @@ get_client_level_export <- function(type = 'syso'){
     )
 }
 
-populate_client_level_export <- function(type = 'syso', file){
+populate_client_level_export <- function(file, type = 'syso', session = session, mod_outputs = mod_outputs){
+
+  if(type == 'syso'){
+    period_data <- period_specific_data()[["Full"]]
+  } else if (type == 'syse'){
+    period_data <- all_filtered_syse()
+  } else if (type == 'unsh'){
+    period_data <- mod_outputs$period_data()[['Full']]
+  }
   
   detail_client_fields <- c(
     "PersonalID",
@@ -77,6 +79,8 @@ populate_client_level_export <- function(type = 'syso', file){
     "Latest-ReportStatusDetail" = "OutflowTypeDetail"
   )
   
+  export_df <- get_client_level_export(type = type, period_data = period_data, session = session)
+  
   eecr_lecr_enrollment_info <- session$userData$enrollment_categories %>% 
     fselect(
       EnrollmentID,
@@ -95,7 +99,7 @@ populate_client_level_export <- function(type = 'syso', file){
       HouseholdType = fct_collapse(HouseholdType, !!!hh_types_in_exports)
     )
   
-  earliest_report_info <- get_client_level_export(type = type) %>%
+  earliest_report_info <- export_df %>%
     fselect(PersonalID, EnrollmentID) %>%
     join(eecr_lecr_enrollment_info, on="EnrollmentID")
   
@@ -103,7 +107,7 @@ populate_client_level_export <- function(type = 'syso', file){
            old = setdiff(names(earliest_report_info), "PersonalID"), 
            new = paste0("Earliest-", setdiff(names(earliest_report_info), "PersonalID")))
   
-  latest_report_info <- get_client_level_export(type = type) %>%
+  latest_report_info <- export_df %>%
     fselect(PersonalID, EnrollmentID = EnrollmentID_lecr) %>%
     join(eecr_lecr_enrollment_info, on="EnrollmentID")
   
@@ -112,7 +116,7 @@ populate_client_level_export <- function(type = 'syso', file){
            new = paste0("Latest-", setdiff(names(latest_report_info), "PersonalID")))
   
   # details tab
-  client_level_details <- get_client_level_export(type = type) %>%
+  client_level_details <- export_df %>%
     fselect(c(detail_client_fields, unname(report_status_fields))) %>%
     funique() %>%
     join(earliest_report_info, on = "PersonalID", how="inner") %>%
@@ -189,7 +193,7 @@ populate_client_level_export <- function(type = 'syso', file){
   
   filter_selections <- rbind(
     export_date_info, # ExportStart, Exportend
-    sys_export_summary_initial_df(type = ifelse(type == "syso", "overview", "exits")), # ReportStart, ReportEnd, Methodology Type, Household Type, Level of Detail, Project Type Group
+    sys_export_summary_initial_df(type = ifelse(type == "syso", "overview", "exits"), session = session, input = input), # ReportStart, ReportEnd, Methodology Type, Household Type, Level of Detail, Project Type Group
     sys_export_filter_selections(type = ifelse(type == "syso", "overview", "exits")), # Age, Veteran Status, Race/Ethnicity
     tibble(
       Chart = ifelse(type == 'syso', "Total Served (Start + Inflow) People", "Total Exited People"),
@@ -230,7 +234,7 @@ populate_client_level_export <- function(type = 'syso', file){
     wb <- sheet_write_data(wb,  monthly_statuses,  "Monthly Statuses")
     wb <- sheet_write_data(wb,   adjusted_non_res_enrl, "Adjusted Enrollments")
     
-  } else if(type == 'syse'){
+  } else if(type == 'syse' | type == 'unsh'){
     wb <- sheet_remove(wb, "Monthly Statuses")
     wb <- sheet_remove(wb, "Adjusted Enrollments")
   }

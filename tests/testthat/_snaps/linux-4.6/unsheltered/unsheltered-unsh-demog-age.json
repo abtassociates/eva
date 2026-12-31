@@ -1,0 +1,93 @@
+{
+  "input": {
+    "pageid": "tabUnsheltered",
+    "unsh-demog-demog_subtabs": "<h5>Chart<\/h5>",
+    "unsh-filt-age": [
+      "0 to 12",
+      "13 to 17",
+      "18 to 21",
+      "22 to 24",
+      "25 to 34",
+      "35 to 44",
+      "45 to 54",
+      "55 to 64",
+      "65 to 74",
+      "75 and older",
+      "Unknown"
+    ],
+    "unsh-filt-hh_type": "All",
+    "unsh-filt-level_of_detail": "All",
+    "unsh-filt-methodology_type": "1",
+    "unsh-filt-project_type": "AllNonRes",
+    "unsh-filt-race_ethnicity": "All",
+    "unsh-filt-spec_pops": "None",
+    "unsh-unsh_tabbox": "<h4>Unsheltered Demographics<\/h4>"
+  },
+  "output": {
+    "headerUnsheltered": {
+      "html": "<h2>Unsheltered Homelessness<\/h2>\n<h4>\n  <strong>Date Range of Current File: <\/strong>\n  10-01-2019 to 09-30-2022\n<\/h4>",
+      "deps": [
+
+      ]
+    },
+    "unsh-demog-demog_chart": {
+      "src": "[image data hash: b0ebf56b0109bc72d9627106b4406dc7]",
+      "width": 500,
+      "height": 700,
+      "alt": "A crosstab data table of the demographic make-up of the homeless system.",
+      "coordmap": {
+        "panels": [
+          {
+            "panel": 1,
+            "row": 1,
+            "col": 1,
+            "panel_vars": {
+
+            },
+            "log": {
+              "x": null,
+              "y": null
+            },
+            "domain": {
+              "left": 0.4,
+              "right": 1.6,
+              "bottom": 0.4,
+              "top": 11.6,
+              "discrete_limits": {
+                "x": "",
+                "y": [
+                  "Unknown",
+                  "75 and older",
+                  "65 to 74",
+                  "55 to 64",
+                  "45 to 54",
+                  "35 to 44",
+                  "25 to 34",
+                  "22 to 24",
+                  "18 to 21",
+                  "13 to 17",
+                  "0 to 12"
+                ]
+              }
+            },
+            "mapping": {
+              "fill": "fill_val",
+              "x": "if (is_2d) .data[[\"\"]] else \"\"",
+              "y": ".data[[\"Age\"]]"
+            },
+            "range": {
+              "left": 102.7649828767123,
+              "right": 494.5205479452055,
+              "bottom": 662.8381418841356,
+              "top": 41.15890410958907
+            }
+          }
+        ],
+        "dims": {
+          "width": 500,
+          "height": 700
+        }
+      }
+    }
+  }
+}

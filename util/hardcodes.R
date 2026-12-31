@@ -1,5 +1,11 @@
 brand <- brand.yml::read_brand_yml(here::here("_brand.yml"))
 
+suppression_msg <- "The chart cannot be displayed because there are fewer than 11 clients."
+no_data_msg <- "No data to show."
+no_valid_data_msg <- "No valid data to show."
+all_data_suppressed_msg <- "The chart will not display because all data has been suppressed."
+
+
 # hc = hard-coded
 hc_prior_living_situation_required <- ymd("20161001")
 hc_psh_started_collecting_move_in_date <- ymd("20171001")
@@ -260,6 +266,14 @@ sys_race_ethnicity_method1 <- list(
   ),
   "Summarized" = c("All People of Color" = "BILPOCMethod1Summarized",
                    "White alone" = "WhiteMethod1Summarized")
+)
+
+
+# Unsheltered Homelessness - Filters --------------------------------------
+
+unsh_project_types <- list(
+  "All Non-Residential" = "AllNonRes",
+  "- Non-Residential: Street Outreach" = "SO"
 )
 
 # Special Populations -----------------------------------------------------
@@ -534,6 +548,18 @@ syse_export_config <- list(
   list(suffix = "subpop", name = "Exits by Subpopulation",               gen = "syse_subpop_data_download",       ext = ".xlsx"),
   list(suffix = "phd",    name = "Exits to PH Demographics",             gen = "sys_comp_ppt_download",           ext = ".pptx"),
   list(suffix = "phd",    name = "Exits to PH Demographics",             gen = "sys_comp_data_download",          ext = ".xlsx")
+)
+
+unsh_export_config <- list(
+  list(suffix = "client", name = "Unsheltered Client Level Export",     gen = "populate_client_level_export",   ext = ".xlsx"),
+  list(suffix = "dist",   name = "Unsheltered Distribution",            gen = "unsh_ppt_download",         ext = ".pptx"),
+  list(suffix = "dist",   name = "Unsheltered Distribution",            gen = "unsh_data_download",        ext = ".xlsx"),
+  list(suffix = "pit",    name = "Unsheltered PIT",                     gen = "unsh_ppt_download",          ext = ".pptx"),
+  list(suffix = "pit",    name = "Unsheltered PIT",                     gen = "unsh_data_download",         ext = ".xlsx"),
+  list(suffix = "status", name = "Unsheltered System Status",           gen = "unsh_ppt_download",       ext = ".pptx"),
+  list(suffix = "status", name = "Unsheltered System Status",           gen = "unsh_data_download",      ext = ".xlsx"),
+  list(suffix = "demog",    name = "Unsheltered Demographics",            gen = "unsh_ppt_download",        ext = ".pptx"),
+  list(suffix = "demog",    name = "Unsheltered Demographics",            gen = "unsh_data_download",       ext = ".xlsx")
 )
 
 SPECS_PREPPED_PATH <- here("public-resources", "eva_specs_prepped.rds")

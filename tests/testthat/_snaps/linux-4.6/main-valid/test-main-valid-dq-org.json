@@ -678,7 +678,7 @@
       ]
     },
     "orgDQErrorByProject": {
-      "src": "[image data hash: 751ccc0d8de5aa6eb90faa56b8d6cfd2]",
+      "src": "[image data hash: e29fc7c13b19ba2d4d693f6b25d622d4]",
       "width": 1640,
       "height": 400,
       "alt": "A bar chart of the organization's projects with the most General Errors.",
@@ -697,7 +697,7 @@
             },
             "domain": {
               "left": 0,
-              "right": 110,
+              "right": 108.9,
               "bottom": 0.4,
               "top": 7.6,
               "discrete_limits": {
@@ -1243,7 +1243,7 @@
         "Min.": 1,
         "1st Qu.": 1,
         "Median": 3,
-        "Mean": 8.601694915254237,
+        "Mean": 8.59322033898305,
         "3rd Qu.": 7,
         "Max.": 181
       }
