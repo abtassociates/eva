@@ -17,7 +17,7 @@
  
 ### New Features
  - Comprehensive System Performance export interface
- - System Performance Glossary Button
+ - System Performance Glossary: Download Button, 508c version of PDF
  - Project-level Performance Metrics
  - Allow HMIS CSV uploads up to 295MB
 
