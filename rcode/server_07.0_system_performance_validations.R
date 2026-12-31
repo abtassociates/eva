@@ -10,6 +10,12 @@ sys_perf_validations <- list(
     "time"   = "syse_chart_validation_time",
     "subpop" = "syse_chart_validation_subpop",
     "phd"    = "syse_chart_validation_phd"
+  ),
+  unsh = list(
+    'dist' = 'unsh_mod_outputs',
+    'pit' = 'unsh_mod_outputs',
+    'status' = 'unsh_mod_outputs',
+    'demog' = 'unsh_mod_outputs'
   )
 )
 

@@ -120,7 +120,8 @@ mod_unsheltered_server <- function(id, global_vars) {
         "Unsheltered" = get_brand_color('dark_orange'),
         'Both' = get_brand_color('very_light_orange')
       )
-
+      #register_sys_export_server(id_prefix = "unsh", input, output, session)
+      
       toggle_sys_components(prefix = 'unsh', FALSE, init=TRUE) # initially hide them
       
       ## Run and retrieve output from filter panel submodule -----
@@ -292,6 +293,9 @@ mod_unsheltered_server <- function(id, global_vars) {
       
       output$dist_chart <- renderPlot({
         req(session$userData$valid_file() == 1 )
+        
+        validate_chart(unsh_dist_chart_validation())
+        
          gg_dist_chart()
       })
       
@@ -306,7 +310,7 @@ mod_unsheltered_server <- function(id, global_vars) {
       
       unsh_summary_items <- reactive({
         req(session$userData$valid_file() == 1 )
-        #browser()
+        
         sys_export_summary_initial_df(type = 'unsh', session = session, input = input,
                                       filter_vals = filter_vals, global_vars = global_vars) %>% 
           rowbind(
@@ -318,7 +322,15 @@ mod_unsheltered_server <- function(id, global_vars) {
       })
       
       unsh_status_chart_validation <- reactive({
-        eval_chart_validity(counts = fnrow(unsh_people_universe_demog()), min_count = 10, session = session)
+        eval_chart_validity(counts = fnrow(status_input_data()), min_count = 10, session = session)
+      })
+      
+      unsh_pit_chart_validation <- reactive({
+        eval_chart_validity(counts = fnrow(unsh_pit_df()), min_count = 10, session = session)
+      })
+       
+      unsh_dist_chart_validation <- reactive({
+        eval_chart_validity(counts = fsum(unsh_dist_data()$Count), min_count = 10, session = session)
       })
       
       # Get period-specific universe_ppl_flag datasets ---------------------------
@@ -446,8 +458,9 @@ mod_unsheltered_server <- function(id, global_vars) {
       output$pit_chart <- renderPlot({
         req(session$userData$valid_file() == 1)
         
-       gg_pit_chart()
+        validate_chart(unsh_pit_chart_validation())
         
+        gg_pit_chart()
       })
       
       output$pit_filter_selections <-renderUI({ 
@@ -479,6 +492,12 @@ mod_unsheltered_server <- function(id, global_vars) {
  
      return(
        list(
+         chart_validations = list(
+             dist = reactive(unsh_dist_chart_validation()),
+             pit = reactive(unsh_pit_chart_validation()),
+             status = reactive(unsh_status_chart_validation()),
+             demog = reactive(unsh_demog_out$demog_validation())
+         ),
          summary_items = reactive(unsh_summary_items()),
          dist_tabs = reactive(unsh_dist_data() %>% fselect(-label) %>% fmutate(Percent = scales::label_percent(accuracy = 0.1)(Percent))),#reactive(unsh_dist_data()),
          dist_chart = gg_dist_chart,

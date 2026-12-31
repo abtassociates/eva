@@ -275,8 +275,14 @@ register_sys_export_server <- function(id_prefix, input, output, session) {
     
     res <- list()
     for (val in names(sys_perf_validations[[id_prefix]])) {
-      r_names <- sys_perf_validations[[id_prefix]][[val]]
-      val_results <- lapply(r_names, function(name) get(name)())
+      if(id_prefix == 'unsh'){
+        r_names <- sys_perf_validations[[id_prefix]][[val]]
+        val_results <- lapply(r_names, function(name) get(name)$chart_validations[[val]]())
+      } else {
+        r_names <- sys_perf_validations[[id_prefix]][[val]]
+        val_results <- lapply(r_names, function(name) get(name)())
+      }
+     
       res[[val]] <- all(sapply(val_results, function(v) isTRUE(v$valid)))
     }
     res
