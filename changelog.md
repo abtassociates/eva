@@ -5,14 +5,21 @@
 ### Bug Fixes
  - Ensure System Performance is hidden in cases where it is not useful (e.g. only HP enrollments or no Continuum records) 
  - Fix display of try-catch popup title in some cases
- - Add missing inflow and outflow statuses in the Month-by-Month Export. (Issue <a href='https://github.com/abtassociates/eva/issues/1098' target ='_blank'>#1098</a>)
+ - Add missing inflow and outflow statuses (Continuous at Start/End and Unknown) in the Month-by-Month Export. (Issue <a href='https://github.com/abtassociates/eva/issues/1098' target ='_blank'>#1098</a>)
  - Moving Services.RecordType subset later, so that the Dependent Field Data Collection checks can operate on *all* Services records.
- - Remove old missing subsidy DQ checks from 05 script. They had been removed from EvaChecks.csv, causing the issue to be NA. 
- - Fixing Entry and ExitDate trimming for non-residential projects, especially with the later Services.RecordType == 200 subset.
+ - Filter Timeliness DFs in Org-level DQ Downloads so they only show the selected Org's data.
+ - Ensure all bytes are encoded as UTF-8. (Issue <a href='https://github.com/abtassociates/eva/issues/1127' target ='_blank'>#1127</a>)
+ - Fix trimming/adjustment of Entry and Exit Dates for Non-Residential Projects.
+ - Unescaping double quotation marks within a quoted cell. (Issue <a href='https://github.com/abtassociates/eva/issues/1144' target ='_blank'>#1144</a>)
+ - Allow 99 as a valid value for list 3.12.A, used by Subsidy Type columns.
+ - Remove old missing subsidy DQ checks from 05 script. They had been removed from EvaChecks.csv, causing the issue to be NA in the exports.
  - Fix small display issue of the list name for Invalid Non-Null flags on DisabilityResponse.
  
 ### New Features
- - New comprehensive System Performance export interface.
+ - Comprehensive System Performance export interface
+ - System Performance Glossary: Download Button, 508c version of PDF
+ - Project-level Performance Metrics
+ - Allow HMIS CSV uploads up to 295MB
 
 
 ## 2026-11-05
