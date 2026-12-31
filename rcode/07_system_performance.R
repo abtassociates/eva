@@ -476,7 +476,8 @@ get_all_lh_info <- function(enrollment_categories, startDate, endDate) {
       fselect(EnrollmentID, lh_date = DateProvided) %>%
       funique()
     ),
-    idcol = "lh_source"
+    idcol = "lh_source", 
+    fill = TRUE
   ) %>%
     join(
       enrollment_categories |> fselect(EnrollmentID, PersonalID, ProjectType, EntryDate, MoveInDateAdjust, ExitDate, ExitAdjust, days_lh_valid, lh_at_entry, lh_prior_livingsituation),
@@ -531,8 +532,8 @@ get_all_lh_info <- function(enrollment_categories, startDate, endDate) {
 trim_entry_exit <- function(df, lh_info) {
   df <- df %>%
     join(
-      lh_info %>% fselect(EnrollmentID, first_lh_cls_date, last_lh_date) %>% funique(),
-      on = "EnrollmentID"
+      lh_info %>% fselect(EnrollmentID, first_lh_cls_date, last_lh_date, CurrentLivingSituation) %>% funique(),
+      on = "EnrollmentID", multiple = TRUE
     ) %>%
     fmutate(
       # "Trimming" EntryDate and ExitAdjust for non-res and NbN projects
@@ -624,11 +625,10 @@ ec <- process_enrollments(
   session$userData$ReportStart,
   session$userData$ReportEnd
 )
-session$userData$enrollment_categories <- ec$data
 session$userData$lh_info <- ec$lh_info
 
 ## define homelessness_type statuses by enrollment, aggregating across (potentially) multiple CLS records
-hl_types <- enrollment_categories %>% 
+hl_types <- ec$data %>% 
   fgroup_by(EnrollmentID) %>% 
   fsummarize(unsheltered = all(ProjectType == out_project_type) |
             all(ProjectType %in% non_res_nonlh_project_types) &
@@ -642,10 +642,10 @@ hl_types <- enrollment_categories %>%
   ) %>%
   fungroup()
 
-enrollment_categories <- enrollment_categories %>% 
+ec$data <- ec$data %>% 
   join(hl_types, on = 'EnrollmentID')
   
-session$userData$enrollment_categories <- enrollment_categories
+session$userData$enrollment_categories <- ec$data
 
 # Force run/calculate period_specific_data reactive
 # Better to do it up-front than while charts are loading
